@@ -78,3 +78,9 @@ TI 프런트엔드의 정적 검토 후보는 58회·고유 50개, GUI Composer�
 입력값·코드·콘솔·레지스터 이름·주소·프로젝트명은 보존한다. 디버거 ChoiceList/RadioButton, 확장 enum, input.defaultValue는 카탈로그 등록과 무관하게 값 결합 후보로 유지한다. 명시적 value가 없는 option은 표시 텍스트가 데이터이므로 번역하지 않는다.
 
 이번 결과는 파일 조사, 카탈로그 검증, 단위 테스트의 근거다. 실제 화면·하드웨어·설치 업그레이드·모든 재시작 조합이 검증됐다는 의미가 아니다. 실행 검증 범위는 [검증 보고서](validation-report.md)에서 구분한다.
+
+## 실제 화면 적용 경로
+
+늦게 생성되는 대화상자 본문은 제목 선택자의 `:has()` 일치 시점을 바꾼다. 메모리 속성 제목은 본문 내부가 아니라 대화상자 루트 아래에 있다. 컨테이너 제목은 표시 객체뿐 아니라 각 보기의 `originalContainerTitle`에도 저장된다. 프로젝트 명령 중 일부는 `label_default`·`label_override` getter를 사용하고, 선택 프로젝트 명령에는 프로젝트명이 붙는다. 카탈로그에 원문이 있어도 이 경로를 검사해야 실제 제목과 호버 적용을 확인할 수 있다.
+
+이 경로의 번역·복원·실행 함수 보존은 `tests/overlay.test.mjs`와 `tests/static-ui.browser.mjs`가 검사한다. 실제 화면 검사 범위는 [검증 보고서](validation-report.md)를 따른다.

@@ -51,15 +51,31 @@
     },
     "ccs.convertVirtualResources": {
       "source": "Convert Linked/Virtual Resources to Copies",
-      "target": "연결된/가상 리소스를 복사본으로 변환"
+      "target": "연결된/가상 리소스를 복사본으로 변환",
+      "variants": {
+        "Convert Linked File to Copy": "연결된 파일을 복사본으로 변환",
+        "Convert Linked Folder to Copy": "연결된 폴더를 복사본으로 변환",
+        "Convert Virtual Folder to Real": "가상 폴더를 실제 폴더로 변환"
+      }
     },
     "ccs.revertToVirtualResources": {
       "source": "Revert Copied Resources Back to Linked/Virtual",
-      "target": "복사한 리소스를 연결된/가상 리소스로 되돌리기"
+      "target": "복사한 리소스를 연결된/가상 리소스로 되돌리기",
+      "variants": {
+        "Revert Copied File Back to Linked": "복사한 파일을 연결된 파일로 되돌리기",
+        "Revert Copied Folder Back to Linked": "복사한 폴더를 연결된 폴더로 되돌리기",
+        "Revert Real Folder Back to Virtual": "실제 폴더를 가상 폴더로 되돌리기",
+        "Revert Copied Folder Back to Linked/Virtual": "복사한 폴더를 연결된/가상 폴더로 되돌리기"
+      }
     },
     "ccs.adjustVirtualResource": {
       "source": "Adjust Linked/Virtual Resource...",
-      "target": "연결된/가상 리소스 조정..."
+      "target": "연결된/가상 리소스 조정...",
+      "variants": {
+        "Adjust Linked File...": "연결된 파일 조정...",
+        "Adjust Linked Folder...": "연결된 폴더 조정...",
+        "Adjust Virtual Folder...": "가상 폴더 조정..."
+      }
     },
     "ccs.buildProjects": {
       "source": "Build Projects",
@@ -1871,6 +1887,10 @@
     "EditorConfig.generate": {
       "source": "Generate .editorconfig",
       "target": ".editorconfig 생성"
+    },
+    "ccs.rov.view.propertiesview.open": {
+      "source": "Properties...",
+      "target": "속성..."
     }
   },
   "menus": {
@@ -6818,7 +6838,7 @@
       }
     },
     "memory-properties-dialog-title": {
-      "selector": "#ccs-mem-props-dlg .dialogTitle",
+      "selector": "#ccs-memory-view-properties-dialog .dialogTitle",
       "messages": {
         "Memory View Properties": "메모리 보기 속성"
       }
@@ -8047,6 +8067,60 @@
       "shadowRoots": [
         "gc-widget-port-selection-dialog"
       ]
+    },
+    "common-settings-headlines": {
+      "selector": "#settings_widget .preference-leaf-headline-prefix, #settings_widget .preference-leaf-headline-name",
+      "messages": {
+        "Files:": "파일:",
+        "Editor:": "편집기:",
+        "Auto Save": "자동 저장",
+        "Font Size": "글꼴 크기",
+        "Font Family": "글꼴",
+        "Tab Size": "탭 크기"
+      }
+    },
+    "common-settings-links": {
+      "selector": "#settings_widget a",
+      "messages": {
+        "Editor: Detect Indentation": "편집기: 들여쓰기 감지"
+      }
+    },
+    "debug-session-empty-status": {
+      "selector": ".ccs-mem-error",
+      "messages": {
+        "No active debug session": "활성 디버그 세션이 없습니다"
+      }
+    },
+    "memory-map-heading": {
+      "selector": "#ccs-memory-map-view .memory-map-view-title",
+      "messages": {
+        "Memory Map": "메모리 맵"
+      }
+    },
+    "rov-empty-module-choice": {
+      "selector": ".ccs-rov-bar .theia-select-component-label",
+      "messages": {
+        "Not available": "사용 가능한 항목 없음"
+      }
+    },
+    "graph-scale-choice": {
+      "selector": "#ccs-graph-dialog .theia-select-component-label",
+      "messages": {
+        "Linear": "선형",
+        "Logarithmic": "로그"
+      }
+    },
+    "project-wizard-link": {
+      "selector": "#ccs-create-new-project-dialog a, #ccs-import-projects-dialog a",
+      "messages": {
+        "Resource Explorer Wizard": "리소스 탐색기 마법사"
+      }
+    },
+    "project-empty-template": {
+      "selector": "#ccs-create-new-project-dialog .theia-TreeNodeSegment",
+      "messages": {
+        "Empty Project (with main.c)": "빈 프로젝트(main.c 포함)"
+      }
     }
   },
   "widgets": {
@@ -8080,7 +8154,10 @@
     },
     "plugin-view:c2000-idea.collateralTreeView": {
       "source": "C2000 Collaterals",
-      "target": "C2000 자료"
+      "target": "C2000 자료",
+      "variants": {
+        "C2000 COLLATERAL": "C2000 자료"
+      }
     },
     "plugin-view:c2000-idea.collateralAdditionalView": {
       "source": "C2000 Additional Resources",
@@ -8161,6 +8238,10 @@
     "ccs-graph-fft-waterfall-view": {
       "source": "Graph - FFT Waterfall",
       "target": "그래프 - FFT 워터폴"
+    },
+    "plugin-view-container:workbench.view.extension.ccstudio-ai-agent-config": {
+      "source": "AI Agent Configurations",
+      "target": "AI 에이전트 구성"
     }
   },
   "tooltips": {
