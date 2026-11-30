@@ -1,0 +1,56 @@
+[
+  {
+    "step": "first-enable",
+    "state": "applied",
+    "report": {
+      "ready": true,
+      "commands": 292,
+      "menus": 115,
+      "mismatches": [],
+      "staticTexts": 17
+    }
+  },
+  {
+    "step": "ccs-relaunch",
+    "state": "applied",
+    "report": {
+      "ready": true,
+      "commands": 292,
+      "menus": 115,
+      "mismatches": [],
+      "staticTexts": 17
+    }
+  },
+  {
+    "step": "normal-launch",
+    "state": "applied",
+    "report": {
+      "ready": true,
+      "commands": 291,
+      "menus": 115,
+      "mismatches": [
+        "ccs.update"
+      ],
+      "staticTexts": 17
+    }
+  },
+  {
+    "step": "shortcut-script",
+    "state": "applied",
+    "report": {
+      "ready": true,
+      "commands": 292,
+      "menus": 115,
+      "mismatches": [],
+      "staticTexts": 17
+    }
+  },
+  {
+    "step": "disabled",
+    "ccsStillRunning": true
+  },
+  {
+    "step": "translation-error",
+    "ccsStillRunning": true
+  }
+]

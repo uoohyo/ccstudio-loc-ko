@@ -1,0 +1,49 @@
+{
+  "applied": {
+    "ready": true,
+    "commands": 292,
+    "menus": 115,
+    "mismatches": [],
+    "staticTexts": 17
+  },
+  "checks": {
+    "locale": "ko",
+    "handlersUnchanged": true,
+    "commands": {
+      "ccs.debug.project": "프로젝트 디버그",
+      "ccs.buildProjects": "프로젝트 빌드",
+      "ccs.debug.restoreDebugState": "디버그 상태 복원",
+      "ccs.debug.openTargetConfigView": "대상 구성"
+    },
+    "menus": [
+      "파일",
+      "편집",
+      "선택 영역(S)",
+      "보기(V)",
+      "이동(G)",
+      "프로젝트",
+      "실행",
+      "스크립트",
+      "터미널",
+      "도움말(H)"
+    ],
+    "visibleMenus": [
+      "파일",
+      "편집",
+      "선택 영역(S)",
+      "보기(V)",
+      "이동(G)",
+      "프로젝트",
+      "실행",
+      "스크립트",
+      "터미널",
+      "도움말(H)"
+    ],
+    "startText": "자주 사용하는 작업새 프로젝트 만들기사용 도구: CCStudio™ IDE소프트웨어 및 예제 찾아보기사용 도구: 리소스 탐색기",
+    "extensionCommand": true
+  },
+  "domCheck": {
+    "protectedContent": true,
+    "restored": true
+  }
+}
