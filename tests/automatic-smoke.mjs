@@ -37,6 +37,7 @@ fs.writeFileSync(${JSON.stringify(observed)},JSON.stringify({pid:process.pid,man
 if(!fs.existsSync(${JSON.stringify(request)}))return;
 const r=JSON.parse(fs.readFileSync(${JSON.stringify(request)},'utf8'));
 if(r.id===last)return;last=r.id;fs.writeFileSync(${JSON.stringify(consumed)},String(last));
+if(r.command==='test.activate'){await target.activate();return;}
 if(r.command==='test.dirty'){await v.window.showTextDocument(await v.workspace.openTextDocument({content:'CCStudio localization cancellation test'}));return;}
 if(!['uoohyo.ccstudio-loc-ko.enable','uoohyo.ccstudio-loc-ko.disable','ccs.relaunch','ccs.exit','workbench.action.revertAndCloseActiveEditor'].includes(r.command))throw Error('Invalid test command');
 await v.commands.executeCommand(r.command);
