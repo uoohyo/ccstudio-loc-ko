@@ -1,0 +1,43 @@
+{
+  "name": "ccstudio-loc-ko",
+  "displayName": "Korean Language Pack for CCStudio IDE",
+  "description": "Community Korean language pack for CCStudio IDE.",
+  "publisher": "uoohyo",
+  "version": "0.1.0",
+  "license": "SEE LICENSE IN LICENSE",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/uoohyo/ccstudio-loc-ko"
+  },
+  "engines": {
+    "vscode": "^1.110.1"
+  },
+  "categories": [
+    "Language Packs"
+  ],
+  "contributes": {
+    "localizations": [
+      {
+        "languageId": "ko",
+        "languageName": "Korean",
+        "localizedLanguageName": "\ud55c\uad6d\uc5b4",
+        "translations": [
+          {
+            "id": "vscode",
+            "path": "./translations/main.i18n.json"
+          },
+          {
+            "id": "theia",
+            "path": "./translations/theia.i18n.json"
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "package": "vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "4.1.1"
+  }
+}
