@@ -3,7 +3,7 @@
   "displayName": "Korean Language Pack for CCStudio IDE",
   "description": "Community language pack for CCStudio IDE with an optional Windows companion launcher.",
   "publisher": "uoohyo",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "icon": "imgs/icon.png",
   "license": "SEE LICENSE IN LICENSE",
   "repository": {

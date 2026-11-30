@@ -1,7 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.1.1 - 2026-11-30
 
+- Prepare TI translation silently on first installation and apply it through the IDE restart action.
+- Preserve disabled or deferred automatic translation settings without another setup prompt.
 - Wait for Open VSX metadata propagation before completing a release.
 
 ## 0.1.0 - 2026-11-30

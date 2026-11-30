@@ -60,9 +60,13 @@ try{
   return seen?.active;
  },'extension activation');
  console.log('Installed and activated',await read(observed));
- await command('ccstudioLoc.enable');
+ await until(async()=> (await read(path.join(storage,'bootstrap.json')))?.enabled,'silent setup');
+ assert.equal(initial.exitCode,null,'Installation must not restart CCS automatically');
+ const notice=await pipe.call('Runtime.evaluate',{expression:`document.body.innerText.includes('적용하고 다시 시작')`,returnByValue:true},session);
+ assert.equal(notice.result.value,false,'The extension must not show its own restart prompt');
+ await command('ccs.relaunch');
 
- let current=await ready(); evidence.push({step:'first-enable',...current});console.log('First automatic restart',current);
+ let current=await ready(); evidence.push({step:'ide-restart',...current});console.log('First automatic restart',current);
  await fs.unlink(request);
  await command('ccs.relaunch');
  current=await ready(current.ccsPid); evidence.push({step:'ccs-relaunch',...current});console.log('CCS relaunch',current);
