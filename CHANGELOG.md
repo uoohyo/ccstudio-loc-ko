@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Allow up to twelve minutes for registry metadata propagation before requiring a retry.
+
 ## 0.1.1 - 2026-11-30
 
 - Prepare TI translation silently on first installation and apply it through the IDE restart action.

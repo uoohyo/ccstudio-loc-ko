@@ -79,7 +79,7 @@ jobs:
               npx --yes ovsx@1.4.0 publish "dist/$VSIX" --registryUrl https://open-vsx.org --trusted-publishing
             fi
           fi
-          for attempt in {1..12}; do
+          for attempt in {1..144}; do
             STATUS=$(python3 tools/release.py registry "dist/$VSIX")
             if [ "$STATUS" = published ]; then break; fi
             sleep 5
