@@ -14,3 +14,4 @@ docs/**
 .gitignore
 tools/release.py
 SHA256SUMS
+tools/audit_sources.py

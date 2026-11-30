@@ -1,5 +1,5 @@
 {
-  "disabled": "TI 전용 번역 자동 적용을 해제했습니다. CCS는 정상 종료할 때까지 유지됩니다.",
+  "disabled": "TI 전용 번역 자동 적용을 해제했습니다.",
   "errorPrefix": "CCStudio 언어팩: ",
   "statusManaged": "언어팩과 TI 전용 번역 모드가 실행 중입니다.",
   "statusStandard": "일반 언어팩 모드입니다. TI 전용 번역 자동 적용을 설정할 수 있습니다.",
@@ -8,5 +8,6 @@
   "later": "나중에",
   "enableCommand": "TI 전용 번역 자동 적용 설정",
   "disableCommand": "TI 전용 번역 자동 적용 해제",
-  "statusCommand": "언어팩 적용 상태 보기"
+  "statusCommand": "언어팩 적용 상태 보기",
+  "disableSetup": "표시 언어를 영어로 전환하려면 CCS를 다시 시작해야 합니다."
 }

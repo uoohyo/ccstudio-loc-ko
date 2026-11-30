@@ -37,7 +37,7 @@
       {
         "languageId": "ko",
         "languageName": "Korean",
-        "localizedLanguageName": "\ud55c\uad6d\uc5b4",
+        "localizedLanguageName": "한국어",
         "translations": [
           {
             "id": "vscode",
@@ -52,26 +52,26 @@
     ],
     "commands": [
       {
-        "command": "ccstudioLoc.enable",
+        "command": "uoohyo.ccstudio-loc-ko.enable",
         "title": "%enableCommand%",
-        "category": "CCStudio Language Pack"
+        "category": "CCStudio Language Pack (Korean)"
       },
       {
-        "command": "ccstudioLoc.disable",
+        "command": "uoohyo.ccstudio-loc-ko.disable",
         "title": "%disableCommand%",
-        "category": "CCStudio Language Pack"
+        "category": "CCStudio Language Pack (Korean)"
       },
       {
-        "command": "ccstudioLoc.status",
+        "command": "uoohyo.ccstudio-loc-ko.status",
         "title": "%statusCommand%",
-        "category": "CCStudio Language Pack"
+        "category": "CCStudio Language Pack (Korean)"
       }
     ]
   },
   "scripts": {
     "package": "vsce package --no-dependencies",
     "test:overlay": "node --test tests/overlay.test.mjs",
-    "test": "node tests/overlay.test.mjs && node tests/pipe.test.mjs && node tests/bootstrap.test.cjs && node tests/extension.test.cjs"
+    "test": "node tests/overlay.test.mjs && node tests/pipe.test.mjs && node tests/bootstrap.test.cjs && node tests/extension.test.cjs && node tests/session.test.cjs && node tests/profile-settings.test.mjs"
   },
   "devDependencies": {
     "@vscode/vsce": "4.1.1"
