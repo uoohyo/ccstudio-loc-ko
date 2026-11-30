@@ -1,0 +1,5 @@
+{
+  "enableCommand": "Enable Automatic TI Translation",
+  "disableCommand": "Disable Automatic TI Translation",
+  "statusCommand": "Show Language Pack Status"
+}

@@ -1,7 +1,7 @@
 {
   "name": "ccstudio-loc-ko",
   "displayName": "Korean Language Pack for CCStudio IDE",
-  "description": "Community Korean language pack for CCStudio IDE.",
+  "description": "Community language pack for CCStudio IDE with an optional Windows companion launcher.",
   "publisher": "uoohyo",
   "version": "0.1.0",
   "license": "SEE LICENSE IN LICENSE",
@@ -32,12 +32,43 @@
           }
         ]
       }
+    ],
+    "commands": [
+      {
+        "command": "ccstudioLoc.enable",
+        "title": "%enableCommand%",
+        "category": "CCStudio Language Pack"
+      },
+      {
+        "command": "ccstudioLoc.disable",
+        "title": "%disableCommand%",
+        "category": "CCStudio Language Pack"
+      },
+      {
+        "command": "ccstudioLoc.status",
+        "title": "%statusCommand%",
+        "category": "CCStudio Language Pack"
+      }
     ]
   },
   "scripts": {
-    "package": "vsce package --no-dependencies"
+    "package": "vsce package --no-dependencies",
+    "test:overlay": "node --test tests/overlay.test.mjs",
+    "test": "node tests/overlay.test.mjs && node tests/pipe.test.mjs && node tests/bootstrap.test.cjs && node tests/extension.test.cjs"
   },
   "devDependencies": {
     "@vscode/vsce": "4.1.1"
+  },
+  "main": "./extension.cjs",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "extensionKind": [
+    "ui"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    }
   }
 }

@@ -1,0 +1,1907 @@
+{
+  "locale": "ko",
+  "commands": {
+    "ccs.setDefaultImportDestination": {
+      "source": "Set as Default Import Destination",
+      "target": "기본 가져오기 위치로 설정"
+    },
+    "ccs.openPreferences": {
+      "source": "CCStudio IDE Settings...",
+      "target": "CCStudio IDE 설정..."
+    },
+    "ccs.explorerView.selectAll": {
+      "source": "Select All",
+      "target": "모두 선택"
+    },
+    "ccs.exit": {
+      "source": "Exit",
+      "target": "끝내기(X)"
+    },
+    "ccs.callIDEService": {
+      "source": "Make an IDE Service Call",
+      "target": "IDE 서비스 호출"
+    },
+    "ccs.openTIRex": {
+      "source": "Resource Explorer",
+      "target": "리소스 탐색기"
+    },
+    "ccs.openTIRexWizard": {
+      "source": "Create New SDK Example Project...",
+      "target": "새 SDK 예제 프로젝트 만들기..."
+    },
+    "ccs.createNewProject": {
+      "source": "Create New Empty Project...",
+      "target": "새 빈 프로젝트 만들기..."
+    },
+    "ccs.importProjects": {
+      "source": "Import Projects...",
+      "target": "프로젝트 가져오기..."
+    },
+    "ccs.exportProjects": {
+      "source": "Export Projects...",
+      "target": "프로젝트 내보내기..."
+    },
+    "ccs.uploadFolder": {
+      "source": "Upload Folder...",
+      "target": "폴더 업로드..."
+    },
+    "ccs.addFiles": {
+      "source": "Add Files/Folders...",
+      "target": "파일/폴더 추가..."
+    },
+    "ccs.convertVirtualResources": {
+      "source": "Convert Linked/Virtual Resources to Copies",
+      "target": "연결된/가상 리소스를 복사본으로 변환"
+    },
+    "ccs.revertToVirtualResources": {
+      "source": "Revert Copied Resources Back to Linked/Virtual",
+      "target": "복사한 리소스를 연결된/가상 리소스로 되돌리기"
+    },
+    "ccs.adjustVirtualResource": {
+      "source": "Adjust Linked/Virtual Resource...",
+      "target": "연결된/가상 리소스 조정..."
+    },
+    "ccs.buildProjects": {
+      "source": "Build Projects",
+      "target": "프로젝트 빌드"
+    },
+    "ccs.cleanProjects": {
+      "source": "Clean Projects",
+      "target": "프로젝트 빌드 결과 정리"
+    },
+    "ccs.rebuildProjects": {
+      "source": "Re-build Projects",
+      "target": "프로젝트 다시 빌드"
+    },
+    "ccs.buildAllConfigurationsOfSelectedProjects": {
+      "source": "Build All Configurations of Selected Projects",
+      "target": "선택한 프로젝트의 모든 구성 빌드"
+    },
+    "ccs.cleanAllConfigurationsOfSelectedProjects": {
+      "source": "Clean All Configurations of Selected Projects",
+      "target": "선택한 프로젝트의 모든 구성 빌드 결과 정리"
+    },
+    "ccs.rebuildAllConfigurationsOfSelectedProjects": {
+      "source": "Re-build All Configurations of Selected Projects",
+      "target": "선택한 프로젝트의 모든 구성 다시 빌드"
+    },
+    "ccs.buildActiveConfigurationsOfAllProjects": {
+      "source": "Build Active Configurations of All Projects",
+      "target": "모든 프로젝트의 활성 구성 빌드"
+    },
+    "ccs.cleanActiveConfigurationsOfAllProjects": {
+      "source": "Clean Active Configurations of All Projects",
+      "target": "모든 프로젝트의 활성 구성 빌드 결과 정리"
+    },
+    "ccs.rebuildActiveConfigurationsOfAllProjects": {
+      "source": "Re-build Active Configurations of All Projects",
+      "target": "모든 프로젝트의 활성 구성 다시 빌드"
+    },
+    "ccs.buildAllConfigurationsOfAllProjects": {
+      "source": "Build All Configurations of All Projects",
+      "target": "모든 프로젝트의 모든 구성 빌드"
+    },
+    "ccs.cleanAllConfigurationsOfAllProjects": {
+      "source": "Clean All Configurations of All Projects",
+      "target": "모든 프로젝트의 모든 구성 빌드 결과 정리"
+    },
+    "ccs.rebuildAllConfigurationsOfAllProjects": {
+      "source": "Re-build All Configurations of All Projects",
+      "target": "모든 프로젝트의 모든 구성 다시 빌드"
+    },
+    "ccs.customAdvancedBuild": {
+      "source": "Custom...",
+      "target": "사용자 지정..."
+    },
+    "ccs.buildFiles": {
+      "source": "Build Files",
+      "target": "파일 빌드"
+    },
+    "ccs.cleanFiles": {
+      "source": "Clean Files",
+      "target": "파일 빌드 결과 정리"
+    },
+    "ccs.toggleExcludedFromBuild": {
+      "source": "Exclude from Build",
+      "target": "빌드에서 제외"
+    },
+    "ccs.revertOverriddenBuildSettings": {
+      "source": "Revert Overridden Build-Settings",
+      "target": "재정의한 빌드 설정 되돌리기"
+    },
+    "ccs.manageBuildConfigurations": {
+      "source": "Manage...",
+      "target": "관리..."
+    },
+    "ccs.createSystemConfiguration": {
+      "source": "Create New...",
+      "target": "새로 만들기..."
+    },
+    "ccs.manageExecutableActions": {
+      "source": "Manage...",
+      "target": "관리..."
+    },
+    "ccs.setActiveTargetConfiguration": {
+      "source": "Set as Active Target Configuration",
+      "target": "활성 대상 구성으로 설정"
+    },
+    "ccs.openProperties": {
+      "source": "Properties...",
+      "target": "속성..."
+    },
+    "ccs.callProjectService": {
+      "source": "Make a Project Service Call",
+      "target": "프로젝트 서비스 호출"
+    },
+    "ccs.ai.sysconfig.selectVersion": {
+      "source": "Select SysConfig MCP Version...",
+      "target": "SysConfig MCP 버전 선택..."
+    },
+    "ccs.sysconfig.updateExtensionState": {
+      "source": "Update Extension State",
+      "target": "확장 상태 업데이트"
+    },
+    "ccs.sysconfig.receiveMessage": {
+      "source": "Receive Message",
+      "target": "메시지 수신"
+    },
+    "ccs.callSysconfigService": {
+      "source": "Make a SysConfig Service Call",
+      "target": "SysConfig 서비스 호출"
+    },
+    "ccs.dropbox.import": {
+      "source": "Import from Dropbox...",
+      "target": "Dropbox에서 가져오기..."
+    },
+    "ccs.dropbox.export": {
+      "source": "Export to Dropbox",
+      "target": "Dropbox로 내보내기"
+    },
+    "ccs.dropbox.exportAll": {
+      "source": "Export All to Dropbox",
+      "target": "모두 Dropbox로 내보내기"
+    },
+    "ccs-ai-debug.sendCioData": {
+      "source": "Send data to the CIO Console",
+      "target": "CIO 콘솔에 데이터 전송"
+    },
+    "ccs.callSerialCommProvider": {
+      "source": "Make a Serial Comm Provider Call",
+      "target": "직렬 통신 공급자 호출"
+    },
+    "ccs.debug.selected.project": {
+      "source": "Debug Project",
+      "target": "프로젝트 디버그"
+    },
+    "ccs.flash.selected.project": {
+      "source": "Flash Project",
+      "target": "프로젝트 플래시 프로그래밍"
+    },
+    "ccs.debug.project": {
+      "source": "Debug Project",
+      "target": "프로젝트 디버그"
+    },
+    "ccs.debug.restoreDebugState": {
+      "source": "Restore Debug State",
+      "target": "디버그 상태 복원"
+    },
+    "ccs.debug.openThreadsView": {
+      "source": "Threads",
+      "target": "스레드"
+    },
+    "ccs.debug.openCallStackView": {
+      "source": "Call Stack",
+      "target": "호출 스택"
+    },
+    "ccs.debug.openVariablesView": {
+      "source": "Variables",
+      "target": "변수"
+    },
+    "ccs.debug.openWatchView": {
+      "source": "Watch",
+      "target": "조사식"
+    },
+    "ccs.debug.openBreakpointsView": {
+      "source": "Breakpoints",
+      "target": "중단점"
+    },
+    "ccs.debug.openTargetConfigView": {
+      "source": "Target Configurations",
+      "target": "대상 구성"
+    },
+    "ccs.debug.openDebugView": {
+      "source": "Launch/Target Execution",
+      "target": "시작/대상 실행"
+    },
+    "ccs.debug.go.main": {
+      "source": "Go Main",
+      "target": "main 함수로 이동"
+    },
+    "ccs.debug.free.run": {
+      "source": "Free Run",
+      "target": "자유 실행"
+    },
+    "ccs.debug.show.all.cores": {
+      "source": "Show All Cores",
+      "target": "모든 코어 표시"
+    },
+    "ccs.debug.hide.core": {
+      "source": "Hide Selected Core",
+      "target": "선택한 코어 숨기기"
+    },
+    "ccs.debug.connect.target": {
+      "source": "Connect Target",
+      "target": "대상 연결"
+    },
+    "ccs.debug.disconnect.target": {
+      "source": "Disconnect Target",
+      "target": "대상 연결 해제"
+    },
+    "ccs.getConnectedDevices": {
+      "source": "Get Connected Devices",
+      "target": "연결된 장치 가져오기"
+    },
+    "ccs.enable.global.breakpoints": {
+      "source": "Enable Global Breakpoints",
+      "target": "전역 중단점 사용"
+    },
+    "ccs.console.scripting.loadFile": {
+      "source": "Load a file...",
+      "target": "파일 로드..."
+    },
+    "ccs.console.scripting.runFile": {
+      "source": "Run Script",
+      "target": "스크립트 실행"
+    },
+    "ccs.debug.open.properties": {
+      "source": "Properties...",
+      "target": "속성..."
+    },
+    "ccs.debug.watch.continuousRefresh": {
+      "source": "Continuous Refresh",
+      "target": "연속 새로 고침"
+    },
+    "ccs.debug.watch.show.pinned.cores": {
+      "source": "Show Pinned Cores",
+      "target": "고정된 코어 표시"
+    },
+    "ccs.debug.watch.export": {
+      "source": "Export...",
+      "target": "내보내기..."
+    },
+    "ccs.debug.watch.import": {
+      "source": "Import...",
+      "target": "가져오기..."
+    },
+    "ccs.debug.breakpoint.showCore": {
+      "source": "Show Core Name",
+      "target": "코어 이름 표시"
+    },
+    "ccs.debug.watch.showAddress": {
+      "source": "Show Address",
+      "target": "주소 표시"
+    },
+    "ccs.debug.watch.showType": {
+      "source": "Show Type",
+      "target": "형식 표시"
+    },
+    "ccs.debug.variable.showAddress": {
+      "source": "Show Address",
+      "target": "주소 표시"
+    },
+    "ccs.debug.variable.showType": {
+      "source": "Show Type",
+      "target": "형식 표시"
+    },
+    "ccs.debug.format.reset": {
+      "source": "Default",
+      "target": "기본값"
+    },
+    "ccs.debug.format.displayAsArray": {
+      "source": "Display as Array",
+      "target": "배열로 표시"
+    },
+    "ccs.debug.format.restoreType": {
+      "source": "Restore Original Type",
+      "target": "원래 형식 복원"
+    },
+    "ccs.debug.format.hex": {
+      "source": "Hex",
+      "target": "16진수"
+    },
+    "ccs.debug.format.binary": {
+      "source": "Binary",
+      "target": "2진수"
+    },
+    "ccs.debug.format.octal": {
+      "source": "Octal",
+      "target": "8진수"
+    },
+    "ccs.debug.format.decimal": {
+      "source": "Decimal",
+      "target": "10진수"
+    },
+    "ccs.debug.format.scientific": {
+      "source": "Scientific",
+      "target": "지수 표기"
+    },
+    "ccs.debug.format.real": {
+      "source": "Real",
+      "target": "실수"
+    },
+    "ccs.debug.format.scientific.float": {
+      "source": "Scientific Float",
+      "target": "지수 표기 부동 소수점"
+    },
+    "ccs.debug.format.real.float": {
+      "source": "Real Float",
+      "target": "실수 부동 소수점"
+    },
+    "ccs.debug.format.string": {
+      "source": "String",
+      "target": "문자열"
+    },
+    "ccs.debug.format.signedInt": {
+      "source": "Signed Int",
+      "target": "부호 있는 정수"
+    },
+    "ccs.debug.format.reset.override": {
+      "source": "Default",
+      "target": "기본값"
+    },
+    "ccs.debug.format.hex.override": {
+      "source": "Hex",
+      "target": "16진수"
+    },
+    "ccs.debug.format.binary.override": {
+      "source": "Binary",
+      "target": "2진수"
+    },
+    "ccs.debug.format.octal.override": {
+      "source": "Octal",
+      "target": "8진수"
+    },
+    "ccs.debug.format.decimal.override": {
+      "source": "Decimal",
+      "target": "10진수"
+    },
+    "ccs.debug.format.scientific.override": {
+      "source": "Scientific",
+      "target": "지수 표기"
+    },
+    "ccs.debug.format.real.override": {
+      "source": "Real",
+      "target": "실수"
+    },
+    "ccs.debug.format.scientific.float.override": {
+      "source": "Scientific Float",
+      "target": "지수 표기 부동 소수점"
+    },
+    "ccs.debug.format.real.float.override": {
+      "source": "Real Float",
+      "target": "실수 부동 소수점"
+    },
+    "ccs.debug.format.string.override": {
+      "source": "String",
+      "target": "문자열"
+    },
+    "ccs.debug.format.signedInt.override": {
+      "source": "Signed Int",
+      "target": "부호 있는 정수"
+    },
+    "ccs.qvalue.numberFormat": {
+      "source": "Q-Value",
+      "target": "Q 값"
+    },
+    "ccs.qvalue.15": {
+      "source": "Q-Value(15)",
+      "target": "Q 값(15)"
+    },
+    "ccs.qvalue.24": {
+      "source": "Q-Value(24)",
+      "target": "Q 값(24)"
+    },
+    "ccs.qvalue.31": {
+      "source": "Q-Value(31)",
+      "target": "Q 값(31)"
+    },
+    "ccs.qvalue.clear": {
+      "source": "Clear Q-Value",
+      "target": "Q 값 지우기"
+    },
+    "ccs.qvalue.custom": {
+      "source": "Select Q-Value...",
+      "target": "Q 값 선택..."
+    },
+    "ccs.debug.watch.variable.openMemory.address": {
+      "source": "Open Memory at Address",
+      "target": "주소의 메모리 열기"
+    },
+    "ccs.debug.watch.variable.openMemory.value": {
+      "source": "Open Memory at Value",
+      "target": "값이 가리키는 메모리 열기"
+    },
+    "ccs.debug.watch.updateExpressionValue": {
+      "source": "Update Expression Value",
+      "target": "식 값 업데이트"
+    },
+    "ccs.cast.type.update": {
+      "source": "Cast To Type...",
+      "target": "형식으로 캐스팅..."
+    },
+    "ccs.cast.type.restoreType": {
+      "source": "Restore Original Value",
+      "target": "원래 값 복원"
+    },
+    "ccs.debug.targetConfigWidget.create": {
+      "source": "New Target Configuration",
+      "target": "새 대상 구성"
+    },
+    "ccs.debug.targetConfigWidget.import": {
+      "source": "Import Target Configuration",
+      "target": "대상 구성 가져오기"
+    },
+    "ccs.debug.targetConfigWidget.refresh": {
+      "source": "Refresh",
+      "target": "새로 고침"
+    },
+    "ccs.debug.targetConfigWidget.delete": {
+      "source": "Delete",
+      "target": "삭제"
+    },
+    "ccs.debug.targetConfigWidget.showHandlers": {
+      "source": "Open With...",
+      "target": "연결 프로그램..."
+    },
+    "ccs.debug.targetConfigWidget.openDefaultEditor": {
+      "source": "Open",
+      "target": "열기(O)"
+    },
+    "ccs.debug.targetConfigWidget.launch": {
+      "source": "Start Project-less Debug",
+      "target": "프로젝트 없이 디버그 시작"
+    },
+    "ccs.debug.targetConfigMenu.launch": {
+      "source": "Start Project-less Debug",
+      "target": "프로젝트 없이 디버그 시작"
+    },
+    "ccs.debug.targetConfig.launchByName": {
+      "source": "Start Project-less Debug",
+      "target": "프로젝트 없이 디버그 시작"
+    },
+    "ccs.debug.listTargetConfigs": {
+      "source": "List Target Configurations",
+      "target": "대상 구성 목록 표시"
+    },
+    "ccs.debug.targetConfigMenu.resetDebugProbeConnection": {
+      "source": "Reset Debug Probe Connection S/N",
+      "target": "디버그 프로브 연결 일련번호 초기화"
+    },
+    "ccs.debug.targetConfigWidget.resetDebugProbeConnection": {
+      "source": "Reset Debug Probe Connection S/N",
+      "target": "디버그 프로브 연결 일련번호 초기화"
+    },
+    "ccs.debug.resetDebugProbeConnection": {
+      "source": "Reset Debug Probe Connection S/N",
+      "target": "디버그 프로브 연결 일련번호 초기화"
+    },
+    "ccs.run.to.line": {
+      "source": "Run to Line",
+      "target": "줄까지 실행"
+    },
+    "ccs.move.to.line": {
+      "source": "Move to Line",
+      "target": "줄로 이동"
+    },
+    "ccs.debug.setSourceBreakpoint": {
+      "source": "Set source breakpoint",
+      "target": "소스 중단점 설정"
+    },
+    "ccs.debug.setSymbolicBreakpoint": {
+      "source": "Set symbolic breakpoint",
+      "target": "심볼 중단점 설정"
+    },
+    "ccs.debug.setAddressBreakpoint": {
+      "source": "Set address breakpoint",
+      "target": "주소 중단점 설정"
+    },
+    "ccs.debug.removeBreakpoint": {
+      "source": "Remove breakpoint with ID",
+      "target": "ID로 중단점 제거"
+    },
+    "ccs.debug.clearBreakpoints": {
+      "source": "Clear all breakpoints",
+      "target": "모든 중단점 지우기"
+    },
+    "ccs.breakpoint.unavailable": {
+      "source": "Connect device to see available breakpoint",
+      "target": "사용 가능한 중단점을 보려면 장치를 연결하세요"
+    },
+    "ccs.debug.breakpoint.remove": {
+      "source": "Remove Breakpoint",
+      "target": "중단점 제거"
+    },
+    "ccs.debug.breakpoint.rename": {
+      "source": "Rename Breakpoint",
+      "target": "중단점 이름 바꾸기"
+    },
+    "ccs.memory.add.new.view.toolbar": {
+      "source": "Add New View",
+      "target": "새 보기 추가"
+    },
+    "ccs.memory.pin.toolbar": {
+      "source": "Pin to Debug Context",
+      "target": "디버그 컨텍스트에 고정"
+    },
+    "ccs.memory.view.refresh": {
+      "source": "Refresh",
+      "target": "새로 고침"
+    },
+    "ccs.memory.view.continuous.refresh": {
+      "source": "Continuous Refresh",
+      "target": "연속 새로 고침"
+    },
+    "ccs.memory.view.properties": {
+      "source": "Properties...",
+      "target": "속성..."
+    },
+    "ccs.rov.add.new.view.toolbar": {
+      "source": "Add New View",
+      "target": "새 보기 추가"
+    },
+    "ccs.rov.pin.toolbar": {
+      "source": "Pin to Debug Context",
+      "target": "디버그 컨텍스트에 고정"
+    },
+    "ccs.rov.view.refresh": {
+      "source": "Refresh",
+      "target": "새로 고침"
+    },
+    "ccs.rov.view.continuous.refresh": {
+      "source": "Continuous Refresh",
+      "target": "연속 새로 고침"
+    },
+    "ccs.disassembly.add.new.view.toolbar": {
+      "source": "Add New View",
+      "target": "새 보기 추가"
+    },
+    "ccs.disassembly.pin.toolbar": {
+      "source": "Pin to Debug Context",
+      "target": "디버그 컨텍스트에 고정"
+    },
+    "ccs.disassembly.enableBreakpoints": {
+      "source": "Enable Breakpoint(s)",
+      "target": "중단점 사용"
+    },
+    "ccs.disassembly.disableBreakpoints": {
+      "source": "Disable Breakpoint(s)",
+      "target": "중단점 사용 안 함"
+    },
+    "ccs.debug.disassembly.addDuplicateBreakpoint": {
+      "source": "Add New Breakpoint",
+      "target": "새 중단점 추가"
+    },
+    "ccs.debug.disassembly.breakpointProperties": {
+      "source": "Modify properties",
+      "target": "속성 수정"
+    },
+    "ccs.disassembly.copySelection": {
+      "source": "Copy",
+      "target": "복사(C)"
+    },
+    "ccs.disassembly.runToLine": {
+      "source": "Run to line",
+      "target": "해당 줄까지 실행"
+    },
+    "ccs.disassembly.moveToLine": {
+      "source": "Move to line",
+      "target": "줄로 이동"
+    },
+    "ccs.disassembly.resumeAtLine": {
+      "source": "Resume at line",
+      "target": "해당 줄에서 실행 재개"
+    },
+    "ccs.disassembly.showSource": {
+      "source": "Show source",
+      "target": "소스 표시"
+    },
+    "ccs.disassembly.showSymbols": {
+      "source": "Show symbols",
+      "target": "심볼 표시"
+    },
+    "ccs.debug.disassembly.stepInto": {
+      "source": "Assembly Step Into",
+      "target": "어셈블리 명령 단위로 들어가기"
+    },
+    "ccs.debug.disassembly.stepOver": {
+      "source": "Assembly Step Over",
+      "target": "어셈블리 명령 단위로 건너뛰기"
+    },
+    "ccs.register.add.new.view.toolbar": {
+      "source": "Add New View",
+      "target": "새 보기 추가"
+    },
+    "ccs.register.pin.toolbar": {
+      "source": "Pin to Debug Context",
+      "target": "디버그 컨텍스트에 고정"
+    },
+    "ccs.register.view.refresh": {
+      "source": "Refresh",
+      "target": "새로 고침"
+    },
+    "ccs.register.view.continuous.refresh": {
+      "source": "Continuous Refresh",
+      "target": "연속 새로 고침"
+    },
+    "ccs.register.view.show.search.bar": {
+      "source": "Search",
+      "target": "검색"
+    },
+    "ccs.register.view.copy": {
+      "source": "Copy",
+      "target": "복사(C)"
+    },
+    "ccs.register.view.watch": {
+      "source": "Watch",
+      "target": "조사식"
+    },
+    "ccs.register.view.sort": {
+      "source": "Sort By Name",
+      "target": "이름순 정렬"
+    },
+    "ccs.register.view.export": {
+      "source": "Export data to file",
+      "target": "데이터를 파일로 내보내기"
+    },
+    "ccs.register.view.import": {
+      "source": "Import data from file",
+      "target": "파일에서 데이터 가져오기"
+    },
+    "ccs.time.graph.add.new.view.toolbar": {
+      "source": "Add New View",
+      "target": "새 보기 추가"
+    },
+    "ccs.time.graph.pin.toolbar": {
+      "source": "Pin to Debug Context",
+      "target": "디버그 컨텍스트에 고정"
+    },
+    "ccs.time.graph.properties.toolbar": {
+      "source": "Properties",
+      "target": "속성"
+    },
+    "ccs.time.graph.refresh.toolbar": {
+      "source": "Refresh",
+      "target": "새로 고침"
+    },
+    "ccs.time.graph.continuous.refresh.toolbar": {
+      "source": "Continuous Refresh",
+      "target": "연속 새로 고침"
+    },
+    "ccs.time.graph.clear.toolbar": {
+      "source": "Clear Data",
+      "target": "데이터 지우기"
+    },
+    "ccs.time.graph.export.data.toolbar": {
+      "source": "Export Data...",
+      "target": "데이터 내보내기..."
+    },
+    "ccs.fft.mag.graph.add.new.view.toolbar": {
+      "source": "Add New View",
+      "target": "새 보기 추가"
+    },
+    "ccs.fft.mag.graph.pin.toolbar": {
+      "source": "Pin to Debug Context",
+      "target": "디버그 컨텍스트에 고정"
+    },
+    "ccs.fft.mag.graph.properties.toolbar": {
+      "source": "Properties",
+      "target": "속성"
+    },
+    "ccs.fft.mag.graph.refresh.toolbar": {
+      "source": "Refresh",
+      "target": "새로 고침"
+    },
+    "ccs.fft.mag.graph.continuous.refresh.toolbar": {
+      "source": "Continuous Refresh",
+      "target": "연속 새로 고침"
+    },
+    "ccs.fft.mag.graph.clear.toolbar": {
+      "source": "Clear Data",
+      "target": "데이터 지우기"
+    },
+    "ccs.fft.mag.graph.export.data.toolbar": {
+      "source": "Export Data...",
+      "target": "데이터 내보내기..."
+    },
+    "ccs.fft.phase.graph.add.new.view.toolbar": {
+      "source": "Add New View",
+      "target": "새 보기 추가"
+    },
+    "ccs.fft.phase.graph.pin.toolbar": {
+      "source": "Pin to Debug Context",
+      "target": "디버그 컨텍스트에 고정"
+    },
+    "ccs.fft.phase.graph.properties.toolbar": {
+      "source": "Properties",
+      "target": "속성"
+    },
+    "ccs.fft.phase.graph.refresh.toolbar": {
+      "source": "Refresh",
+      "target": "새로 고침"
+    },
+    "ccs.fft.phase.graph.continuous.refresh.toolbar": {
+      "source": "Continuous Refresh",
+      "target": "연속 새로 고침"
+    },
+    "ccs.fft.phase.graph.clear.toolbar": {
+      "source": "Clear Data",
+      "target": "데이터 지우기"
+    },
+    "ccs.fft.phase.graph.export.data.toolbar": {
+      "source": "Export Data...",
+      "target": "데이터 내보내기..."
+    },
+    "ccs.fft.waterfall.graph.add.new.view.toolbar": {
+      "source": "Add New View",
+      "target": "새 보기 추가"
+    },
+    "ccs.fft.waterfall.graph.pin.toolbar": {
+      "source": "Pin to Debug Context",
+      "target": "디버그 컨텍스트에 고정"
+    },
+    "ccs.fft.waterfall.graph.properties.toolbar": {
+      "source": "Properties",
+      "target": "속성"
+    },
+    "ccs.fft.waterfall.graph.refresh.toolbar": {
+      "source": "Refresh",
+      "target": "새로 고침"
+    },
+    "ccs.fft.waterfall.graph.continuous.refresh.toolbar": {
+      "source": "Continuous Refresh",
+      "target": "연속 새로 고침"
+    },
+    "ccs.fft.waterfall.graph.clear.toolbar": {
+      "source": "Clear Data",
+      "target": "데이터 지우기"
+    },
+    "ccs.fft.waterfall.graph.export.data.toolbar": {
+      "source": "Export Data...",
+      "target": "데이터 내보내기..."
+    },
+    "ccs.new.console": {
+      "source": "New Console",
+      "target": "새 콘솔"
+    },
+    "ccs.debug.output": {
+      "source": "Debug Output",
+      "target": "디버그 출력"
+    },
+    "ccs.gel.output": {
+      "source": "GEL Output",
+      "target": "GEL 출력"
+    },
+    "ccs.serial.console": {
+      "source": "Serial Console",
+      "target": "직렬 콘솔"
+    },
+    "ccs.cio.console": {
+      "source": "CIO",
+      "target": "CIO"
+    },
+    "ccs.scripting.console": {
+      "source": "Scripting Console",
+      "target": "스크립팅 콘솔"
+    },
+    "ccs.clear.output": {
+      "source": "Clear Output",
+      "target": "출력 내용 지우기"
+    },
+    "ccs.copy.console": {
+      "source": "Copy",
+      "target": "복사(C)"
+    },
+    "ccs.copyAll.console": {
+      "source": "Copy All",
+      "target": "모두 복사"
+    },
+    "ccs.selectAll.console": {
+      "source": "Select All",
+      "target": "모두 선택"
+    },
+    "ccs.target.connect.com.port": {
+      "source": "Connect/Disconnect COM Port",
+      "target": "COM 포트 연결/연결 해제"
+    },
+    "ccs.console.local.echo": {
+      "source": "Local Echo",
+      "target": "로컬 에코"
+    },
+    "ccs.console.send.chars.on.enter": {
+      "source": "Send Characters on Enter",
+      "target": "Enter를 누르면 문자 전송"
+    },
+    "ccs.serial.console.new": {
+      "source": "Add New Console",
+      "target": "새 콘솔 추가"
+    },
+    "ccs.memory.allocation.view.toggle": {
+      "source": "Toggle Memory Allocation",
+      "target": "메모리 할당 보기 전환",
+      "format": {
+        "message": "Toggle {0}",
+        "args": [
+          "Memory Allocation"
+        ]
+      }
+    },
+    "ccs.stack.usage.view.toggle": {
+      "source": "Toggle Stack Usage",
+      "target": "스택 사용량 보기 전환",
+      "format": {
+        "message": "Toggle {0}",
+        "args": [
+          "Stack Usage"
+        ]
+      }
+    },
+    "ccs.memory.map.view.toggle": {
+      "source": "Toggle Memory Map",
+      "target": "메모리 맵 보기 전환",
+      "format": {
+        "message": "Toggle {0}",
+        "args": [
+          "Memory Map"
+        ]
+      }
+    },
+    "ccs.connectedTargets.view": {
+      "source": "Toggle Connected Targets",
+      "target": "연결된 대상 보기 전환",
+      "format": {
+        "message": "Toggle {0}",
+        "args": [
+          "Connected Targets"
+        ]
+      }
+    },
+    "ccs.connectedTargets.refresh": {
+      "source": "Refresh",
+      "target": "새로 고침"
+    },
+    "ccs.connectedTargets.identify": {
+      "source": "Identify Selected Probe",
+      "target": "선택한 프로브 식별"
+    },
+    "ccs.connectedTargets.debug": {
+      "source": "Debug Connected Targets",
+      "target": "연결된 대상 디버그"
+    },
+    "ccs.modules": {
+      "source": "Toggle Modules",
+      "target": "모듈 보기 전환",
+      "format": {
+        "message": "Toggle {0}",
+        "args": [
+          "Modules"
+        ]
+      }
+    },
+    "ccs.modules.load.program.toolbar": {
+      "source": "Load Program...",
+      "target": "프로그램 로드..."
+    },
+    "ccs.modules.load.symbols.toolbar": {
+      "source": "Load Symbols...",
+      "target": "심볼 로드..."
+    },
+    "ccs.modules.add.symbols.toolbar": {
+      "source": "Add Symbols...",
+      "target": "심볼 추가..."
+    },
+    "ccs.modules.remove.all.symbols.toolbar": {
+      "source": "Remove All Symbols",
+      "target": "모든 심볼 제거"
+    },
+    "ccs.modules.collapse.all.nodes": {
+      "source": "Collapse All",
+      "target": "모두 축소"
+    },
+    "ccs.modules.remove.symbols": {
+      "source": "Remove Symbols",
+      "target": "심볼 제거"
+    },
+    "ccs.modules.verify.program": {
+      "source": "Verify Program",
+      "target": "프로그램 검증"
+    },
+    "ccs.modules.reload.program": {
+      "source": "Reload Program",
+      "target": "프로그램 다시 로드"
+    },
+    "ccs.modules.load.symbols.for.selected.module": {
+      "source": "Load Symbols",
+      "target": "심볼 로드"
+    },
+    "ccs.modules.open.source": {
+      "source": "Open Source",
+      "target": "소스 열기"
+    },
+    "ccs.modules.open.memory": {
+      "source": "Open Memory",
+      "target": "메모리 열기"
+    },
+    "ccs.modules.open.properties": {
+      "source": "Properties...",
+      "target": "속성..."
+    },
+    "ccs.reset.defaultReset": {
+      "source": "Reset",
+      "target": "재설정(R)"
+    },
+    "ccs.reset.no_reset": {
+      "source": "None available",
+      "target": "사용 가능한 항목 없음"
+    },
+    "ccs.program_load.load_program": {
+      "source": "Load Program...",
+      "target": "프로그램 로드..."
+    },
+    "ccs.program_load.load_symbols": {
+      "source": "Load Symbols...",
+      "target": "심볼 로드..."
+    },
+    "ccs.program_load.add_symbols": {
+      "source": "Add Symbols...",
+      "target": "심볼 추가..."
+    },
+    "ccs.program_load.remove_symbols": {
+      "source": "Remove All Symbols",
+      "target": "모든 심볼 제거"
+    },
+    "ccs.program_load.reload_program": {
+      "source": "Reload Program",
+      "target": "프로그램 다시 로드"
+    },
+    "ccs.program_load.reload_symbols": {
+      "source": "Reload Symbols",
+      "target": "심볼 다시 로드"
+    },
+    "ccs.program_load.verify_program": {
+      "source": "Verify Program...",
+      "target": "프로그램 검증..."
+    },
+    "ccs.program_load.no_program_cache": {
+      "source": "No available programs or symbols to load",
+      "target": "로드할 수 있는 프로그램이나 심볼이 없음"
+    },
+    "ccs.source_lookup.modify": {
+      "source": "Edit Source Paths...",
+      "target": "소스 경로 편집..."
+    },
+    "ccs.debug.realtime.mode.toggle": {
+      "source": "Realtime Mode",
+      "target": "실시간 모드"
+    },
+    "ccs.debug.realtime.polite.toggle": {
+      "source": "Polite Mode",
+      "target": "Polite 모드"
+    },
+    "ccs.group_cores.edit_groups": {
+      "source": "Edit Core Groups...",
+      "target": "코어 그룹 편집..."
+    },
+    "ccs.group_cores.create_group": {
+      "source": "Create Core Group...",
+      "target": "코어 그룹 만들기..."
+    },
+    "ccs.group_cores.toggle": {
+      "source": "Toggle Group Operations",
+      "target": "그룹 작업 전환"
+    },
+    "ccs.profile_clock_set_enabled": {
+      "source": "Set Enabled",
+      "target": "사용 설정"
+    },
+    "ccs.profile_clock_toggle": {
+      "source": "Enable",
+      "target": "사용(E)"
+    },
+    "ccs.profile_clock_show": {
+      "source": "Show",
+      "target": "표시"
+    },
+    "ccs.profile_clock_hide": {
+      "source": "Hide",
+      "target": "숨기기"
+    },
+    "ccs.profile_clock_reset": {
+      "source": "Reset",
+      "target": "재설정(R)"
+    },
+    "ccs.profile_clock_setup": {
+      "source": "Setup...",
+      "target": "설정..."
+    },
+    "ccs.source.mapping.prompt.open.cmd": {
+      "source": "File not found",
+      "target": "파일을 찾을 수 없음"
+    },
+    "ccs.gel.files.view.toggle": {
+      "source": "Toggle GEL Files",
+      "target": "GEL 파일 보기 전환",
+      "format": {
+        "message": "Toggle {0}",
+        "args": [
+          "GEL Files"
+        ]
+      }
+    },
+    "ccs.scripts.view.toggle": {
+      "source": "Toggle Script Commands",
+      "target": "스크립트 명령 보기 전환",
+      "format": {
+        "message": "Toggle {0}",
+        "args": [
+          "Script Commands"
+        ]
+      }
+    },
+    "ccsScriptsView.run": {
+      "source": "Run",
+      "target": "실행"
+    },
+    "ccsScriptsView.view": {
+      "source": "View",
+      "target": "보기(V)"
+    },
+    "ccs.invokeAPI": {
+      "source": "Invoke CCS API",
+      "target": "CCS API 호출"
+    },
+    "ccs.open.browser": {
+      "source": "Open Browser",
+      "target": "브라우저 열기"
+    },
+    "ccs.go.back.toolbar": {
+      "source": "Back",
+      "target": "뒤로(B)"
+    },
+    "ccs.go.forward.toolbar": {
+      "source": "Forward",
+      "target": "앞으로(F)"
+    },
+    "ccs.plugin.refresh": {
+      "source": "Refresh Plugins",
+      "target": "플러그인 새로 고침"
+    },
+    "ccs.support": {
+      "source": "Support",
+      "target": "지원"
+    },
+    "ccs.update": {
+      "source": "Check for Updates...",
+      "target": "업데이트 확인..."
+    },
+    "ccs.relaunch": {
+      "source": "Relaunch CCS",
+      "target": "CCS 다시 시작"
+    },
+    "ccs.install.device.support": {
+      "source": "Install device support",
+      "target": "장치 지원 설치"
+    },
+    "ccs.update.enableAITelemetry": {
+      "source": "Enable AI Extension Telemetry",
+      "target": "AI 확장 원격 분석 사용"
+    },
+    "ccs.executableActionGroup_header_1": {
+      "source": "Run manually:",
+      "target": "수동으로 실행:"
+    },
+    "ccs.executableActionGroup_runAll_1": {
+      "source": "Run All",
+      "target": "모두 실행"
+    },
+    "ccs.executableActionGroup_header_2": {
+      "source": "Run before every build:",
+      "target": "빌드 전마다 실행:"
+    },
+    "ccs.executableActionGroup_runAll_2": {
+      "source": "Run All",
+      "target": "모두 실행"
+    },
+    "ccs.executableActionGroup_header_3": {
+      "source": "Run after every build:",
+      "target": "빌드 후마다 실행:"
+    },
+    "ccs.executableActionGroup_runAll_3": {
+      "source": "Run All",
+      "target": "모두 실행"
+    },
+    "ccs.executableActionGroup_header_4": {
+      "source": "Run at every debug-session launch:",
+      "target": "디버그 세션 시작 시마다 실행:"
+    },
+    "ccs.executableActionGroup_runAll_4": {
+      "source": "Run All",
+      "target": "모두 실행"
+    },
+    "ccs-project.buildProject": {
+      "source": "Build Project",
+      "target": "프로젝트 빌드"
+    },
+    "ccs-project.projectView.build": {
+      "source": "Build",
+      "target": "빌드"
+    },
+    "ccs-project.projectView.build.disabled": {
+      "source": "Build",
+      "target": "빌드"
+    },
+    "ccs-project.cleanProject": {
+      "source": "Clean Project",
+      "target": "프로젝트 빌드 결과 정리"
+    },
+    "ccs-project.projectView.clean": {
+      "source": "Clean",
+      "target": "빌드 결과 정리"
+    },
+    "ccs-project.projectView.clean.disabled": {
+      "source": "Clean",
+      "target": "빌드 결과 정리"
+    },
+    "ccs-project.rebuildProject": {
+      "source": "Re-build Project",
+      "target": "프로젝트 다시 빌드"
+    },
+    "ccs-project.projectView.rebuild": {
+      "source": "Re-build",
+      "target": "다시 빌드"
+    },
+    "ccs-project.projectView.rebuild.disabled": {
+      "source": "Re-build",
+      "target": "다시 빌드"
+    },
+    "ccs-project.buildAndDebugProject": {
+      "source": "Debug Project",
+      "target": "프로젝트 디버그"
+    },
+    "ccs-project.projectView.debug": {
+      "source": "Debug",
+      "target": "디버그"
+    },
+    "ccs-project.projectView.debug.disabled": {
+      "source": "Debug",
+      "target": "디버그"
+    },
+    "ccs-project.projectView.refresh": {
+      "source": "Refresh Project Tree",
+      "target": "프로젝트 트리 새로 고침"
+    },
+    "ccs-project.importProject": {
+      "source": "Import Project",
+      "target": "프로젝트 가져오기"
+    },
+    "ccs-project.openCliTerminal": {
+      "source": "Open CLI Terminal",
+      "target": "CLI 터미널 열기"
+    },
+    "ccs-project.projectView.setActiveBuildConfig": {
+      "source": "Set as Active Build Configuration",
+      "target": "활성 빌드 구성으로 설정"
+    },
+    "ccs-project.projectView.openToSide": {
+      "source": "Open to the Side",
+      "target": "측면에서 열기"
+    },
+    "ccs-project.projectView.newFile": {
+      "source": "New File",
+      "target": "새 파일"
+    },
+    "ccs-project.projectView.newFolder": {
+      "source": "New Folder",
+      "target": "새 폴더"
+    },
+    "ccs-project.projectView.rename": {
+      "source": "Rename",
+      "target": "이름 바꾸기"
+    },
+    "ccs-project.projectView.delete": {
+      "source": "Delete",
+      "target": "삭제"
+    },
+    "ccs-project.projectView.revealInOS": {
+      "source": "Reveal in File Explorer",
+      "target": "파일 탐색기에 표시"
+    },
+    "ccs-project.projectView.copyPath": {
+      "source": "Copy Path",
+      "target": "경로 복사"
+    },
+    "ccs-project.projectView.copyRelativePath": {
+      "source": "Copy Relative Path",
+      "target": "상대 경로 복사"
+    },
+    "ccs-project.projectView.cut": {
+      "source": "Cut",
+      "target": "잘라내기"
+    },
+    "ccs-project.projectView.copy": {
+      "source": "Copy",
+      "target": "복사(C)"
+    },
+    "ccs-project.projectView.paste": {
+      "source": "Paste",
+      "target": "붙여넣기"
+    },
+    "ccs-project.projectView.cancelCut": {
+      "source": "Cancel Cut",
+      "target": "잘라내기 취소"
+    },
+    "ccs-project.projectView.switchToManaged": {
+      "source": "Switch to Managed Build Mode",
+      "target": "관리형 빌드 모드로 전환"
+    },
+    "ccs-project.projectView.switchToUnmanaged": {
+      "source": "Switch to Unmanaged Build Mode",
+      "target": "비관리형 빌드 모드로 전환"
+    }
+  },
+  "menus": {
+    "1_number_format/1_default/ccs.debug.format.reset": {
+      "source": "Default",
+      "target": "기본값"
+    },
+    "1_number_format/2_override/ccs.debug.format.binary": {
+      "source": "Binary",
+      "target": "2진수"
+    },
+    "1_number_format/2_override/ccs.debug.format.decimal": {
+      "source": "Decimal",
+      "target": "10진수"
+    },
+    "1_number_format/2_override/ccs.debug.format.hex": {
+      "source": "Hex",
+      "target": "16진수"
+    },
+    "1_number_format/2_override/ccs.debug.format.octal": {
+      "source": "Octal",
+      "target": "8진수"
+    },
+    "1_number_format/2_override/ccs.debug.format.real": {
+      "source": "Real",
+      "target": "실수"
+    },
+    "1_number_format/2_override/ccs.debug.format.real.float": {
+      "source": "Real Float",
+      "target": "실수 부동 소수점"
+    },
+    "1_number_format/2_override/ccs.debug.format.scientific": {
+      "source": "Scientific",
+      "target": "지수 표기"
+    },
+    "1_number_format/2_override/ccs.debug.format.scientific.float": {
+      "source": "Scientific Float",
+      "target": "지수 표기 부동 소수점"
+    },
+    "1_number_format/2_override/ccs.debug.format.signedInt": {
+      "source": "Signed Int",
+      "target": "부호 있는 정수"
+    },
+    "1_number_format/2_override/ccs.debug.format.string": {
+      "source": "String",
+      "target": "문자열"
+    },
+    "1_watch-variable-toolbar-menu/1_number_format/1_default/ccs.debug.format.reset": {
+      "source": "Default",
+      "target": "기본값"
+    },
+    "1_watch-variable-toolbar-menu/1_number_format/2_override/ccs.debug.format.binary": {
+      "source": "Binary",
+      "target": "2진수"
+    },
+    "1_watch-variable-toolbar-menu/1_number_format/2_override/ccs.debug.format.decimal": {
+      "source": "Decimal",
+      "target": "10진수"
+    },
+    "1_watch-variable-toolbar-menu/1_number_format/2_override/ccs.debug.format.hex": {
+      "source": "Hex",
+      "target": "16진수"
+    },
+    "1_watch-variable-toolbar-menu/1_number_format/2_override/ccs.debug.format.octal": {
+      "source": "Octal",
+      "target": "8진수"
+    },
+    "1_watch-variable-toolbar-menu/1_number_format/2_override/ccs.debug.format.real": {
+      "source": "Real",
+      "target": "실수"
+    },
+    "1_watch-variable-toolbar-menu/1_number_format/2_override/ccs.debug.format.real.float": {
+      "source": "Real Float",
+      "target": "실수 부동 소수점"
+    },
+    "1_watch-variable-toolbar-menu/1_number_format/2_override/ccs.debug.format.scientific": {
+      "source": "Scientific",
+      "target": "지수 표기"
+    },
+    "1_watch-variable-toolbar-menu/1_number_format/2_override/ccs.debug.format.scientific.float": {
+      "source": "Scientific Float",
+      "target": "지수 표기 부동 소수점"
+    },
+    "1_watch-variable-toolbar-menu/1_number_format/2_override/ccs.debug.format.signedInt": {
+      "source": "Signed Int",
+      "target": "부호 있는 정수"
+    },
+    "1_watch-variable-toolbar-menu/1_number_format/2_override/ccs.debug.format.string": {
+      "source": "String",
+      "target": "문자열"
+    },
+    "ccs_scripts/ccsScriptsView.view": {
+      "source": "View",
+      "target": "보기(V)"
+    },
+    "ccs_scripts/ccsScriptsView.run": {
+      "source": "Run",
+      "target": "실행"
+    },
+    "ccs-console-context-menu/0_edit/ccs.copy.console": {
+      "source": "Copy",
+      "target": "복사(C)"
+    },
+    "ccs-console-context-menu/0_edit/ccs.copyAll.console": {
+      "source": "Copy All",
+      "target": "모두 복사"
+    },
+    "ccs-console-context-menu/0_edit/ccs.selectAll.console": {
+      "source": "Select All",
+      "target": "모두 선택"
+    },
+    "ccs-console-context-menu/1_clear/ccs.clear.output": {
+      "source": "Clear Output",
+      "target": "출력 내용 지우기"
+    },
+    "ccs-debug-target-config-context-menu/b_open/ccs.debug.targetConfigWidget.showHandlers": {
+      "source": "Open With...",
+      "target": "연결 프로그램..."
+    },
+    "ccs-watch-variable-view-toolbar-menu-delegate/1_watch-variable-toolbar-menu/1_number_format/1_default/ccs.debug.format.reset": {
+      "source": "Default",
+      "target": "기본값"
+    },
+    "ccs-watch-variable-view-toolbar-menu-delegate/1_watch-variable-toolbar-menu/1_number_format/2_override/ccs.debug.format.binary": {
+      "source": "Binary",
+      "target": "2진수"
+    },
+    "ccs-watch-variable-view-toolbar-menu-delegate/1_watch-variable-toolbar-menu/1_number_format/2_override/ccs.debug.format.decimal": {
+      "source": "Decimal",
+      "target": "10진수"
+    },
+    "ccs-watch-variable-view-toolbar-menu-delegate/1_watch-variable-toolbar-menu/1_number_format/2_override/ccs.debug.format.hex": {
+      "source": "Hex",
+      "target": "16진수"
+    },
+    "ccs-watch-variable-view-toolbar-menu-delegate/1_watch-variable-toolbar-menu/1_number_format/2_override/ccs.debug.format.octal": {
+      "source": "Octal",
+      "target": "8진수"
+    },
+    "ccs-watch-variable-view-toolbar-menu-delegate/1_watch-variable-toolbar-menu/1_number_format/2_override/ccs.debug.format.real": {
+      "source": "Real",
+      "target": "실수"
+    },
+    "ccs-watch-variable-view-toolbar-menu-delegate/1_watch-variable-toolbar-menu/1_number_format/2_override/ccs.debug.format.real.float": {
+      "source": "Real Float",
+      "target": "실수 부동 소수점"
+    },
+    "ccs-watch-variable-view-toolbar-menu-delegate/1_watch-variable-toolbar-menu/1_number_format/2_override/ccs.debug.format.scientific": {
+      "source": "Scientific",
+      "target": "지수 표기"
+    },
+    "ccs-watch-variable-view-toolbar-menu-delegate/1_watch-variable-toolbar-menu/1_number_format/2_override/ccs.debug.format.scientific.float": {
+      "source": "Scientific Float",
+      "target": "지수 표기 부동 소수점"
+    },
+    "ccs-watch-variable-view-toolbar-menu-delegate/1_watch-variable-toolbar-menu/1_number_format/2_override/ccs.debug.format.signedInt": {
+      "source": "Signed Int",
+      "target": "부호 있는 정수"
+    },
+    "ccs-watch-variable-view-toolbar-menu-delegate/1_watch-variable-toolbar-menu/1_number_format/2_override/ccs.debug.format.string": {
+      "source": "String",
+      "target": "문자열"
+    },
+    "debug-breakpoints-context-menu/d_properties/ccs.debug.breakpoint.rename": {
+      "source": "Rename Breakpoint",
+      "target": "중단점 이름 바꾸기"
+    },
+    "debug-threads-context-menu/bb_others/ccs.group_cores.toggle": {
+      "source": "Toggle Group Operations",
+      "target": "그룹 작업 전환"
+    },
+    "debug-threads-context-menu/bb_others/ccs.group_cores.create_group": {
+      "source": "Create Core Group...",
+      "target": "코어 그룹 만들기..."
+    },
+    "debug-threads-context-menu/bb_others/ccs.group_cores.edit_groups": {
+      "source": "Edit Core Groups...",
+      "target": "코어 그룹 편집..."
+    },
+    "debug-toolbar-menu/ccs.group_cores.toggle/ccs.group_cores.toggle": {
+      "source": "Toggle Group Operations",
+      "target": "그룹 작업 전환"
+    },
+    "debug-variables-context-menu/a_a_format/z_Number_Format/1_default/ccs.debug.format.reset.override": {
+      "source": "Default",
+      "target": "기본값"
+    },
+    "debug-variables-context-menu/a_a_format/z_Number_Format/2_override/ccs.debug.format.binary.override": {
+      "source": "Binary",
+      "target": "2진수"
+    },
+    "debug-variables-context-menu/a_a_format/z_Number_Format/2_override/ccs.debug.format.decimal.override": {
+      "source": "Decimal",
+      "target": "10진수"
+    },
+    "debug-variables-context-menu/a_a_format/z_Number_Format/2_override/ccs.debug.format.hex.override": {
+      "source": "Hex",
+      "target": "16진수"
+    },
+    "debug-variables-context-menu/a_a_format/z_Number_Format/2_override/ccs.debug.format.octal.override": {
+      "source": "Octal",
+      "target": "8진수"
+    },
+    "debug-variables-context-menu/a_a_format/z_Number_Format/2_override/ccs.debug.format.real.override": {
+      "source": "Real",
+      "target": "실수"
+    },
+    "debug-variables-context-menu/a_a_format/z_Number_Format/2_override/ccs.debug.format.scientific.override": {
+      "source": "Scientific",
+      "target": "지수 표기"
+    },
+    "debug-variables-context-menu/a_a_format/z_Number_Format/2_override/ccs.debug.format.signedInt.override": {
+      "source": "Signed Int",
+      "target": "부호 있는 정수"
+    },
+    "debug-variables-context-menu/a_a_format/z_Number_Format/2_override/ccs.debug.format.string.override": {
+      "source": "String",
+      "target": "문자열"
+    },
+    "debug-variables-context-menu/a_a_format/y_Cast_To_Type/ccs.cast.type.update": {
+      "source": "Cast To Type...",
+      "target": "형식으로 캐스팅..."
+    },
+    "debug-variables-context-menu/a_a_format/y_Cast_To_Type/ccs.cast.type.restoreType": {
+      "source": "Restore Original Value",
+      "target": "원래 값 복원"
+    },
+    "debug-variables-context-menu/a_a_format/z_Q-Values/ccs.qvalue.31": {
+      "source": "Q-Value(31)",
+      "target": "Q 값(31)"
+    },
+    "debug-variables-context-menu/a_a_format/z_Q-Values/ccs.qvalue.24": {
+      "source": "Q-Value(24)",
+      "target": "Q 값(24)"
+    },
+    "debug-variables-context-menu/a_a_format/z_Q-Values/ccs.qvalue.15": {
+      "source": "Q-Value(15)",
+      "target": "Q 값(15)"
+    },
+    "debug-variables-context-menu/a_a_format/z_Q-Values/ccs.qvalue.custom": {
+      "source": "Select Q-Value...",
+      "target": "Q 값 선택..."
+    },
+    "debug-variables-context-menu/a_a_format/z_Q-Values/ccs.qvalue.clear": {
+      "source": "Clear Q-Value",
+      "target": "Q 값 지우기"
+    },
+    "debug-variables-context-menu/a_a_format/ccs.debug.format.displayAsArray": {
+      "source": "Display as Array",
+      "target": "배열로 표시"
+    },
+    "debug-variables-context-menu/a_a_format/ccs.debug.format.restoreType": {
+      "source": "Restore Original Type",
+      "target": "원래 형식 복원"
+    },
+    "debug-variables-context-menu/a_b_memory/ccs.debug.watch.variable.openMemory.address": {
+      "source": "Open Memory at Address",
+      "target": "주소의 메모리 열기"
+    },
+    "debug-variables-context-menu/a_b_memory/ccs.debug.watch.variable.openMemory.value": {
+      "source": "Open Memory at Value",
+      "target": "값이 가리키는 메모리 열기"
+    },
+    "debug-watch-context-menu/a_a_format/z_Number_Format/1_default/ccs.debug.format.reset.override": {
+      "source": "Default",
+      "target": "기본값"
+    },
+    "debug-watch-context-menu/a_a_format/z_Number_Format/2_override/ccs.debug.format.binary.override": {
+      "source": "Binary",
+      "target": "2진수"
+    },
+    "debug-watch-context-menu/a_a_format/z_Number_Format/2_override/ccs.debug.format.decimal.override": {
+      "source": "Decimal",
+      "target": "10진수"
+    },
+    "debug-watch-context-menu/a_a_format/z_Number_Format/2_override/ccs.debug.format.hex.override": {
+      "source": "Hex",
+      "target": "16진수"
+    },
+    "debug-watch-context-menu/a_a_format/z_Number_Format/2_override/ccs.debug.format.octal.override": {
+      "source": "Octal",
+      "target": "8진수"
+    },
+    "debug-watch-context-menu/a_a_format/z_Number_Format/2_override/ccs.debug.format.real.override": {
+      "source": "Real",
+      "target": "실수"
+    },
+    "debug-watch-context-menu/a_a_format/z_Number_Format/2_override/ccs.debug.format.scientific.override": {
+      "source": "Scientific",
+      "target": "지수 표기"
+    },
+    "debug-watch-context-menu/a_a_format/z_Number_Format/2_override/ccs.debug.format.signedInt.override": {
+      "source": "Signed Int",
+      "target": "부호 있는 정수"
+    },
+    "debug-watch-context-menu/a_a_format/z_Number_Format/2_override/ccs.debug.format.string.override": {
+      "source": "String",
+      "target": "문자열"
+    },
+    "debug-watch-context-menu/a_a_format/y_Cast_To_Type/ccs.cast.type.update": {
+      "source": "Cast To Type...",
+      "target": "형식으로 캐스팅..."
+    },
+    "debug-watch-context-menu/a_a_format/y_Cast_To_Type/ccs.cast.type.restoreType": {
+      "source": "Restore Original Value",
+      "target": "원래 값 복원"
+    },
+    "debug-watch-context-menu/a_a_format/z_Q-Values/ccs.qvalue.31": {
+      "source": "Q-Value(31)",
+      "target": "Q 값(31)"
+    },
+    "debug-watch-context-menu/a_a_format/z_Q-Values/ccs.qvalue.24": {
+      "source": "Q-Value(24)",
+      "target": "Q 값(24)"
+    },
+    "debug-watch-context-menu/a_a_format/z_Q-Values/ccs.qvalue.15": {
+      "source": "Q-Value(15)",
+      "target": "Q 값(15)"
+    },
+    "debug-watch-context-menu/a_a_format/z_Q-Values/ccs.qvalue.custom": {
+      "source": "Select Q-Value...",
+      "target": "Q 값 선택..."
+    },
+    "debug-watch-context-menu/a_a_format/z_Q-Values/ccs.qvalue.clear": {
+      "source": "Clear Q-Value",
+      "target": "Q 값 지우기"
+    },
+    "debug-watch-context-menu/a_a_format/ccs.debug.format.displayAsArray": {
+      "source": "Display as Array",
+      "target": "배열로 표시"
+    },
+    "debug-watch-context-menu/a_a_format/ccs.debug.format.restoreType": {
+      "source": "Restore Original Type",
+      "target": "원래 형식 복원"
+    },
+    "debug-watch-context-menu/a_b_memory/ccs.debug.watch.variable.openMemory.address": {
+      "source": "Open Memory at Address",
+      "target": "주소의 메모리 열기"
+    },
+    "debug-watch-context-menu/a_b_memory/ccs.debug.watch.variable.openMemory.value": {
+      "source": "Open Memory at Value",
+      "target": "값이 가리키는 메모리 열기"
+    },
+    "debug-watch-context-menu/a_edit/ccs.debug.watch.updateExpressionValue": {
+      "source": "Update Expression Value",
+      "target": "식 값 업데이트"
+    },
+    "debug-watch-context-menu/ccs.debug.watch.export": {
+      "source": "Export...",
+      "target": "내보내기..."
+    },
+    "debug-watch-context-menu/ccs.debug.watch.import": {
+      "source": "Import...",
+      "target": "가져오기..."
+    },
+    "disassembly-view-data-context-menu/a_group/ccs.disassembly.copySelection": {
+      "source": "Copy",
+      "target": "복사(C)"
+    },
+    "disassembly-view-data-context-menu/b_group/ccs.disassembly.resumeAtLine": {
+      "source": "Resume at line",
+      "target": "해당 줄에서 실행 재개"
+    },
+    "disassembly-view-data-context-menu/b_group/ccs.disassembly.runToLine": {
+      "source": "Run to line",
+      "target": "해당 줄까지 실행"
+    },
+    "disassembly-view-data-context-menu/b_group/ccs.disassembly.moveToLine": {
+      "source": "Move to line",
+      "target": "줄로 이동"
+    },
+    "disassembly-view-data-context-menu/c_group/ccs.disassembly.showSource": {
+      "source": "Show source",
+      "target": "소스 표시"
+    },
+    "disassembly-view-data-context-menu/c_group/ccs.disassembly.showSymbols": {
+      "source": "Show symbols",
+      "target": "심볼 표시"
+    },
+    "menubar/4_view/2_views/1_console/ccs.cio.console": {
+      "source": "CIO",
+      "target": "CIO"
+    },
+    "menubar/4_view/2_views/1_console/ccs.debug.output": {
+      "source": "Debug Output",
+      "target": "디버그 출력"
+    },
+    "menubar/4_view/2_views/1_console/ccs.gel.output": {
+      "source": "GEL Output",
+      "target": "GEL 출력"
+    },
+    "menubar/4_view/2_views/1_console/ccs.scripting.console": {
+      "source": "Scripting Console",
+      "target": "스크립팅 콘솔"
+    },
+    "menubar/4_view/2_views/1_console/ccs.serial.console": {
+      "source": "Serial Console",
+      "target": "직렬 콘솔"
+    },
+    "menubar/4_view/2_views/ccs_debug/ccs.debug.openBreakpointsView": {
+      "source": "Breakpoints",
+      "target": "중단점"
+    },
+    "menubar/4_view/2_views/ccs_debug/ccs.debug.openCallStackView": {
+      "source": "Call Stack",
+      "target": "호출 스택"
+    },
+    "menubar/4_view/2_views/ccs_debug/ccs.debug.openDebugView": {
+      "source": "Launch/Target Execution",
+      "target": "시작/대상 실행"
+    },
+    "menubar/4_view/2_views/ccs_debug/ccs.debug.openTargetConfigView": {
+      "source": "Target Configurations",
+      "target": "대상 구성"
+    },
+    "menubar/4_view/2_views/ccs_debug/ccs.debug.openThreadsView": {
+      "source": "Threads",
+      "target": "스레드"
+    },
+    "menubar/4_view/2_views/ccs_debug/ccs.debug.openVariablesView": {
+      "source": "Variables",
+      "target": "변수"
+    },
+    "menubar/4_view/2_views/ccs_debug/ccs.debug.openWatchView": {
+      "source": "Watch",
+      "target": "조사식"
+    },
+    "menubar/4_view/2_views/ccs.connectedTargets.view": {
+      "source": "Connected Targets",
+      "target": "연결된 대상"
+    },
+    "menubar/4_view/2_views/ccs.gel.files.view.toggle": {
+      "source": "GEL Files",
+      "target": "GEL 파일"
+    },
+    "menubar/4_view/2_views/ccs.memory.allocation.view.toggle": {
+      "source": "Memory Allocation",
+      "target": "메모리 할당"
+    },
+    "menubar/4_view/2_views/ccs.memory.map.view.toggle": {
+      "source": "Memory Map",
+      "target": "메모리 맵"
+    },
+    "menubar/4_view/2_views/ccs.modules": {
+      "source": "Modules",
+      "target": "모듈"
+    },
+    "menubar/4_view/2_views/ccs.stack.usage.view.toggle": {
+      "source": "Stack Usage",
+      "target": "스택 사용량"
+    },
+    "menubar/6_debug/a_controls/ccs.profile_clock/ccs.profile_clock_sub/ccs.profile_clock_toggle": {
+      "source": "Enable",
+      "target": "사용(E)"
+    },
+    "menubar/6_debug/a_controls/ccs.profile_clock/ccs.profile_clock_sub/ccs.profile_clock_show": {
+      "source": "Show",
+      "target": "표시"
+    },
+    "menubar/6_debug/a_controls/ccs.profile_clock/ccs.profile_clock_sub/ccs.profile_clock_hide": {
+      "source": "Hide",
+      "target": "숨기기"
+    },
+    "menubar/6_debug/a_controls/ccs.profile_clock/ccs.profile_clock_sub/ccs.profile_clock_reset": {
+      "source": "Reset",
+      "target": "재설정(R)"
+    },
+    "menubar/6_debug/a_controls/ccs.profile_clock/ccs.profile_clock_sub/ccs.profile_clock_setup": {
+      "source": "Setup...",
+      "target": "설정..."
+    },
+    "menubar/6_debug/b_configuration/ccs.program_load/load1/ccs.program_load.load_program": {
+      "source": "Load Program...",
+      "target": "프로그램 로드..."
+    },
+    "menubar/6_debug/b_configuration/ccs.program_load/load1/ccs.program_load.reload_program": {
+      "source": "Reload Program",
+      "target": "프로그램 다시 로드"
+    },
+    "menubar/6_debug/b_configuration/ccs.program_load/load1/ccs.program_load.verify_program": {
+      "source": "Verify Program...",
+      "target": "프로그램 검증..."
+    },
+    "menubar/6_debug/b_configuration/ccs.program_load/load2/ccs.program_load.load_symbols": {
+      "source": "Load Symbols...",
+      "target": "심볼 로드..."
+    },
+    "menubar/6_debug/b_configuration/ccs.program_load/load2/ccs.program_load.reload_symbols": {
+      "source": "Reload Symbols",
+      "target": "심볼 다시 로드"
+    },
+    "menubar/6_debug/b_configuration/ccs.program_load/load2/ccs.program_load.add_symbols": {
+      "source": "Add Symbols...",
+      "target": "심볼 추가..."
+    },
+    "menubar/6_debug/b_configuration/ccs.program_load/load2/ccs.program_load.remove_symbols": {
+      "source": "Remove All Symbols",
+      "target": "모든 심볼 제거"
+    },
+    "menubar/6_debug/b_configuration/ccs.source_lookup.modify": {
+      "source": "Edit Source Paths...",
+      "target": "소스 경로 편집..."
+    },
+    "menubar/6_debug/c_threads/ccs.debug.disassembly.stepOver": {
+      "source": "Assembly Step Over",
+      "target": "어셈블리 명령 단위로 건너뛰기"
+    },
+    "menubar/6_debug/c_threads/ccs.debug.disassembly.stepInto": {
+      "source": "Assembly Step Into",
+      "target": "어셈블리 명령 단위로 들어가기"
+    },
+    "modules/1_load/ccs.modules.load.symbols.for.selected.module": {
+      "source": "Load Symbols",
+      "target": "심볼 로드"
+    },
+    "modules/1_load/ccs.modules.reload.program": {
+      "source": "Reload Program",
+      "target": "프로그램 다시 로드"
+    },
+    "modules/1_load/ccs.modules.remove.symbols": {
+      "source": "Remove Symbols",
+      "target": "심볼 제거"
+    },
+    "modules/1_load/ccs.modules.verify.program": {
+      "source": "Verify Program",
+      "target": "프로그램 검증"
+    },
+    "modules/2_open_source_and_memory/ccs.modules.open.memory": {
+      "source": "Open Memory",
+      "target": "메모리 열기"
+    },
+    "modules/2_open_source_and_memory/ccs.modules.open.source": {
+      "source": "Open Source",
+      "target": "소스 열기"
+    },
+    "modules/3_properties/ccs.modules.open.properties": {
+      "source": "Properties...",
+      "target": "속성..."
+    },
+    "navigator-context-menu/6c_ccs_debug/ccs.debug.selected.project": {
+      "source": "Debug Project",
+      "target": "프로젝트 디버그"
+    },
+    "navigator-context-menu/6c_ccs_debug/ccs.flash.selected.project": {
+      "source": "Flash Project",
+      "target": "프로젝트 플래시 프로그래밍"
+    },
+    "navigator-context-menu/6c_ccs_debug/ccs.console.scripting.runFile": {
+      "source": "Run Script",
+      "target": "스크립트 실행"
+    },
+    "navigator-context-menu/6c_ccs_debug/ccs.debug.targetConfigMenu.launch": {
+      "source": "Start Project-less Debug",
+      "target": "프로젝트 없이 디버그 시작"
+    },
+    "navigator-context-menu/6c_ccs_debug/ccs.debug.targetConfigMenu.resetDebugProbeConnection": {
+      "source": "Reset Debug Probe Connection S/N",
+      "target": "디버그 프로브 연결 일련번호 초기화"
+    },
+    "register-view-context-menu/a/ccs.register.view.copy": {
+      "source": "Copy",
+      "target": "복사(C)"
+    },
+    "register-view-context-menu/a/ccs.register.view.watch": {
+      "source": "Watch",
+      "target": "조사식"
+    },
+    "register-view-context-menu/z_Number_Format/1_default/ccs.debug.format.reset.override": {
+      "source": "Default",
+      "target": "기본값"
+    },
+    "register-view-context-menu/z_Number_Format/2_override/ccs.debug.format.binary.override": {
+      "source": "Binary",
+      "target": "2진수"
+    },
+    "register-view-context-menu/z_Number_Format/2_override/ccs.debug.format.decimal.override": {
+      "source": "Decimal",
+      "target": "10진수"
+    },
+    "register-view-context-menu/z_Number_Format/2_override/ccs.debug.format.hex.override": {
+      "source": "Hex",
+      "target": "16진수"
+    },
+    "register-view-context-menu/z_Number_Format/2_override/ccs.debug.format.octal.override": {
+      "source": "Octal",
+      "target": "8진수"
+    },
+    "register-view-context-menu/z_Number_Format/2_override/ccs.debug.format.real.float.override": {
+      "source": "Real Float",
+      "target": "실수 부동 소수점"
+    },
+    "register-view-context-menu/z_Number_Format/2_override/ccs.debug.format.scientific.float.override": {
+      "source": "Scientific Float",
+      "target": "지수 표기 부동 소수점"
+    },
+    "register-view-context-menu/z_Number_Format/2_override/ccs.debug.format.signedInt.override": {
+      "source": "Signed Int",
+      "target": "부호 있는 정수"
+    },
+    "register-view-context-menu/z_Number_Format/2_override/ccs.debug.format.string.override": {
+      "source": "String",
+      "target": "문자열"
+    }
+  },
+  "submenus": {
+    "menubar/6_ccs_project": {
+      "source": "Project",
+      "target": "프로젝트"
+    },
+    "menubar/7_ccs.gel": {
+      "source": "Scripts",
+      "target": "스크립트"
+    }
+  },
+  "ui": {
+    "getting-started": {
+      "selector": "#ccs-gs-common-actions, #ccs-gs-secondary-container, #ccs-gs-show-on-startup",
+      "messages": {
+        "Common actions": "자주 사용하는 작업",
+        "Create a new project": "새 프로젝트 만들기",
+        "with the": "사용 도구:",
+        "with": "사용 도구:",
+        "Browse software and examples": "소프트웨어 및 예제 찾아보기",
+        "Resource Explorer": "리소스 탐색기",
+        "Get started with AI": "AI로 시작하기",
+        "Set up an AI assistant": "AI 도우미 설정",
+        "Select an agent, configure a model, and enable MCP servers to enhance your development experience. Learn more": "에이전트와 모델을 설정하고 MCP 서버를 활성화해 개발 환경을 구성하세요. 자세한 내용은",
+        "here": "여기",
+        "User guide": "사용자 가이드",
+        "Overview": "개요",
+        "Getting started": "시작하기",
+        "Projects and build": "프로젝트 및 빌드",
+        "Debug": "디버그",
+        "Themes": "테마",
+        "Show on startup": "시작할 때 표시"
+      }
+    }
+  }
+}

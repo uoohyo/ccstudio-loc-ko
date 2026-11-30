@@ -1,0 +1,5 @@
+{
+  "enableCommand": "TI 전용 번역 자동 적용 설정",
+  "disableCommand": "TI 전용 번역 자동 적용 해제",
+  "statusCommand": "언어팩 적용 상태 보기"
+}
