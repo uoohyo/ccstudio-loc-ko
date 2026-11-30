@@ -2,6 +2,8 @@
 
 ## 0.1.0 - 2026-11-30
 
+- Reconnect automatic translation when a native CCS relaunch inherits a stale companion marker.
+
 - Add CI package artifacts and version-tag publishing to Open VSX and GitHub Releases.
 - Add the extension icon and a centered README banner with status badges and documentation links.
 
