@@ -9,6 +9,22 @@
     "type": "git",
     "url": "https://github.com/uoohyo/ccstudio-loc-ko"
   },
+  "homepage": "https://github.com/uoohyo/ccstudio-loc-ko",
+  "bugs": {
+    "url": "https://github.com/uoohyo/ccstudio-loc-ko/issues"
+  },
+  "keywords": [
+    "CCStudio",
+    "CCS",
+    "Code Composer Studio",
+    "language pack",
+    "localization",
+    "Theia",
+    "ko",
+    "Korean",
+    "한국어",
+    "언어팩"
+  ],
   "engines": {
     "vscode": "^1.110.1"
   },

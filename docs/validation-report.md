@@ -108,17 +108,19 @@ TCP 디버깅 포트는 사용하지 않는다. `--remote-debugging-pipe`의 부
 
 ## 패키지 식별
 
-최종 파일: `ccstudio-loc-ko-0.1.0.vsix` (402,128 bytes).
+최종 파일: `ccstudio-loc-ko-0.1.0.vsix` (402,899 bytes).
 
 ```text
-SHA-256: 2fc08279b86fd91029af5d3a4af8f86936e92dd90dd3ce24701c93b47cd43fe8
+SHA-256: 36aa1ae5a1dc88e79fdb9b8e2bf7076cb1b313318ce40d766178db0a6b93c389
 ```
 
-패키지의 실행 코드와 번역 JSON이 소스 파일과 동일함을 확인했다.
+패키지의 실행 코드와 번역 JSON이 소스 파일과 동일함을 확인했다. 검색 키워드·GitHub 링크·변경 이력을 반영한 패키징 검사에서 실행 코드와 번역 파일의 바이트가 CCS 설치 시험에 사용한 패키지와 동일함을 확인했다. 이 메타데이터 갱신 후 CCS 설치·재시작 시험은 반복하지 않았다.
+
+CCS 설치·재시작 시험에 사용한 패키지의 SHA-256: `2fc08279b86fd91029af5d3a4af8f86936e92dd90dd3ce24701c93b47cd43fe8`.
 
 ## 게시 상태와 출처
 
-로컬 패키지 제작과 공개 게시를 구분한다. GitHub push, Open VSX 업로드, 게시 계정의 약관 동의·namespace 권한 확인은 수행하지 않았다. 게시 절차는 [publishing.md](publishing.md)를 참조한다. 제공한 GitHub Actions workflow의 원격 실행도 아직 수행하지 않았다.
+로컬 패키지 제작과 공개 게시를 구분한다. 두 GitHub 저장소에 소스를 push했다. Open VSX 업로드, 게시 계정의 약관 동의·namespace 권한 확인은 수행하지 않았다. 게시 절차는 [publishing.md](publishing.md)를 참조한다. GitHub Actions workflow의 원격 실행 결과는 확인하지 않았다.
 
 원본 도구는 MIT, Microsoft 자료는 MIT, Theia 자료는 EPL-2.0, TI 파생 문구는 제공된 TI Text File License를 따른다. 관련 고지는 `licenses/`에 포함하며 CCS 설치 아카이브·컴파일러·TI 구현 소스는 배포하지 않는다.
 

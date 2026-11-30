@@ -17,3 +17,11 @@ Namespace 생성은 필요한 경우에만 실행합니다. 실제 토큰은 저
 계정 약관 동의, namespace 권한 확인, 레지스트리의 게시 심사와 실제 업로드는 로컬 VSIX 제작과 별개입니다. 본 패키지는 TI 공식 확장이 아니며, 보조 기능은 Windows의 지정 CCS 버전에서만 검증합니다.
 
 공식 절차: [Open VSX Publishing Extensions](https://github.com/eclipse-openvsx/openvsx/wiki/Publishing-Extensions).
+
+## 패키지 표시 정보
+
+`package.json`의 검색 키워드에는 CCStudio, CCS, Code Composer Studio, language pack, localization, Theia, ko, Korean, 한국어, 언어팩이 포함됩니다. 홈페이지는 [GitHub 저장소](https://github.com/uoohyo/ccstudio-loc-ko), 오류 신고는 [Issues](https://github.com/uoohyo/ccstudio-loc-ko/issues)로 연결합니다. 변경 이력은 루트의 [CHANGELOG.md](../CHANGELOG.md)에 기록하며 VSIX에도 포함합니다. 게시 전 `Unreleased` 항목에 실제 배포 버전과 날짜를 반영합니다.
+
+아이콘은 256×256px PNG를 권장하며 최소 크기는 128×128px입니다. 파일을 `images/icon.png`에 추가한 뒤 `package.json`에 `"icon": "images/icon.png"`를 지정합니다. SVG는 `vsce` 게시용 아이콘으로 사용할 수 없습니다. 아이콘 파일이 없는 동안에는 `icon` 필드를 설정하지 않습니다.
+
+규격: [Extension Manifest](https://code.visualstudio.com/api/references/extension-manifest), [Publishing Extensions](https://code.visualstudio.com/api/working-with-extensions/publishing-extension).

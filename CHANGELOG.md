@@ -1,0 +1,11 @@
+# Changelog
+
+## Unreleased
+
+- Add Korean translations for VS Code-derived and Theia interface strings in CCStudio IDE 21.1.0.12__1.12.1.
+- Add an optional Windows companion for TI commands, menus, and selected start-page text without modifying the CCS installation.
+- Add one-time setup, automatic startup and relaunch, a desktop shortcut, and commands to disable translation or inspect its status.
+- Validate translation keys, placeholders, the supported CCS installation, and restoration behavior.
+- Include English and Korean search keywords, GitHub homepage and issue links, and license notices.
+
+Build console output and every TI dialog are outside the translation coverage. See the [validation report](https://github.com/uoohyo/ccstudio-loc-ko/blob/main/docs/validation-report.md) for tested behavior and limitations.
