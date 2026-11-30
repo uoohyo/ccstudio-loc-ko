@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.2 - 2026-12-01
 
 - Translate delayed dialog titles, restored view captions, and contextual project commands while preserving user values and command handlers.
 - Validate real CCS menus, hovers, project properties, builds, language handoff, and restart cancellation in the existing workspace.
@@ -11,20 +11,18 @@
 - Add bundled Microsoft extension declaration catalogs, numbered debugger view titles, scoped empty-state messages, and XDS register headings.
 - Report unresolved webview, extension-host, and data-backed text separately from verified translations.
 
-## 0.1.2 - 2026-11-30
-
 - Wait for the CCS process to exit before releasing companion ownership or handing off to another language pack.
-- Test MCP port ownership, settings preservation, repeated shortcuts, and compiler/debugger display values in isolated CCS profiles.
+- Verify single-instance MCP port ownership and document TI MCP port collisions reproduced with multiple CCS instances even without the language pack.
 
 - Add a source and metadata audit for untranslated UI candidates, with pinned installation hashes and explicit review statuses.
 - Expand compiler/debugger metadata labels, target editor captions, settings descriptions, and AI setup labels while preserving input values.
 - Complete the pinned VS Code and Theia Korean translation catalogs and expand TI menus, dialogs, tooltips, and view captions.
 - Translate activity-bar hover text and remove inconsistent access-key suffixes from top-level menu titles.
 - Apply the companion after a confirmed Display Language change and synchronize explicit enable/disable commands with the display language.
-- Isolate commands, shortcuts, storage, and session ownership by extension identity and CCS profile; hand off between different locales and reject overlapping providers.
+- Isolate commands, storage, and session ownership by extension identity and existing CCS configuration; hand off between different locales and reject overlapping providers.
 - Preserve unsaved documents when native restart is cancelled and reject changed restart configurations.
 - Restrict companion activation to supported Windows CCS hosts and document macOS/Linux verification limits.
-- Verify text/attribute restoration, protected user content, language-pack coexistence, and normal/shortcut relaunches.
+- Verify text/attribute restoration, protected user content, language-pack coexistence, and normal relaunches.
 - Restore the Apply and Restart setup notification and allow for registry metadata propagation during publishing.
 
 ## 0.1.1 - 2026-11-30

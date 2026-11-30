@@ -6,7 +6,7 @@
 
 `validate.yml`은 push·PR·수동 실행에서 카탈로그, 테스트, VSIX 내용을 검증합니다. `language-pack-vsix` artifact에 VSIX와 `SHA256SUMS`를 30일간 보관합니다. 템플릿 저장소의 `generated-language-pack-vsix`는 영어 원문을 담은 생성 시험용이며 실제 프랑스어 번역 배포본이 아닙니다.
 
-게시 전 해당 main 커밋의 CI가 성공해야 합니다. Actions에서 VSIX를 내려받아 정확한 Windows CCS 기준 버전의 새 프로필에서 설치·적용·재시작·해제를 확인합니다. CI가 실제 CCS 화면 또는 하드웨어 시험을 대신하지는 않습니다.
+게시 전 해당 main 커밋의 CI가 성공해야 합니다. Actions에서 VSIX를 내려받아 정확한 Windows CCS 기준 버전의 기존 설정과 작업공간에서 설치·적용·재시작·해제를 확인합니다. 사용자 설정과 작업공간을 보존하고 새 프로필이나 바로가기를 만들지 않습니다. CI가 실제 CCS 화면 또는 하드웨어 시험을 대신하지는 않습니다.
 
 ## 첫 게시 인증
 
