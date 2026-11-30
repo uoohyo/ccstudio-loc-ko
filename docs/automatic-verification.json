@@ -1,8 +1,8 @@
 [
   {
-    "step": "first-enable",
+    "step": "ide-restart",
     "state": "applied",
-    "ccsPid": 25736,
+    "ccsPid": 16088,
     "report": {
       "ready": true,
       "commands": 292,
@@ -14,7 +14,7 @@
   {
     "step": "ccs-relaunch",
     "state": "applied",
-    "ccsPid": 23052,
+    "ccsPid": 12020,
     "report": {
       "ready": true,
       "commands": 292,
@@ -26,7 +26,7 @@
   {
     "step": "normal-launch",
     "state": "applied",
-    "ccsPid": 33404,
+    "ccsPid": 2344,
     "report": {
       "ready": true,
       "commands": 292,
@@ -38,14 +38,12 @@
   {
     "step": "shortcut-script",
     "state": "applied",
-    "ccsPid": 29316,
+    "ccsPid": 15024,
     "report": {
       "ready": true,
-      "commands": 291,
+      "commands": 292,
       "menus": 115,
-      "mismatches": [
-        "ccs.update"
-      ],
+      "mismatches": [],
       "staticTexts": 17
     }
   },

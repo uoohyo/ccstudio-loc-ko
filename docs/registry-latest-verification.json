@@ -1,0 +1,20 @@
+{
+  "date": "2026-11-30",
+  "requestedVersion": "0.1.1",
+  "publishedVsixSha256": "9cc91a0ef3be3d29260d63925440caefa11ab29a5202e88bfb01ac8c1a905323",
+  "publicDownloadVerified": true,
+  "ccsAvailableVersions": [
+    "0.1.1",
+    "0.1.0"
+  ],
+  "ccsFilteredVersions": [
+    "0.1.0"
+  ],
+  "ccsPlatform": "win32-x64",
+  "ccsSupportedApi": "1.110.1",
+  "defaultSelectedVersion": "0.1.0",
+  "explicitVersionInstallPassed": false,
+  "explicitVersionInstallError": "Deployment of extension with ID vscode-extension://uoohyo.ccstudio-loc-ko/ and options {\"version\":\"0.1.1\"} failed.",
+  "directVsixInstallPassed": true,
+  "cause": "Not confirmed"
+}

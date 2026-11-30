@@ -4,8 +4,8 @@
 
 - 검증 기준: CCStudio IDE `21.1.0.12__1.12.1`, Theia `1.70.2`, VS Code API `1.110.1`, Windows, Electron `37.2.1`.
 - 원본 템플릿: `ccstudio-loc-template`. 다른 언어 개발자가 영어 원본과 번역 키를 유지하면서 새 VSIX 프로젝트를 생성한다.
-- 한국어 확장: `ccstudio-loc-ko`, publisher `uoohyo`, 버전 `0.1.0`.
-- 설치 파일: `ccstudio-loc-ko-0.1.0.vsix`. 런타임은 CCS에 포함된 Node.js를 사용한다.
+- 한국어 확장: `ccstudio-loc-ko`, publisher `uoohyo`, 버전 `0.1.1`.
+- 설치 파일: `ccstudio-loc-ko-0.1.1.vsix`. 런타임은 CCS에 포함된 Node.js를 사용한다.
 
 실제 CCS 설치 및 재시작 시험은 새로 만든 빈 작업 공간과 별도 설정 디렉터리에서 진행한다. 사용 중인 펌웨어 작업 공간과 장치는 시험 대상에 포함하지 않는다.
 
@@ -19,7 +19,7 @@
 | TI 별도 메뉴 문구 | 150 | 150 |
 | TI 상위 메뉴 | 2 | 2 |
 | 시작 화면 고정 문구 | 17 | 17 |
-| 확장 자체 안내·명령 문구 | 10 | 10 |
+| 확장 자체 안내·명령 문구 | 7 | 7 |
 
 이 수치는 CCS 전체 화면의 번역 완료율이 아니다. 항목 일부는 화면 상태에 따라 나타나지 않으며, 기술 용어·제품명처럼 영어를 유지하는 값도 있다. VS Code 기반 항목 2,651개는 영어 원문으로 남는다. CCS의 모든 프로젝트 속성 대화상자와 웹뷰를 번역한 것은 아니다.
 
@@ -30,8 +30,8 @@ Microsoft 한국어 번역의 기준은 vscode-loc 커밋 `ffdb110f9daede6459e46
 ## 설치와 자동 적용 구조
 
 1. CCS 확장 검색에서 `uoohyo.ccstudio-loc-ko`를 설치하거나 공개 VSIX를 설치한다.
-2. 최초 안내의 **적용하고 다시 시작**을 선택한다. 미뤘다면 명령 팔레트의 **TI 전용 번역 자동 적용 설정**을 실행한다.
-3. 확장은 현재 작업 공간과 설정 경로를 기록하고, 기존 CCS의 종료를 기다리는 보조 실행기를 시작한 뒤 정상 종료 명령을 호출한다.
+2. 지원되는 설치본에서는 확장이 자동 적용 설정과 바로가기를 조용히 준비한다. 설치 직후 자체 재시작 알림을 띄우거나 CCS를 종료하지 않는다.
+3. IDE의 재시작 안내를 따르거나 `Relaunch CCS`를 실행한다. 확장은 기록한 작업 공간과 설정 경로로 보조 실행기를 연결하고 정상 종료 절차를 유지한다.
 4. 보조 실행기가 CCS를 전용 파이프로 시작하고, 한국어 표시 언어와 TI 추가 번역을 적용한다.
 5. 다음 일반 실행에서는 확장이 저장된 설정에 따라 번역 모드로 자동 전환한다. 전용 바로가기는 보조 실행기로 직접 진입한다.
 
@@ -65,8 +65,10 @@ TCP 디버깅 포트는 사용하지 않는다. `--remote-debugging-pipe`의 부
 | 시나리오 | 결과 |
 | --- | --- |
 | 실제 VSIX 설치·한국어 UI·실행부 보존·복원 | 통과 |
-| CCS 확장 검색 모델 조회·Open VSX 직접 설치·한국어 UI | 통과 |
-| 최초 설정 후 자동 재시작 | 통과 |
+| CCS 확장 검색·온라인 설치·한국어 UI (`0.1.0`) | 통과 |
+| CCS의 `0.1.1` 버전 지정 온라인 설치 | 미통과: 배포 요청 실패 |
+| CCS 기본 설치의 최신 버전 자동 선택 | 미통과: 검사 시 0.1.0 선택 |
+| 설치 직후 자체 안내·자동 종료 없음, IDE 재시작 후 적용 | 통과 |
 | 번역 모드의 `Relaunch CCS` | 통과 |
 | 일반 CCS 실행에서 번역 모드 자동 전환 | 통과 |
 | 전용 바로가기의 실행 스크립트 | 통과 |
@@ -76,7 +78,7 @@ TCP 디버깅 포트는 사용하지 않는다. `--remote-debugging-pipe`의 부
 | 번역 처리 오류 후 CCS 유지 | 통과 |
 | 한글이 포함된 프로필 경로 | 실패: 번들 Node.js 디렉터리 생성 단계에서 종료 코드 5 |
 
-자동 실행 시험 중 업데이트 확인이 진행 중인 한 회차에서는 `ccs.update`의 현재 문구가 기준 원문과 달라 해당 제목을 덮어쓰지 않았다. 이 회차는 명령 291개를 적용하고 불일치 1개를 기록했으며, 나머지 기록은 명령 292개·불일치 0개였다. 자동 실행 성공과 모든 문자열의 일치를 동일하게 취급하지 않는다.
+이번 자동 실행 시험의 네 적용 회차는 모두 명령 292개·메뉴 115개·고정 문구 17개·원문 불일치 0개였다. 실행 중 동적으로 바뀌어 기준 원문과 달라진 제목은 덮어쓰지 않는 정책을 유지한다.
 
 근거: [자동 실행 검사 결과](automatic-verification.json), [일반 모드 복귀 검사](fallback-verification.json), `tests/automatic-smoke.mjs`, `tests/fallback-smoke.mjs`. 시험용 제어 확장은 지정된 종료·재시작 명령만 호출하며 번역 문자열을 제공하지 않는다.
 
@@ -109,27 +111,33 @@ TCP 디버깅 포트는 사용하지 않는다. `--remote-debugging-pipe`의 부
 
 ## 패키지 식별
 
-공개 파일: `ccstudio-loc-ko-0.1.0.vsix` (550,062 bytes).
+공개 파일: `ccstudio-loc-ko-0.1.1.vsix` (550,120 bytes).
 
 ```text
-SHA-256: 6104ff8d5bed7da4a27fa1fb9f93ecf1c49fed495e7e8e5d4ae3e7f71f6ee921
-Source: 2c9fa38bc442227f53fe35187f49487118cc86ef
-Tag: v0.1.0
+SHA-256: 9cc91a0ef3be3d29260d63925440caefa11ab29a5202e88bfb01ac8c1a905323
+Source: b632f76bfd1524376602f4f4230951557c37dc3f
+Tag: v0.1.1
 ```
 
-[검증 CI](https://github.com/uoohyo/ccstudio-loc-ko/actions/runs/46347147350)가 만든 VSIX를 그대로 설치·자동 재시작·해제 시험과 게시에 사용했다. GitHub Release의 파일 해시와 Open VSX에서 다시 내려받은 파일의 SHA-256이 위 값과 일치한다. 태그 이후의 문서 및 CI 수정은 공개된 `0.1.0` 패키지에 포함되지 않는다.
+[검증 CI](https://github.com/uoohyo/ccstudio-loc-ko/actions/runs/46352109620)가 만든 VSIX를 그대로 설치·자동 재시작·해제 시험과 게시에 사용했다. GitHub Release의 파일 해시와 Open VSX에서 다시 내려받은 파일의 SHA-256이 위 값과 일치한다. 태그 이후의 문서 및 CI 수정은 공개된 `0.1.1` 패키지에 포함되지 않는다.
+
+자동 적용을 해제했거나 이전 버전의 안내에서 적용을 미룬 설정은 자동으로 활성화하지 않는다. 필요할 때 **TI 전용 번역 자동 적용 설정** 명령으로 활성화한다.
 
 공개 패키지는 CCS의 native relaunch가 보조 실행기 표시 환경변수만 상속하는 경우에도 실제 보조 프로세스의 생존 여부를 확인한다. 프로세스가 없으면 자동 적용 경로로 다시 진입한다. 회귀 검사와 실제 `Relaunch CCS` 시험을 통과했다.
 
 ## 게시 상태와 출처
 
-2026-11-30에 [Open VSX 0.1.0](https://open-vsx.org/extension/uoohyo/ccstudio-loc-ko)과 [GitHub Release v0.1.0](https://github.com/uoohyo/ccstudio-loc-ko/releases/tag/v0.1.0)을 공개했다. [게시 workflow](https://github.com/uoohyo/ccstudio-loc-ko/actions/runs/46349461053)는 성공했다. [템플릿 CI](https://github.com/uoohyo/ccstudio-loc-template/actions/runs/46347166347)도 프로젝트 생성·검사·패키징·artifact 보관을 통과했다. 템플릿 자체는 확장으로 게시하지 않는다.
+2026-11-30에 [Open VSX 0.1.1](https://open-vsx.org/extension/uoohyo/ccstudio-loc-ko)과 [GitHub Release v0.1.1](https://github.com/uoohyo/ccstudio-loc-ko/releases/tag/v0.1.1)을 공개했다. [게시 workflow](https://github.com/uoohyo/ccstudio-loc-ko/actions/runs/46352691672)는 성공했다. [템플릿 CI](https://github.com/uoohyo/ccstudio-loc-template/actions/runs/46352103388)도 프로젝트 생성·검사·패키징·artifact 보관을 통과했다. 템플릿 자체는 확장으로 게시하지 않는다.
 
-Open VSX의 검색 API와 실제 CCS의 `VSXExtensionsModel` 검색에서 확장을 확인했다. 빈 프로필에서 검색 결과의 설치 기능으로 `0.1.0`을 내려받아 설치한 뒤 한국어 UI·실행부 보존·복원을 확인했다. 검색창을 마우스로 조작하는 시험은 아니며 CCS가 사용하는 검색·설치 모델을 호출했다. 근거: [온라인 설치 확인](registry-verification.json), [온라인 설치 UI 검사](registry-ui-verification.json).
+Open VSX의 공개 API에는 `0.1.1`과 다운로드 파일이 존재하며 게시 workflow의 파일 해시 검사도 통과했다. 실제 CCS의 전체 버전 조회에는 `0.1.1`과 `0.1.0`이 포함되지만, 시험 환경의 플랫폼별 v2 조회는 `0.1.0`만 반환했다. 기본 설치는 `0.1.0`을 선택했고 `0.1.1`을 지정한 설치 요청도 실패했다. 일반 API와 CCS 경로의 조회 차이에 대한 원인은 확정하지 않았다. 최신 버전 자동 선택과 `0.1.1` 온라인 설치를 통과로 표시하지 않는다. 근거: [최신 버전 온라인 설치 확인](registry-latest-verification.json).
+
+`0.1.0`은 빈 프로필에서 CCS의 `VSXExtensionsModel` 검색·설치 기능으로 내려받아 한국어 UI·실행부 보존·복원을 확인했다. 이 이전 버전의 결과는 [온라인 설치 확인](registry-verification.json), [온라인 설치 UI 검사](registry-ui-verification.json)에 보존한다. 검색창을 마우스로 조작하는 시험은 아니며 CCS가 사용하는 검색·설치 모델을 호출했다.
+
+현재 `0.1.1`의 검증된 설치 경로는 [GitHub Release의 VSIX](https://github.com/uoohyo/ccstudio-loc-ko/releases/download/v0.1.1/ccstudio-loc-ko-0.1.1.vsix)를 내려받아 CCS의 `Install from VSIX...`로 설치하는 것이다. 해당 파일로 설치 직후 대기, IDE 재시작에 따른 적용, 이후 재실행·해제·일반 모드 복귀를 모두 통과했다.
 
 현재 namespace의 `verified` 값은 `false`다. 소유권 승인과 Trusted Publisher 등록은 남아 있으며, 현재 배포는 GitHub의 `open-vsx` 환경에 저장된 `OVSX_PAT`를 사용한다. 해당 환경은 `v*` 태그만 허용한다. 미인증 확장을 설치할 때 CCS는 확인창을 표시하며 제한 모드에서는 별도 안내도 나타난다. 사용자 설정과 확장 추천 설정은 변경하지 않는다.
 
-태그 배포는 성공한 동일 커밋의 CI 파일을 재사용하고, 원격 파일의 SHA-256을 검증한 뒤 Release를 공개한다. Open VSX 업로드 직후 메타데이터 반영이 늦을 경우 최대 약 60초 동안 재조회한다. 반영이 더 늦으면 같은 태그의 workflow를 재실행한다. 이미 게시된 파일과 바이트가 다르면 실패하며 같은 버전을 덮어쓰지 않는다. 자세한 운영 절차와 Trusted Publishing 전환 값은 [publishing.md](publishing.md)를 따른다.
+태그 배포는 성공한 동일 커밋의 CI 파일을 재사용하고, 원격 파일의 SHA-256을 검증한 뒤 Release를 공개한다. Open VSX 업로드 직후 메타데이터 반영이 늦을 경우 최대 약 12분 동안 재조회한다. 반영이 더 늦으면 같은 태그의 workflow를 재실행한다. 이미 게시된 파일과 바이트가 다르면 실패하며 같은 버전을 덮어쓰지 않는다. 자세한 운영 절차와 Trusted Publishing 전환 값은 [publishing.md](publishing.md)를 따른다.
 
 원본 도구는 MIT, Microsoft 자료는 MIT, Theia 자료는 EPL-2.0, TI 파생 문구는 제공된 TI Text File License를 따른다. 관련 고지는 `licenses/`에 포함하며 CCS 설치 아카이브·컴파일러·TI 구현 소스는 배포하지 않는다.
 
