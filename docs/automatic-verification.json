@@ -2,6 +2,7 @@
   {
     "step": "first-enable",
     "state": "applied",
+    "ccsPid": 25736,
     "report": {
       "ready": true,
       "commands": 292,
@@ -13,6 +14,7 @@
   {
     "step": "ccs-relaunch",
     "state": "applied",
+    "ccsPid": 23052,
     "report": {
       "ready": true,
       "commands": 292,
@@ -24,6 +26,19 @@
   {
     "step": "normal-launch",
     "state": "applied",
+    "ccsPid": 33404,
+    "report": {
+      "ready": true,
+      "commands": 292,
+      "menus": 115,
+      "mismatches": [],
+      "staticTexts": 17
+    }
+  },
+  {
+    "step": "shortcut-script",
+    "state": "applied",
+    "ccsPid": 29316,
     "report": {
       "ready": true,
       "commands": 291,
@@ -31,17 +46,6 @@
       "mismatches": [
         "ccs.update"
       ],
-      "staticTexts": 17
-    }
-  },
-  {
-    "step": "shortcut-script",
-    "state": "applied",
-    "report": {
-      "ready": true,
-      "commands": 292,
-      "menus": 115,
-      "mismatches": [],
       "staticTexts": 17
     }
   },
