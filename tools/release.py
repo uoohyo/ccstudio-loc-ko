@@ -24,7 +24,7 @@ def check(root, archive):
         files += list(root.glob('package.nls*.json'))
         for folder in ['translations', 'licenses']:
             files += [p for p in (root / folder).rglob('*') if p.is_file()]
-        files += [p for p in (root / 'tools').iterdir() if p.suffix in ('.cjs', '.mjs', '.ps1')]
+        files += [p for p in (root / 'tools').iterdir() if p.suffix in ('.cjs', '.mjs', '.ps1') and p.name != 'audit_ui_ast.cjs']
         for source in files:
             name = 'extension/' + source.relative_to(root).as_posix()
             if vsix.read(name) != source.read_bytes():

@@ -1744,7 +1744,7 @@
     },
     "git-base.api.getRemoteSources": {
       "source": "Get Remote Sources",
-      "target": "원격 소스 가져오기"
+      "target": "원격 원본 가져오기"
     },
     "json.clearCache": {
       "source": "Clear Schema Cache",
@@ -1764,11 +1764,11 @@
     },
     "markdown.showPreviewToSide": {
       "source": "Open Preview to the Side",
-      "target": "옆에서 미리 보기 열기"
+      "target": "측면에서 미리 보기 열기"
     },
     "markdown.showLockedPreviewToSide": {
       "source": "Open Locked Preview to the Side",
-      "target": "옆에서 잠긴 미리 보기 열기"
+      "target": "측면에서 잠긴 미리 보기 열기"
     },
     "markdown.showSource": {
       "source": "Show Source",
@@ -1784,7 +1784,7 @@
     },
     "markdown.preview.toggleLock": {
       "source": "Toggle Preview Locking",
-      "target": "미리 보기 잠금 전환"
+      "target": "미리 보기 잠금 설정/해제"
     },
     "markdown.findAllFileReferences": {
       "source": "Find File References",
@@ -1792,39 +1792,39 @@
     },
     "markdown.editor.insertLinkFromWorkspace": {
       "source": "Insert Link to File in Workspace",
-      "target": "워크스페이스 파일 링크 삽입"
+      "target": "작업 영역에 파일 링크 삽입"
     },
     "markdown.editor.insertImageFromWorkspace": {
       "source": "Insert Image from Workspace",
-      "target": "워크스페이스에서 이미지 삽입"
+      "target": "작업 영역에서 이미지 삽입"
     },
     "merge-conflict.accept.all-current": {
       "source": "Accept All Current",
-      "target": "현재 변경 사항 모두 수락"
+      "target": "모든 현재 사항 수락"
     },
     "merge-conflict.accept.all-incoming": {
       "source": "Accept All Incoming",
-      "target": "들어오는 변경 사항 모두 수락"
+      "target": "수신 모두 수락"
     },
     "merge-conflict.accept.all-both": {
       "source": "Accept All Both",
-      "target": "양쪽 변경 사항 모두 수락"
+      "target": "둘 다 모두 수락"
     },
     "merge-conflict.accept.current": {
       "source": "Accept Current",
-      "target": "현재 변경 사항 수락"
+      "target": "현재 수락"
     },
     "merge-conflict.accept.incoming": {
       "source": "Accept Incoming",
-      "target": "들어오는 변경 사항 수락"
+      "target": "수신 수락"
     },
     "merge-conflict.accept.selection": {
       "source": "Accept Selection",
-      "target": "선택 영역 수락"
+      "target": "선택 수락"
     },
     "merge-conflict.accept.both": {
       "source": "Accept Both",
-      "target": "양쪽 변경 사항 수락"
+      "target": "둘 다 수락"
     },
     "merge-conflict.next": {
       "source": "Next Conflict",
@@ -1867,6 +1867,10 @@
           "Trace"
         ]
       }
+    },
+    "EditorConfig.generate": {
+      "source": "Generate .editorconfig",
+      "target": ".editorconfig 생성"
     }
   },
   "menus": {
@@ -3967,7 +3971,8 @@
         "Frequency Display Unit": "주파수 표시 단위",
         "Magnitude Display Scale": "크기 표시 척도",
         "Color Bar Title": "컬러바 제목",
-        "Overlap (%)": "겹침(%)"
+        "Overlap (%)": "겹침(%)",
+        "Capacity": "용량"
       }
     },
     "graph-settings-attributes": {
@@ -4343,6 +4348,9 @@
         "C2000 Linker flags": "C2000 링커 옵션",
         "C2000 Hex Utility flags": "C2000 Hex 유틸리티 옵션",
         "Enable 'C2000 Hex Utility'": "'C2000 Hex 유틸리티' 사용"
+      },
+      "templates": {
+        "Enable '{0}'": "'{0}' 활성화"
       }
     },
     "properties-title": {
@@ -6388,7 +6396,246 @@
         "- Select this option only if the firmware file has the following extension: .hex, .x0, .SREC.": "- 펌웨어 파일의 확장자가 .hex, .x0, .SREC인 경우에만 이 옵션을 선택하십시오.",
         "- If checked, the program flash checksum will be written and shown in text box.": "- 선택하면 프로그램 Flash 체크섬을 기록하고 텍스트 상자에 표시합니다.",
         "- Enter the size of your boot flash here.*": "- 부트 Flash 크기를 여기에 입력하십시오.*",
-        "- If checked, the 2kB checksum value will written and shown in the text box.": "- 선택하면 2kB 체크섬 값을 기록하고 텍스트 상자에 표시합니다."
+        "- If checked, the 2kB checksum value will written and shown in the text box.": "- 선택하면 2kB 체크섬 값을 기록하고 텍스트 상자에 표시합니다.",
+        "CMDWEPROTA - controls program/erase protection for first 32 sectors. Each bit allows users to enable/disable protection for each sector.": "CMDWEPROTA - 처음 32개 섹터의 프로그래밍/지우기 보호를 제어합니다. 각 비트로 해당 섹터의 보호를 활성화하거나 비활성화할 수 있습니다.",
+        "Eg: Bit 0 allows protection configuration for Sector 0. A value of 0 disables protection and a value of 1 enables protection from program/erase.": "예: 비트 0은 섹터 0의 보호를 설정합니다. 값이 0이면 보호를 해제하고, 1이면 프로그래밍/지우기 보호를 활성화합니다.",
+        "CMDWEPROTB - controls program/erase protection for sectors 33 to 63. Each bit allows users to enable/disable protection for a group of eight sectors.": "CMDWEPROTB - 섹터 33~63의 프로그래밍/지우기 보호를 제어합니다. 각 비트로 8개 섹터 그룹의 보호를 활성화하거나 비활성화할 수 있습니다.",
+        "Eg: Bit 0 allows protection configuration for Sectors 32-39. A value of 0 disables protection and a value of 1 enables protection from program/erase.": "예: 비트 0은 섹터 32~39의 보호를 설정합니다. 값이 0이면 보호를 해제하고, 1이면 프로그래밍/지우기 보호를 활성화합니다.",
+        "If range option is enabled, the given 64-bit aligned range(s) will be avoided during Flash programming. They are non-inclusive on the upper": "범위 옵션을 활성화하면 지정한 64비트 정렬 범위를 Flash 프로그래밍에서 제외합니다. 범위의 상한 주소는",
+        "limit, i.e. [Start Address, End Address).": "포함하지 않습니다. 즉, [시작 주소, 끝 주소)입니다.",
+        "Note: Please separate multiple ranges with a comma.": "참고: 여러 범위는 쉼표로 구분하세요.",
+        "WARNING: Be careful while programming Non-Main Flash. Verify the generated Non-Main configuration before proceeding. Incorrect fields can brick the device.": "경고: Non-Main Flash를 프로그래밍할 때 주의하세요. 계속하기 전에 생성된 Non-Main 구성을 확인하세요. 잘못된 필드 값은 장치를 사용 불능 상태로 만들 수 있습니다.",
+        "Note: If you have custom board with different flash. Please refer SDK Documentation to build your flasher application and enter the path of .out below": "참고: 다른 Flash를 사용하는 사용자 정의 보드라면 SDK 문서를 참고하여 Flash 기록 애플리케이션을 빌드하고 아래에 .out 경로를 입력하세요.",
+        "SBL Offset is set by the ROM bootloader. Please enter the custom appimage offset in hexadecimal format if you have configured a different application offset in SBL.": "SBL 오프셋은 ROM 부트로더가 설정합니다. SBL에 다른 애플리케이션 오프셋을 구성했다면 사용자 정의 appimage 오프셋을 16진수로 입력하세요.",
+        "For a custom board with different flash, see SDK documentation to build the UART UniFlash flasher app and enter the TI image path here": "다른 Flash를 사용하는 사용자 정의 보드라면 SDK 문서를 참고하여 UART UniFlash 기록 앱을 빌드하고 여기에 TI 이미지 경로를 입력하세요.",
+        "SBL Offset is set by the ROM bootloader. Please enter the custom application image offset in hexadecimal format if you have configured a different application offset in SBL.": "SBL 오프셋은 ROM 부트로더가 설정합니다. SBL에 다른 애플리케이션 오프셋을 구성했다면 사용자 정의 애플리케이션 이미지 오프셋을 16진수로 입력하세요.",
+        "SBL Offset is set by the ROM bootloader. Please enter the custom application offset in hexadecimal format if you have configured a different application offset in SBL.": "SBL 오프셋은 ROM 부트로더가 설정합니다. SBL에 다른 애플리케이션 오프셋을 구성했다면 사용자 정의 애플리케이션 오프셋을 16진수로 입력하세요.",
+        "Note: This option affects erase, program and verification.": "참고: 이 옵션은 지우기, 프로그래밍 및 검증에 영향을 줍니다.",
+        "The specified sectors are erased but nothing else. The sectors can be given as a range and/or single sectors.": "지정한 섹터만 지웁니다. 섹터는 범위 또는 개별 섹터로 지정할 수 있습니다.",
+        "Example: \"0-5,8\" will erase sectors 0, 1, 2, 3, 4, 5, 8.": "예: \"0-5,8\"은 섹터 0, 1, 2, 3, 4, 5, 8을 지웁니다.",
+        "Keep CCFG data. The upper N bytes of device CCFG are kept. N is given by CCFG.CCFG_O_SIZE_AND_DIS_FLAGS[31:16] in CCFG. If value is invalid, this option is ignored.": "CCFG 데이터를 유지합니다. 장치 CCFG의 상위 N바이트를 보존합니다. N은 CCFG의 CCFG.CCFG_O_SIZE_AND_DIS_FLAGS[31:16]으로 지정됩니다. 값이 유효하지 않으면 이 옵션을 무시합니다.",
+        "The specified sectors are not programmed. The sectors can be given as a range and/or single sectors.": "지정한 섹터는 프로그래밍하지 않습니다. 섹터는 범위 또는 개별 섹터로 지정할 수 있습니다.",
+        "Example: \"0-5,8\" Skip erase/program/verify of sectors 0, 1, 2, 3, 4, 5, 8.": "예: \"0-5,8\"은 섹터 0, 1, 2, 3, 4, 5, 8의 지우기/프로그래밍/검증을 건너뜁니다.",
+        "Note: If the \"Verify Only\" option is selected, image data will be verified via device management commands (contents on the device are never read back).": "참고: \"검증만\" 옵션을 선택하면 장치 관리 명령으로 이미지 데이터를 검증합니다. 장치의 내용을 다시 읽어오지는 않습니다.",
+        "The HSM Image should be given as an encrypted binary file(.bin). The Image will be decrypted and verified by TI owned keys. Optionally, the customer can sign the encrypted binary which would then be verified using the public key hash in SCFG (Secure Configuration).": "HSM 이미지는 암호화된 바이너리 파일(.bin)로 지정해야 합니다. TI 소유 키로 이미지를 복호화하고 검증합니다. 선택적으로 고객이 암호화된 바이너리에 서명하면 SCFG(Secure Configuration)의 공개 키 해시로 해당 서명을 검증합니다.",
+        "Comma separated list of CRC fields in CCFG that will be overwritten.": "덮어쓸 CCFG CRC 필드를 쉼표로 구분하여 지정합니다.",
+        "Valid field names are: ccfg.bootCfg.crc32,ccfg.crc32,ccfg.userRecord.crc32,ccfg.debugCfg.crc32": "유효한 필드 이름: ccfg.bootCfg.crc32,ccfg.crc32,ccfg.userRecord.crc32,ccfg.debugCfg.crc32",
+        "Note: To avoid the device being \"Locked\" a check of current \"Permission\" configuration (CCFG/SCFG) will be done when programming the device.": "참고: 장치가 잠기지 않도록 프로그래밍할 때 현재 권한 구성(CCFG/SCFG)을 확인합니다.",
+        "The check will be enabled by default. Disabling the check should be done with caution to avoid not being able to do further programming and debugging of the device.": "이 검사는 기본적으로 활성화됩니다. 검사를 해제하면 이후 장치 프로그래밍과 디버깅이 불가능해질 수 있으므로 주의하세요.",
+        "Comma separated list of CRC fields in SCFG that will be overwritten.": "덮어쓸 SCFG CRC 필드를 쉼표로 구분하여 지정합니다.",
+        "Valid field names are: scfg.crc32": "유효한 필드 이름: scfg.crc32",
+        "Valid field names are: ccfg.bootCfg.crc32,ccfg.crc32,ccfg.userRecord.crc32": "유효한 필드 이름: ccfg.bootCfg.crc32,ccfg.crc32,ccfg.userRecord.crc32",
+        "NOTE: These settings are for J-Link connections only.": "참고: 이 설정은 J-Link 연결에만 적용됩니다.",
+        "If you are using XDS110, configure the equivalent settings under CS_DAP.": "XDS110을 사용한다면 CS_DAP에서 해당 설정을 구성하세요.",
+        "Notes:": "참고:",
+        "1. PLL should be configured for a SYSCLKOUT of at most 190MHz as the Flash algorithm uses +/- 3%": "1. Flash 알고리즘은 허용 오차 +/- 3%인",
+        "tolerant INTOSC2 as the clock source.": "INTOSC2를 클록 소스로 사용하므로 PLL의 SYSCLKOUT을 최대 190MHz로 구성해야 합니다.",
+        "2. If Clock Configuration registers are locked by application, PLL will not be configuable on CPU2.": "2. 애플리케이션이 클록 구성 레지스터를 잠그면 CPU2에서 PLL을 구성할 수 없습니다.",
+        "Hence, please enter the device frequency in MHz in USER PLLSYSCLK field.": "따라서 USER PLLSYSCLK 필드에 장치 주파수를 MHz 단위로 입력하세요.",
+        "If range option is enabled, the given range(s) will be avoided during Flash programming.": "범위 옵션을 활성화하면 지정한 범위를 Flash 프로그래밍에서 제외합니다.",
+        "Note: Please list multiple ranges in ascending order separated by a comma, and only provide 64bit aligned memory addresses": "참고: 여러 범위는 오름차순으로 쉼표로 구분하고, 64비트 정렬된 메모리 주소만 지정하세요.",
+        "Note: All security values are located in One-time programmable (OTP) memory.": "참고: 모든 보안 값은 OTP(일회 프로그래밍 가능) 메모리에 저장됩니다.",
+        "Take caution prior to programming these values, as each bit can be programmed from 1 to 0 only once.": "각 비트는 1에서 0으로 한 번만 프로그래밍할 수 있으므로 이 값을 기록하기 전에 주의하세요.",
+        "CMDWEPROTNM - controls the program protection for DCSM USER OTP. Bit 0 allows protection configuration for DCSM User OTP.": "CMDWEPROTNM - DCSM USER OTP의 프로그래밍 보호를 제어합니다. 비트 0으로 DCSM User OTP의 보호를 설정합니다.",
+        "A value of 0 disables protection and a value of 1 enables protection from program.": "값이 0이면 보호를 해제하고, 1이면 프로그래밍 보호를 활성화합니다.",
+        "Note: Please list multiple ranges in ascending order separated by a comma": "참고: 여러 범위는 오름차순으로 쉼표로 구분하세요.",
+        "Note: any unwritten memory locations between sections will be filled with 1 when sections are combined,": "참고: 섹션을 결합하면 섹션 사이의 기록되지 않은 메모리 위치를 1로 채우며,",
+        "and ECC will be programmed if AutoEccGeneration is enabled.": "AutoEccGeneration을 활성화한 경우 ECC도 프로그래밍합니다.",
+        "Note2: Program sections on different pages will not be combined. If AutoEccGeneration is enabled,": "참고 2: 서로 다른 페이지의 프로그램 섹션은 결합하지 않습니다. AutoEccGeneration을 활성화하면",
+        "page 0 and page 1 sections cannot share the same 64-bit aligned memory.": "페이지 0과 페이지 1의 섹션은 같은 64비트 정렬 메모리를 공유할 수 없습니다.",
+        "Enter values for the fields you wish to program and leave any of the fields as default to skip.": "프로그래밍할 필드에 값을 입력하세요. 건너뛸 필드는 기본값으로 두세요.",
+        "Warning: Programming the OTPSEC field can permanently disable the JTAG.": "경고: OTPSEC 필드를 프로그래밍하면 JTAG가 영구적으로 비활성화될 수 있습니다.",
+        "Only CPU1 on-chip Flash Plugin can configure clock for CPU1 and CPU3 Flash operations.": "CPU1 및 CPU3 Flash 작업의 클록은 CPU1 온칩 Flash 플러그인에서만 구성할 수 있습니다.",
+        "Plugin automatically configures PLL when CPU1 Flash operations are invoked.": "CPU1 Flash 작업을 실행하면 플러그인이 PLL을 자동으로 구성합니다.",
+        "When this button is used, Flash Plugin will configure the Sysclock of 200MHz for CPU1 and CPU3 using 10MHZ INTOSC as the clock source.": "이 버튼을 사용하면 Flash 플러그인이 10MHZ INTOSC를 클록 소스로 사용하여 CPU1과 CPU3의 Sysclock을 200MHz로 구성합니다.",
+        "Plugin will leave PLL config like this and user application should configure the PLL as required by application.": "플러그인은 이 PLL 구성을 유지하므로 사용자 애플리케이션에서 필요에 맞게 PLL을 구성해야 합니다.",
+        "Before doing any flash operations using the flash plugin,": "Flash 플러그인으로 Flash 작업을 수행하기 전에 다음을 확인하세요.",
+        "(a) Please select which bank mode will be used for CPU operation - Bank Mode 0, Bank Mode 1, Bank Mode 2, Bank Mode 3.": "(a) CPU 동작에 사용할 뱅크 모드를 선택하세요: Bank Mode 0, Bank Mode 1, Bank Mode 2, Bank Mode 3.",
+        "(b) Please select the flash banks that the user would like the flash plugin to erase in the flash plugin GUI.": "(b) Flash 플러그인 GUI에서 지울 Flash 뱅크를 선택하세요.",
+        "Note: When loading Multi-Core Flash Examples, ensure that the device is in the correct Bank Mode prior to programming.": "참고: 멀티코어 Flash 예제를 로드할 때는 프로그래밍 전에 장치의 뱅크 모드가 올바른지 확인하세요.",
+        "Bank Mode 2 and Bank Mode 3 can be used for Multi-Core Flash programming.": "멀티코어 Flash 프로그래밍에는 Bank Mode 2와 Bank Mode 3을 사용할 수 있습니다.",
+        "CMDWEPROTA - Controls program/erase protection for first 32 sectors. Each bit allows users to enable/disable protection for each sector.": "CMDWEPROTA - 처음 32개 섹터의 프로그래밍/지우기 보호를 제어합니다. 각 비트로 해당 섹터의 보호를 활성화하거나 비활성화할 수 있습니다.",
+        "CMDWEPROTB - Controls program/erase protection for sectors 32 to 255. Each bit allows users to enable/disable protection for a group of eight sectors. Note - The first 4 bit fields are reserved (bits 0 - 3) and protections overlap with CMDWEPROTA sections 22-31 (bit 4).": "CMDWEPROTB - 섹터 32~255의 프로그래밍/지우기 보호를 제어합니다. 각 비트로 8개 섹터 그룹의 보호를 활성화하거나 비활성화할 수 있습니다. 참고: 처음 4개 비트 필드(비트 0~3)는 예약되어 있으며, 보호 범위가 CMDWEPROTA의 섹션 22~31(비트 4)과 겹칩니다.",
+        "Eg: Bit 0 allows protection configuration for Sectors 32-255. A value of 0 disables protection and a value of 1 enables protection from program/erase.": "예: 비트 0은 섹터 32~255의 보호를 설정합니다. 값이 0이면 보호를 해제하고, 1이면 프로그래밍/지우기 보호를 활성화합니다.",
+        "Note: Any unwritten memory locations between sections will be filled with 1 when sections are combined,": "참고: 섹션을 결합하면 섹션 사이의 기록되지 않은 메모리 위치를 1로 채우며,",
+        "!!!!!WARNING!!!!! - The following selection allows Flash SECCFG memory to be erased by the user.": "!!!!!경고!!!!! - 다음 선택 항목은 사용자가 Flash SECCFG 메모리를 지울 수 있도록 허용합니다.",
+        "Enable SECCFG sector erase if ONLY necessary, please proceed with caution (device may get locked).": "꼭 필요한 경우에만 SECCFG 섹터 지우기를 활성화하고 주의하여 진행하세요. 장치가 잠길 수 있습니다.",
+        "Note: When loading data to SECCFG memory region within your .out file, you can select the option to 'Allow SECCFG Flash erase before loading data to Flash memory'.": "참고: .out 파일의 데이터를 SECCFG 메모리 영역에 로드할 때 'Flash 메모리에 데이터를 로드하기 전에 SECCFG Flash 지우기 허용' 옵션을 선택할 수 있습니다.",
+        "!!!!!WARNING!!!!! - The following selection allows Flash CERT memory to be erased by the user.": "!!!!!경고!!!!! - 다음 선택 항목은 사용자가 Flash CERT 메모리를 지울 수 있도록 허용합니다.",
+        "Note: When loading data to CERT memory region within your .out file, you can select the option to 'Allow SECCFG Flash erase before loading data to Flash memory'.": "참고: .out 파일의 데이터를 CERT 메모리 영역에 로드할 때 'Flash 메모리에 데이터를 로드하기 전에 SECCFG Flash 지우기 허용' 옵션을 선택할 수 있습니다.",
+        "Set the Flash Bank Mode Settings before load operations for either CPU1 or CPU3.": "CPU1 또는 CPU3의 로드 작업 전에 Flash 뱅크 모드를 설정하세요.",
+        "Note: Bank Mode Flash Address Mapping": "참고: 뱅크 모드별 Flash 주소 매핑",
+        "Bank Mode 0": "뱅크 모드 0",
+        "----------------": "----------------",
+        "FRI-1(CPU1 program): Address Range (0x10000000 - 0x1007FFFF), Flash Banks (FLC1.B0/B1)": "FRI-1(CPU1 프로그램): 주소 범위 (0x10000000 - 0x1007FFFF), Flash 뱅크 (FLC1.B0/B1)",
+        "FRI-1(CPU1 program): Address Range (0x10100000 - 0x1017FFFF), Flash Banks (FLC1.B2/B3)": "FRI-1(CPU1 프로그램): 주소 범위 (0x10100000 - 0x1017FFFF), Flash 뱅크 (FLC1.B2/B3)",
+        "FRI-1(CPU1 program): Address Range (0x10200000 - 0x1027FFFF), Flash Banks (FLC2.B0/B1)": "FRI-1(CPU1 프로그램): 주소 범위 (0x10200000 - 0x1027FFFF), Flash 뱅크 (FLC2.B0/B1)",
+        "FRI-1(CPU1 program): Address Range (0x10300000 - 0x1037FFFF), Flash Banks (FLC2.B2/B3)": "FRI-1(CPU1 프로그램): 주소 범위 (0x10300000 - 0x1037FFFF), Flash 뱅크 (FLC2.B2/B3)",
+        "FRI-4(CPU1 program): Address Range (0x10C00000 - 0x10C3FFFF), Flash Bank (FLC1.B4)": "FRI-4(CPU1 프로그램): 주소 범위 (0x10C00000 - 0x10C3FFFF), Flash 뱅크 (FLC1.B4)",
+        "Bank Mode 1": "뱅크 모드 1",
+        "FRI-1(CPU1 program): Address Range (0x10100000 - 0x1017FFFF), Flash Banks (FLC2.B0/B1)": "FRI-1(CPU1 프로그램): 주소 범위 (0x10100000 - 0x1017FFFF), Flash 뱅크 (FLC2.B0/B1)",
+        "FRI-3(FOTA program): Address Range (0x10600000 - 0x1067FFFF), Flash Banks (FLC1.B2/B3)": "FRI-3(FOTA 프로그램): 주소 범위 (0x10600000 - 0x1067FFFF), Flash 뱅크 (FLC1.B2/B3)",
+        "FRI-3(FOTA program): Address Range (0x10700000 - 0x1077FFFF), Flash Banks (FLC2.B2/B3)": "FRI-3(FOTA 프로그램): 주소 범위 (0x10700000 - 0x1077FFFF), Flash 뱅크 (FLC2.B2/B3)",
+        "Bank Mode 2": "뱅크 모드 2",
+        "FRI-2(CPU3 program): Address Range (0x10400000 - 0x1047FFFF), Flash Banks (FLC2.B0/B1)": "FRI-2(CPU3 프로그램): 주소 범위 (0x10400000 - 0x1047FFFF), Flash 뱅크 (FLC2.B0/B1)",
+        "FRI-2(CPU3 program): Address Range (0x10500000 - 0x1057FFFF), Flash Banks (FLC2.B2/B3)": "FRI-2(CPU3 프로그램): 주소 범위 (0x10500000 - 0x1057FFFF), Flash 뱅크 (FLC2.B2/B3)",
+        "Bank Mode 3": "뱅크 모드 3",
+        "The following selection allows Flash BANKMGMT memory to be configured by the user.": "다음 선택 항목은 사용자가 Flash BANKMGMT 메모리를 구성할 수 있도록 허용합니다.",
+        "Set the bank mode mapping value necessary for BANKMGMT programming (0 for Bank Mode 0, 1 for Bank Mode 1, 2 for Bank Mode 2, 3 for Bank Mode 3).": "BANKMGMT 프로그래밍에 필요한 뱅크 모드 매핑 값을 설정하세요. 뱅크 모드 0은 0, 뱅크 모드 1은 1, 뱅크 모드 2는 2, 뱅크 모드 3은 3입니다.",
+        "Note:": "참고:",
+        "* For Bank Mode 1 and 3 Only: Fota Enable check box should be checked to enable CPU1 bank swap or Bank mode transition.": "* 뱅크 모드 1 및 3에만 해당: CPU1 뱅크 교환이나 뱅크 모드 전환을 사용하려면 Fota Enable 확인란을 선택해야 합니다.",
+        "* For Bank Mode 3 Only: Fota enable and CPU3 swap check box should be checked to swap CPU 3 bank.": "* 뱅크 모드 3에만 해당: CPU 3 뱅크를 교환하려면 Fota enable 및 CPU3 swap 확인란을 선택해야 합니다.",
+        "* When programming the NonMain BANKMGMT Settings to set the Bank Mode, check that the Flash Bank Mode Select in the User Config Settings matches the set mode before resuming operations.": "* 뱅크 모드를 설정하기 위해 NonMain BANKMGMT 설정을 프로그래밍한 후에는 작업을 재개하기 전에 사용자 구성 설정의 Flash 뱅크 모드 선택이 설정한 모드와 일치하는지 확인하세요.",
+        "After programming the BANKMGMT, the device MUST BE RESET THROUGH XRSn to enable the new configuration.": "BANKMGMT를 프로그래밍한 후 새 구성을 적용하려면 반드시 XRSn으로 장치를 리셋해야 합니다.",
+        "FRI-1(CPU1 program): Address Range (0x10000000 - 0x100FFFFF), Flash Banks (FLC1.B0/B1)": "FRI-1(CPU1 프로그램): 주소 범위 (0x10000000 - 0x100FFFFF), Flash 뱅크 (FLC1.B0/B1)",
+        "FRI-1(CPU1 program): Address Range (0x10100000 - 0x101FFFFF), Flash Banks (FLC1.B2/B3)": "FRI-1(CPU1 프로그램): 주소 범위 (0x10100000 - 0x101FFFFF), Flash 뱅크 (FLC1.B2/B3)",
+        "FRI-1(CPU1 program): Address Range (0x10200000 - 0x102FFFFF), Flash Banks (FLC2.B0/B1)": "FRI-1(CPU1 프로그램): 주소 범위 (0x10200000 - 0x102FFFFF), Flash 뱅크 (FLC2.B0/B1)",
+        "FRI-1(CPU1 program): Address Range (0x10300000 - 0x103FFFFF), Flash Banks (FLC2.B2/B3)": "FRI-1(CPU1 프로그램): 주소 범위 (0x10300000 - 0x103FFFFF), Flash 뱅크 (FLC2.B2/B3)",
+        "FRI-4(CPU1 program): Address Range (0x10C00000 - 0x10C3FFFF), Flash Bank  (FLC1.B4)": "FRI-4(CPU1 프로그램): 주소 범위 (0x10C00000 - 0x10C3FFFF), Flash 뱅크 (FLC1.B4)",
+        "FRI-1(CPU1 program): Address Range (0x10100000 - 0x101FFFFF), Flash Banks (FLC2.B0/B1)": "FRI-1(CPU1 프로그램): 주소 범위 (0x10100000 - 0x101FFFFF), Flash 뱅크 (FLC2.B0/B1)",
+        "FRI-3(FOTA program): Address Range (0x10600000 - 0x106FFFFF), Flash Banks (FLC1.B2/B3)": "FRI-3(FOTA 프로그램): 주소 범위 (0x10600000 - 0x106FFFFF), Flash 뱅크 (FLC1.B2/B3)",
+        "FRI-3(FOTA program): Address Range (0x10700000 - 0x107FFFFF), Flash Banks (FLC2.B2/B3)": "FRI-3(FOTA 프로그램): 주소 범위 (0x10700000 - 0x107FFFFF), Flash 뱅크 (FLC2.B2/B3)",
+        "FRI-2(CPU3 program): Address Range (0x10400000 - 0x104FFFFF), Flash Banks (FLC2.B0/B1)": "FRI-2(CPU3 프로그램): 주소 범위 (0x10400000 - 0x104FFFFF), Flash 뱅크 (FLC2.B0/B1)",
+        "FRI-2(CPU3 program): Address Range (0x10500000 - 0x105FFFFF), Flash Banks (FLC2.B2/B3)": "FRI-2(CPU3 프로그램): 주소 범위 (0x10500000 - 0x105FFFFF), Flash 뱅크 (FLC2.B2/B3)",
+        "Only CPU1 on-chip Flash Plugin can configure clock for CPU1 Flash operations.": "CPU1 Flash 작업의 클록은 CPU1 온칩 Flash 플러그인에서만 구성할 수 있습니다.",
+        "When this button is used, Flash Plugin will configure the Sysclock of 200MHz for CPU1 using 10MHZ INTOSC as the clock source.": "이 버튼을 사용하면 Flash 플러그인이 10MHZ INTOSC를 클록 소스로 사용하여 CPU1의 Sysclock을 200MHz로 구성합니다.",
+        "(a) Please select which bank mode will be used for CPU operation - Bank Mode 0, Bank Mode 1.": "(a) CPU 동작에 사용할 뱅크 모드를 선택하세요: Bank Mode 0, Bank Mode 1.",
+        "Note: In this version of the flash plugin, CPU1 flash applications are supported only.": "참고: 이 Flash 플러그인 버전은 CPU1 Flash 애플리케이션만 지원합니다.",
+        "Set the Flash Bank Mode Settings before load operations for CPU1.": "CPU1의 로드 작업 전에 Flash 뱅크 모드를 설정하세요.",
+        "FRI-4(CPU1 program): Address Range (0x10C00000 - 0x10C1FFFF), Flash Bank  (FLC1.B4)": "FRI-4(CPU1 프로그램): 주소 범위 (0x10C00000 - 0x10C1FFFF), Flash 뱅크 (FLC1.B4)",
+        "Set the bank mode mapping value necessary for BANKMGMT programming (0 for Bank Mode 0, 1 for Bank Mode 1).": "BANKMGMT 프로그래밍에 필요한 뱅크 모드 매핑 값을 설정하세요. 뱅크 모드 0은 0, 뱅크 모드 1은 1입니다.",
+        "* For Bank Mode 1 Only: Fota Enable check box should be checked to enable CPU1 bank swap or Bank mode transition.": "* 뱅크 모드 1에만 해당: CPU1 뱅크 교환이나 뱅크 모드 전환을 사용하려면 Fota Enable 확인란을 선택해야 합니다.",
+        "Enable NonMain sector erase if ONLY necessary, please proceed with caution (device may get locked).": "꼭 필요한 경우에만 NonMain 섹터 지우기를 활성화하고 주의하여 진행하세요. 장치가 잠길 수 있습니다.",
+        "Note: For this device in Bank Mode 1, FLC1.B2/B3 CMDWEPROT will be used for FLC2.B0/B1.": "참고: 이 장치의 뱅크 모드 1에서는 FLC2.B0/B1에 FLC1.B2/B3 CMDWEPROT를 사용합니다.",
+        "RAM Block Selection for Flash Operations (Must Reside in Same Zone as Flash Being Programmed)": "Flash 작업용 RAM 블록 선택(프로그래밍할 Flash와 같은 영역에 있어야 함)",
+        "[Note: the available options are dependent on the device you are using/available RAM sections on the device]": "[참고: 사용 가능한 옵션은 사용하는 장치와 해당 장치의 사용 가능한 RAM 섹션에 따라 달라집니다.]",
+        "The MAC Address will be stored in the User0 and User1 registers.": "MAC 주소는 User0 및 User1 레지스터에 저장됩니다.",
+        "Example: MAC Address of 00-1A-B6-00-02-74 will be stored as": "예: MAC 주소 00-1A-B6-00-02-74는 다음과 같이 저장됩니다.",
+        "User 0 = 0x00B61A00\tUser 1 = 0x00740200": "User 0 = 0x00B61A00\tUser 1 = 0x00740200",
+        "The following operation will erase the internal flash and the non-volatile user registers.": "다음 작업은 내부 Flash와 비휘발성 사용자 레지스터를 지웁니다.",
+        "Often the user registers are used to store the Ethernet MAC address. You should consider": "사용자 레지스터에는 Ethernet MAC 주소를 저장하는 경우가 많습니다.",
+        "noting the current value of the user registers for reprogramming at a later time using the": "나중에 사용자 레지스터 프로그래밍 유틸리티로 다시 기록할 수 있도록",
+        "User Register Programming utility.": "사용자 레지스터의 현재 값을 기록해 두는 것을 고려하세요.",
+        "Note2: For 'Erase By Address', the start address needs to be an even address, and the end address needs to be an odd address.": "참고 2: '주소로 지우기'에서는 시작 주소가 짝수이고 끝 주소가 홀수여야 합니다.",
+        "User 0 = 0x00B61A00 User 1 = 0x00740200": "User 0 = 0x00B61A00 User 1 = 0x00740200",
+        "!!!Warning: Modifying NONMAIN incorrectly, or erasing it without programming can permanently lock the device!!!": "!!!경고: NONMAIN을 잘못 수정하거나 프로그래밍하지 않고 지우면 장치가 영구적으로 잠길 수 있습니다!!!",
+        "See MSPM0 documentation for more details": "자세한 내용은 MSPM0 문서를 참조하세요.",
+        "Note: Option will be ignored if device does not support ECC in SRAM region.": "참고: 장치가 SRAM 영역의 ECC를 지원하지 않으면 이 옵션을 무시합니다.",
+        "See MSPM33 documentation for more details": "자세한 내용은 MSPM33 문서를 참조하세요.",
+        "Note: The Serial Interface Settings are associated with each core; for devices with multiple cores on the same serial interface,": "참고: 직렬 인터페이스 설정은 각 코어에 연결됩니다. 여러 코어가 같은 직렬 인터페이스를 사용하는 장치에서는",
+        "users will need to modify these settings for each core separately.": "각 코어의 설정을 개별적으로 수정해야 합니다.",
+        "CMDWEPROTB - controls program/erase protection for sectors 33 to 128. Each bit allows users to enable/disable protection for a group of eight sectors.": "CMDWEPROTB - 섹터 33~128의 프로그래밍/지우기 보호를 제어합니다. 각 비트로 8개 섹터 그룹의 보호를 활성화하거나 비활성화할 수 있습니다.",
+        "[Note: for this device, API can only reside out of L3 RAM (and not L1 or L2) due to space constraints]": "[참고: 이 장치에서는 공간 제약으로 API를 L1 또는 L2가 아닌 L3 RAM에서만 실행할 수 있습니다.]",
+        "Note: PLL should be configured for a SYSCLKOUT of at most 190MHz as the Flash algorithm uses +/-3% tolerant INTOSC2 as the Clock source": "참고: Flash 알고리즘은 허용 오차 +/-3%인 INTOSC2를 클록 소스로 사용하므로 PLL의 SYSCLKOUT을 최대 190MHz로 구성해야 합니다.",
+        "Only CPU1 on-chip Flash Plugin can configure clock for CPU1, CPU2 and CM Flash operations.": "CPU1, CPU2 및 CM Flash 작업의 클록은 CPU1 온칩 Flash 플러그인에서만 구성할 수 있습니다.",
+        "However, if users want to do only CPU2 or CM Flash operations without doing a prior": "그러나 현재 세션에서 CPU1 작업을 먼저 수행하지 않고 CPU2 또는 CM Flash 작업만 수행하려면",
+        "CPU1 operation in the current session, they should click on \"Configure Clock\" button": "CPU1 온칩 Flash 플러그인의 \"클록 구성\" 버튼을 눌러야 합니다.",
+        "in CPU1's on-chip Flash Plugin before invoking CPU2 and CM Flash operations. When this": "CPU2 및 CM Flash 작업을 시작하기 전에 이 버튼을 사용하세요. 이",
+        "button is used, Flash Plugin will configure the clock for CPU1/CPU2 at 190MHz and CM at": "버튼을 사용하면 Flash 플러그인이 INTOSC2를 클록 소스로 사용하여 CPU1/CPU2는 190MHz,",
+        "95MHz using INTOSC2 as the clock source. Plugin will leave PLL config like this and user": "CM은 95MHz로 구성합니다. 플러그인은 이 PLL 구성을 유지하므로",
+        "application should configure the PLL as required by application. Users can also turn on": "사용자 애플리케이션에서 필요에 맞게 PLL을 구성해야 합니다. 또한",
+        "\"Automate Clock Configuration\" for the Flash Plugin to automatically switch to CPU1 to": "\"클록 구성 자동화\"를 활성화하면 Flash 플러그인이 CPU1으로 자동 전환하여",
+        "try to configure the clock before program load/flash operation.": "프로그램 로드/Flash 작업 전에 클록 구성을 시도하도록 할 수 있습니다.",
+        "Note1: Any unwritten memory locations between sections will be filled with 1 when sections are combined,": "참고 1: 섹션을 결합하면 섹션 사이의 기록되지 않은 메모리 위치를 1로 채우며,",
+        "CMDWEPROTB - Controls program/erase protection for sectors 33 to 128. Each bit allows users to enable/disable protection for a group of eight sectors.": "CMDWEPROTB - 섹터 33~128의 프로그래밍/지우기 보호를 제어합니다. 각 비트로 8개 섹터 그룹의 보호를 활성화하거나 비활성화할 수 있습니다.",
+        "CMDWEPROTNM - Controls the program protection for DCSM USER OTP. Bit 0 allows protection configuration for DCSM User OTP.": "CMDWEPROTNM - DCSM USER OTP의 프로그래밍 보호를 제어합니다. 비트 0으로 DCSM User OTP의 보호를 설정합니다.",
+        "Only CPU1 on-chip Flash Plugin can configure clock for CPU1 and CPU2 Flash operations.": "CPU1 및 CPU2 Flash 작업의 클록은 CPU1 온칩 Flash 플러그인에서만 구성할 수 있습니다.",
+        "However, if users want to do only CPU2 Flash operations without doing a prior": "그러나 현재 세션에서 CPU1 작업을 먼저 수행하지 않고 CPU2 Flash 작업만 수행하려면",
+        "in CPU1's on-chip Flash Plugin before invoking CPU2 Flash operations. When this": "CPU2 Flash 작업을 시작하려면 CPU1 온칩 Flash 플러그인에서 이 버튼을 사용하세요. 이",
+        "button is used, Flash Plugin will configure the Sysclock of 200MHz for CPU1 and CPU2 using 10MHZ INTOSC as the clock source. Plugin will leave PLL config like this and user": "버튼을 사용하면 Flash 플러그인이 10MHZ INTOSC를 클록 소스로 사용하여 CPU1과 CPU2의 Sysclock을 200MHz로 구성합니다. 플러그인은 이 PLL 구성을 유지하므로",
+        "application should configure the PLL as required by application.": "사용자 애플리케이션에서 필요에 맞게 PLL을 구성해야 합니다.",
+        "Note: There is a known issue wherein if Zone1 JLMEnable configuration is part of the executable, DCSM OTP program operations will not succeed.": "참고: 실행 파일에 Zone1 JLMEnable 구성이 포함되면 DCSM OTP 프로그래밍 작업이 실패하는 알려진 문제가 있습니다.",
+        "The SysConfig Tool will be fixed to avoid this scenario in the near future.": "이 상황을 방지하기 위해 SysConfig 도구가 수정될 예정입니다.",
+        "Select which bank will be mapped to either CPU1 or CPU2.": "각 뱅크를 CPU1과 CPU2 중 어느 CPU에 매핑할지 선택하세요.",
+        "Note: Set the Flash Bank Map Settings before load operations for either CPU1 or CPU2. Select 0 for CPU1, 1 for CPU2.": "참고: CPU1 또는 CPU2의 로드 작업 전에 Flash 뱅크 매핑을 설정하세요. CPU1은 0, CPU2는 1을 선택하세요.",
+        "(a) Please select which flash banks should be mapped to which CPU (CPU1 vs CPU2) - This selection should be done in CPU1 flash plugin GUI.": "(a) 각 Flash 뱅크를 어느 CPU(CPU1 또는 CPU2)에 매핑할지 CPU1 Flash 플러그인 GUI에서 선택하세요.",
+        "(b) Please select the flash banks that the user would like the flash plugin to erase (in the CPU1 flash plugin GUI and the CPU2 flash plugin GUI)": "(b) CPU1 및 CPU2 Flash 플러그인 GUI에서 각 플러그인이 지울 Flash 뱅크를 선택하세요.",
+        "Select which bank will be mapped to which CPU (CPU1 or CPU2).": "각 뱅크를 어느 CPU(CPU1 또는 CPU2)에 매핑할지 선택하세요.",
+        "Note: the range option affects erase, program load AND verification.": "참고: 범위 옵션은 지우기, 프로그램 로드 및 검증 모두에 영향을 줍니다.",
+        "If range option is enabled, only the given range(s) will be affected for these operations.": "범위 옵션을 활성화하면 이 작업들은 지정한 범위에만 적용됩니다.",
+        "- Select this option to perform checksum verification of Program and Data flash.": "- 프로그램 Flash와 데이터 Flash의 체크섬을 검증하려면 이 옵션을 선택하세요.",
+        "- This option only verifies memory sections contained in program written to flash.": "- 이 옵션은 Flash에 기록한 프로그램에 포함된 메모리 섹션만 검증합니다.",
+        "- Select this option if your firmware supports a boot program.": "- 펌웨어가 부트 프로그램을 지원한다면 이 옵션을 선택하세요.",
+        "- If selected, the application program area will start above the boot program area.": "- 선택하면 애플리케이션 프로그램 영역이 부트 프로그램 영역 뒤에서 시작됩니다.",
+        "- If checked, the 2kB+ checksum value will written and shown in the text box.": "- 선택하면 2kB+ 체크섬 값을 기록하고 텍스트 상자에 표시합니다.",
+        "* If the boot size is less than 3kB, the 2kB+ checksum will not be written!!": "* 부트 크기가 3kB 미만이면 2kB+ 체크섬을 기록하지 않습니다!!",
+        "Writing to data flash includes the following options:": "데이터 Flash 기록에는 다음 옵션이 있습니다.",
+        "Download: Mass erase data flash prior to writing.": "Download: 기록하기 전에 데이터 Flash를 일괄 지웁니다.",
+        "Erase:        Mass erase data flash, no writing occurs.": "Erase: 데이터 Flash를 일괄 지우며, 기록하지 않습니다.",
+        "Skip:           NO erase and NO writing of data flash occurs.": "Skip: 데이터 Flash를 지우지도 기록하지도 않습니다.",
+        "Partial:       Only pages specified below will be erased, then written.": "Partial: 아래에서 지정한 페이지만 지운 후 기록합니다.",
+        "- This option is not available if you select to skip data flash.": "- 데이터 Flash 건너뛰기를 선택하면 이 옵션을 사용할 수 없습니다.",
+        "- If partial is selected, only those pages specified will be checked.": "- Partial을 선택하면 지정한 페이지만 검사합니다.",
+        "CMDWEPROTA - controls program/erase protection for first 32 sectors. Each bit allows users to enable/disable protection for each sector.\nEg: Bit 0 allows protection configuration for Sector 0. A value of 0 disables protection and a value of 1 enables protection from program/erase.\n\nCMDWEPROTB - controls program/erase protection for sectors 33 to 63. Each bit allows users to enable/disable protection for a group of eight sectors.\nEg: Bit 0 allows protection configuration for Sectors 32-39. A value of 0 disables protection and a value of 1 enables protection from program/erase.": "CMDWEPROTA - 처음 32개 섹터의 프로그래밍/지우기 보호를 제어합니다. 각 비트로 해당 섹터의 보호를 활성화하거나 비활성화할 수 있습니다.\n예: 비트 0은 섹터 0의 보호를 설정합니다. 값이 0이면 보호를 해제하고, 1이면 프로그래밍/지우기 보호를 활성화합니다.\n\nCMDWEPROTB - 섹터 33~63의 프로그래밍/지우기 보호를 제어합니다. 각 비트로 8개 섹터 그룹의 보호를 활성화하거나 비활성화할 수 있습니다.\n예: 비트 0은 섹터 32~39의 보호를 설정합니다. 값이 0이면 보호를 해제하고, 1이면 프로그래밍/지우기 보호를 활성화합니다.",
+        "If range option is enabled, the given 64-bit aligned range(s) will be avoided during Flash programming. They are non-inclusive on the upper\n\t\t\tlimit, i.e. [Start Address, End Address).\n\t\t\t\nNote: Please separate multiple ranges with a comma.": "범위 옵션을 활성화하면 지정한 64비트 정렬 범위를 Flash 프로그래밍에서 제외합니다. 범위의 상한 주소는\n포함하지 않습니다. 즉, [시작 주소, 끝 주소)입니다.\n\n참고: 여러 범위는 쉼표로 구분하세요.",
+        "Note: This option affects erase, program and verification.\nThe specified sectors are erased but nothing else. The sectors can be given as a range and/or single sectors.\nExample: \"0-5,8\" will erase sectors 0, 1, 2, 3, 4, 5, 8.": "참고: 이 옵션은 지우기, 프로그래밍 및 검증에 영향을 줍니다.\n지정한 섹터만 지웁니다. 섹터는 범위 또는 개별 섹터로 지정할 수 있습니다.\n예: \"0-5,8\"은 섹터 0, 1, 2, 3, 4, 5, 8을 지웁니다.",
+        "Note: This option affects erase, program and verification.\nThe specified sectors are not programmed. The sectors can be given as a range and/or single sectors.\nExample: \"0-5,8\" Skip erase/program/verify of sectors 0, 1, 2, 3, 4, 5, 8.": "참고: 이 옵션은 지우기, 프로그래밍 및 검증에 영향을 줍니다.\n지정한 섹터는 프로그래밍하지 않습니다. 섹터는 범위 또는 개별 섹터로 지정할 수 있습니다.\n예: \"0-5,8\"은 섹터 0, 1, 2, 3, 4, 5, 8의 지우기/프로그래밍/검증을 건너뜁니다.",
+        "Comma separated list of CRC fields in CCFG that will be overwritten.\nValid field names are: ccfg.bootCfg.crc32,ccfg.crc32,ccfg.userRecord.crc32,ccfg.debugCfg.crc32": "덮어쓸 CCFG CRC 필드를 쉼표로 구분하여 지정합니다.\n유효한 필드 이름: ccfg.bootCfg.crc32,ccfg.crc32,ccfg.userRecord.crc32,ccfg.debugCfg.crc32",
+        "Note: To avoid the device being \"Locked\" a check of current \"Permission\" configuration (CCFG/SCFG) will be done when programming the device.\n              The check will be enabled by default. Disabling the check should be done with caution to avoid not being able to do further programming and debugging of the device.": "참고: 장치가 잠기지 않도록 프로그래밍할 때 현재 권한 구성(CCFG/SCFG)을 확인합니다.\n이 검사는 기본적으로 활성화됩니다. 검사를 해제하면 이후 장치 프로그래밍과 디버깅이 불가능해질 수 있으므로 주의하세요.",
+        "Comma separated list of CRC fields in SCFG that will be overwritten.\nValid field names are: scfg.crc32": "덮어쓸 SCFG CRC 필드를 쉼표로 구분하여 지정합니다.\n유효한 필드 이름: scfg.crc32",
+        "Comma separated list of CRC fields in CCFG that will be overwritten.\nValid field names are: ccfg.bootCfg.crc32,ccfg.crc32,ccfg.userRecord.crc32": "덮어쓸 CCFG CRC 필드를 쉼표로 구분하여 지정합니다.\n유효한 필드 이름: ccfg.bootCfg.crc32,ccfg.crc32,ccfg.userRecord.crc32",
+        "NOTE: These settings are for J-Link connections only.\nIf you are using XDS110, configure the equivalent settings under CS_DAP.": "참고: 이 설정은 J-Link 연결에만 적용됩니다.\nXDS110을 사용한다면 CS_DAP에서 해당 설정을 구성하세요.",
+        "Notes:\n1. PLL should be configured for a SYSCLKOUT of at most 190MHz as the Flash algorithm uses +/- 3% \ntolerant INTOSC2 as the clock source.\n\t\t\n2. If Clock Configuration registers are locked by application, PLL will not be configuable on CPU2.\nHence, please enter the device frequency in MHz in USER PLLSYSCLK field.": "참고:\n1. Flash 알고리즘은 허용 오차 +/- 3%인\nINTOSC2를 클록 소스로 사용하므로 PLL의 SYSCLKOUT을 최대 190MHz로 구성해야 합니다.\n\n2. 애플리케이션이 클록 구성 레지스터를 잠그면 CPU2에서 PLL을 구성할 수 없습니다.\n따라서 USER PLLSYSCLK 필드에 장치 주파수를 MHz 단위로 입력하세요.",
+        "If range option is enabled, the given range(s) will be avoided during Flash programming.\nNote: Please list multiple ranges in ascending order separated by a comma, and only provide 64bit aligned memory addresses": "범위 옵션을 활성화하면 지정한 범위를 Flash 프로그래밍에서 제외합니다.\n참고: 여러 범위는 오름차순으로 쉼표로 구분하고, 64비트 정렬된 메모리 주소만 지정하세요.",
+        "Note: All security values are located in One-time programmable (OTP) memory. \nTake caution prior to programming these values, as each bit can be programmed from 1 to 0 only once.": "참고: 모든 보안 값은 OTP(일회 프로그래밍 가능) 메모리에 저장됩니다.\n각 비트는 1에서 0으로 한 번만 프로그래밍할 수 있으므로 이 값을 기록하기 전에 주의하세요.",
+        "CMDWEPROTA - controls program/erase protection for first 32 sectors. Each bit allows users to enable/disable protection for each sector. \nEg: Bit 0 allows protection configuration for Sector 0. A value of 0 disables protection and a value of 1 enables protection from program/erase.\n\nCMDWEPROTB - controls program/erase protection for sectors 33 to 63. Each bit allows users to enable/disable protection for a group of eight sectors. \nEg: Bit 0 allows protection configuration for Sectors 32-39. A value of 0 disables protection and a value of 1 enables protection from program/erase.\n\nCMDWEPROTNM - controls the program protection for DCSM USER OTP. Bit 0 allows protection configuration for DCSM User OTP. \nA value of 0 disables protection and a value of 1 enables protection from program.": "CMDWEPROTA - 처음 32개 섹터의 프로그래밍/지우기 보호를 제어합니다. 각 비트로 해당 섹터의 보호를 활성화하거나 비활성화할 수 있습니다.\n예: 비트 0은 섹터 0의 보호를 설정합니다. 값이 0이면 보호를 해제하고, 1이면 프로그래밍/지우기 보호를 활성화합니다.\n\nCMDWEPROTB - 섹터 33~63의 프로그래밍/지우기 보호를 제어합니다. 각 비트로 8개 섹터 그룹의 보호를 활성화하거나 비활성화할 수 있습니다.\n예: 비트 0은 섹터 32~39의 보호를 설정합니다. 값이 0이면 보호를 해제하고, 1이면 프로그래밍/지우기 보호를 활성화합니다.\n\nCMDWEPROTNM - DCSM USER OTP의 프로그래밍 보호를 제어합니다. 비트 0으로 DCSM User OTP의 보호를 설정합니다.\n값이 0이면 보호를 해제하고, 1이면 프로그래밍 보호를 활성화합니다.",
+        "If range option is enabled, the given range(s) will be avoided during Flash programming.\nNote: Please list multiple ranges in ascending order separated by a comma": "범위 옵션을 활성화하면 지정한 범위를 Flash 프로그래밍에서 제외합니다.\n참고: 여러 범위는 오름차순으로 쉼표로 구분하세요.",
+        "Note: any unwritten memory locations between sections will be filled with 1 when sections are combined,\nand ECC will be programmed if AutoEccGeneration is enabled.": "참고: 섹션을 결합하면 섹션 사이의 기록되지 않은 메모리 위치를 1로 채우며,\nAutoEccGeneration을 활성화한 경우 ECC도 프로그래밍합니다.",
+        "Note2: Program sections on different pages will not be combined. If AutoEccGeneration is enabled, \npage 0 and page 1 sections cannot share the same 64-bit aligned memory.": "참고 2: 서로 다른 페이지의 프로그램 섹션은 결합하지 않습니다. AutoEccGeneration을 활성화하면\n페이지 0과 페이지 1의 섹션은 같은 64비트 정렬 메모리를 공유할 수 없습니다.",
+        "Enter values for the fields you wish to program and leave any of the fields as default to skip.\nWarning: Programming the OTPSEC field can permanently disable the JTAG.": "프로그래밍할 필드에 값을 입력하세요. 건너뛸 필드는 기본값으로 두세요.\n경고: OTPSEC 필드를 프로그래밍하면 JTAG가 영구적으로 비활성화될 수 있습니다.",
+        "Only CPU1 on-chip Flash Plugin can configure clock for CPU1 and CPU3 Flash operations.\n      Plugin automatically configures PLL when CPU1 Flash operations are invoked.\n      When this button is used, Flash Plugin will configure the Sysclock of 200MHz for CPU1 and CPU3 using 10MHZ INTOSC as the clock source. \n\t  Plugin will leave PLL config like this and user application should configure the PLL as required by application. \n      Before doing any flash operations using the flash plugin, \n      (a) Please select which bank mode will be used for CPU operation - Bank Mode 0, Bank Mode 1, Bank Mode 2, Bank Mode 3.\n      (b) Please select the flash banks that the user would like the flash plugin to erase in the flash plugin GUI.\n\t  Note: When loading Multi-Core Flash Examples, ensure that the device is in the correct Bank Mode prior to programming.\n\t        Bank Mode 2 and Bank Mode 3 can be used for Multi-Core Flash programming.": "CPU1 및 CPU3 Flash 작업의 클록은 CPU1 온칩 Flash 플러그인에서만 구성할 수 있습니다.\nCPU1 Flash 작업을 실행하면 플러그인이 PLL을 자동으로 구성합니다.\n이 버튼을 사용하면 Flash 플러그인이 10MHZ INTOSC를 클록 소스로 사용하여 CPU1과 CPU3의 Sysclock을 200MHz로 구성합니다.\n플러그인은 이 PLL 구성을 유지하므로 사용자 애플리케이션에서 필요에 맞게 PLL을 구성해야 합니다.\nFlash 플러그인으로 Flash 작업을 수행하기 전에 다음을 확인하세요.\n(a) CPU 동작에 사용할 뱅크 모드를 선택하세요: Bank Mode 0, Bank Mode 1, Bank Mode 2, Bank Mode 3.\n(b) Flash 플러그인 GUI에서 지울 Flash 뱅크를 선택하세요.\n참고: 멀티코어 Flash 예제를 로드할 때는 프로그래밍 전에 장치의 뱅크 모드가 올바른지 확인하세요.\n멀티코어 Flash 프로그래밍에는 Bank Mode 2와 Bank Mode 3을 사용할 수 있습니다.",
+        "CMDWEPROTA - Controls program/erase protection for first 32 sectors. Each bit allows users to enable/disable protection for each sector. \nEg: Bit 0 allows protection configuration for Sector 0. A value of 0 disables protection and a value of 1 enables protection from program/erase.\n\nCMDWEPROTB - Controls program/erase protection for sectors 32 to 255. Each bit allows users to enable/disable protection for a group of eight sectors. Note - The first 4 bit fields are reserved (bits 0 - 3) and protections overlap with CMDWEPROTA sections 22-31 (bit 4).\nEg: Bit 0 allows protection configuration for Sectors 32-255. A value of 0 disables protection and a value of 1 enables protection from program/erase.": "CMDWEPROTA - 처음 32개 섹터의 프로그래밍/지우기 보호를 제어합니다. 각 비트로 해당 섹터의 보호를 활성화하거나 비활성화할 수 있습니다.\n예: 비트 0은 섹터 0의 보호를 설정합니다. 값이 0이면 보호를 해제하고, 1이면 프로그래밍/지우기 보호를 활성화합니다.\n\nCMDWEPROTB - 섹터 32~255의 프로그래밍/지우기 보호를 제어합니다. 각 비트로 8개 섹터 그룹의 보호를 활성화하거나 비활성화할 수 있습니다. 참고: 처음 4개 비트 필드(비트 0~3)는 예약되어 있으며, 보호 범위가 CMDWEPROTA의 섹션 22~31(비트 4)과 겹칩니다.\n예: 비트 0은 섹터 32~255의 보호를 설정합니다. 값이 0이면 보호를 해제하고, 1이면 프로그래밍/지우기 보호를 활성화합니다.",
+        "Note: Any unwritten memory locations between sections will be filled with 1 when sections are combined,\nand ECC will be programmed if AutoEccGeneration is enabled.": "참고: 섹션을 결합하면 섹션 사이의 기록되지 않은 메모리 위치를 1로 채우며,\nAutoEccGeneration을 활성화한 경우 ECC도 프로그래밍합니다.",
+        "!!!!!WARNING!!!!! - The following selection allows Flash SECCFG memory to be erased by the user.\n\t\t      Enable SECCFG sector erase if ONLY necessary, please proceed with caution (device may get locked).\n\t\t\t  Note: When loading data to SECCFG memory region within your .out file, you can select the option to 'Allow SECCFG Flash erase before loading data to Flash memory'.": "!!!!!경고!!!!! - 다음 선택 항목은 사용자가 Flash SECCFG 메모리를 지울 수 있도록 허용합니다.\n꼭 필요한 경우에만 SECCFG 섹터 지우기를 활성화하고 주의하여 진행하세요. 장치가 잠길 수 있습니다.\n참고: .out 파일의 데이터를 SECCFG 메모리 영역에 로드할 때 'Flash 메모리에 데이터를 로드하기 전에 SECCFG Flash 지우기 허용' 옵션을 선택할 수 있습니다.",
+        "!!!!!WARNING!!!!! - The following selection allows Flash CERT memory to be erased by the user.\n\t\t\t  Note: When loading data to CERT memory region within your .out file, you can select the option to 'Allow SECCFG Flash erase before loading data to Flash memory'.": "!!!!!경고!!!!! - 다음 선택 항목은 사용자가 Flash CERT 메모리를 지울 수 있도록 허용합니다.\n참고: .out 파일의 데이터를 CERT 메모리 영역에 로드할 때 'Flash 메모리에 데이터를 로드하기 전에 SECCFG Flash 지우기 허용' 옵션을 선택할 수 있습니다.",
+        "Set the Flash Bank Mode Settings before load operations for either CPU1 or CPU3.\nNote: Bank Mode Flash Address Mapping\n\nBank Mode 0\n----------------\nFRI-1(CPU1 program): Address Range (0x10000000 - 0x1007FFFF), Flash Banks (FLC1.B0/B1)\nFRI-1(CPU1 program): Address Range (0x10100000 - 0x1017FFFF), Flash Banks (FLC1.B2/B3)\nFRI-1(CPU1 program): Address Range (0x10200000 - 0x1027FFFF), Flash Banks (FLC2.B0/B1)\nFRI-1(CPU1 program): Address Range (0x10300000 - 0x1037FFFF), Flash Banks (FLC2.B2/B3)\nFRI-4(CPU1 program): Address Range (0x10C00000 - 0x10C3FFFF), Flash Bank (FLC1.B4)\n\nBank Mode 1\n----------------\nFRI-1(CPU1 program): Address Range (0x10000000 - 0x1007FFFF), Flash Banks (FLC1.B0/B1)\nFRI-1(CPU1 program): Address Range (0x10100000 - 0x1017FFFF), Flash Banks (FLC2.B0/B1)\nFRI-3(FOTA program): Address Range (0x10600000 - 0x1067FFFF), Flash Banks (FLC1.B2/B3)\nFRI-3(FOTA program): Address Range (0x10700000 - 0x1077FFFF), Flash Banks (FLC2.B2/B3)\nFRI-4(CPU1 program): Address Range (0x10C00000 - 0x10C3FFFF), Flash Bank (FLC1.B4)\n\nBank Mode 2\n----------------\nFRI-1(CPU1 program): Address Range (0x10000000 - 0x1007FFFF), Flash Banks (FLC1.B0/B1)\nFRI-1(CPU1 program): Address Range (0x10100000 - 0x1017FFFF), Flash Banks (FLC1.B2/B3)\nFRI-2(CPU3 program): Address Range (0x10400000 - 0x1047FFFF), Flash Banks (FLC2.B0/B1)\nFRI-2(CPU3 program): Address Range (0x10500000 - 0x1057FFFF), Flash Banks (FLC2.B2/B3)\nFRI-4(CPU1 program): Address Range (0x10C00000 - 0x10C3FFFF), Flash Bank (FLC1.B4)\n\nBank Mode 3\n----------------\nFRI-1(CPU1 program): Address Range (0x10000000 - 0x1007FFFF), Flash Banks (FLC1.B0/B1)\nFRI-2(CPU3 program): Address Range (0x10400000 - 0x1047FFFF), Flash Banks (FLC2.B0/B1)\nFRI-3(FOTA program): Address Range (0x10600000 - 0x1067FFFF), Flash Banks (FLC1.B2/B3)\nFRI-3(FOTA program): Address Range (0x10700000 - 0x1077FFFF), Flash Banks (FLC2.B2/B3)\nFRI-4(CPU1 program): Address Range (0x10C00000 - 0x10C3FFFF), Flash Bank (FLC1.B4)": "CPU1 또는 CPU3의 로드 작업 전에 Flash 뱅크 모드를 설정하세요.\n참고: 뱅크 모드별 Flash 주소 매핑\n\n뱅크 모드 0\n----------------\nFRI-1(CPU1 프로그램): 주소 범위 (0x10000000 - 0x1007FFFF), Flash 뱅크 (FLC1.B0/B1)\nFRI-1(CPU1 프로그램): 주소 범위 (0x10100000 - 0x1017FFFF), Flash 뱅크 (FLC1.B2/B3)\nFRI-1(CPU1 프로그램): 주소 범위 (0x10200000 - 0x1027FFFF), Flash 뱅크 (FLC2.B0/B1)\nFRI-1(CPU1 프로그램): 주소 범위 (0x10300000 - 0x1037FFFF), Flash 뱅크 (FLC2.B2/B3)\nFRI-4(CPU1 프로그램): 주소 범위 (0x10C00000 - 0x10C3FFFF), Flash 뱅크 (FLC1.B4)\n\n뱅크 모드 1\n----------------\nFRI-1(CPU1 프로그램): 주소 범위 (0x10000000 - 0x1007FFFF), Flash 뱅크 (FLC1.B0/B1)\nFRI-1(CPU1 프로그램): 주소 범위 (0x10100000 - 0x1017FFFF), Flash 뱅크 (FLC2.B0/B1)\nFRI-3(FOTA 프로그램): 주소 범위 (0x10600000 - 0x1067FFFF), Flash 뱅크 (FLC1.B2/B3)\nFRI-3(FOTA 프로그램): 주소 범위 (0x10700000 - 0x1077FFFF), Flash 뱅크 (FLC2.B2/B3)\nFRI-4(CPU1 프로그램): 주소 범위 (0x10C00000 - 0x10C3FFFF), Flash 뱅크 (FLC1.B4)\n\n뱅크 모드 2\n----------------\nFRI-1(CPU1 프로그램): 주소 범위 (0x10000000 - 0x1007FFFF), Flash 뱅크 (FLC1.B0/B1)\nFRI-1(CPU1 프로그램): 주소 범위 (0x10100000 - 0x1017FFFF), Flash 뱅크 (FLC1.B2/B3)\nFRI-2(CPU3 프로그램): 주소 범위 (0x10400000 - 0x1047FFFF), Flash 뱅크 (FLC2.B0/B1)\nFRI-2(CPU3 프로그램): 주소 범위 (0x10500000 - 0x1057FFFF), Flash 뱅크 (FLC2.B2/B3)\nFRI-4(CPU1 프로그램): 주소 범위 (0x10C00000 - 0x10C3FFFF), Flash 뱅크 (FLC1.B4)\n\n뱅크 모드 3\n----------------\nFRI-1(CPU1 프로그램): 주소 범위 (0x10000000 - 0x1007FFFF), Flash 뱅크 (FLC1.B0/B1)\nFRI-2(CPU3 프로그램): 주소 범위 (0x10400000 - 0x1047FFFF), Flash 뱅크 (FLC2.B0/B1)\nFRI-3(FOTA 프로그램): 주소 범위 (0x10600000 - 0x1067FFFF), Flash 뱅크 (FLC1.B2/B3)\nFRI-3(FOTA 프로그램): 주소 범위 (0x10700000 - 0x1077FFFF), Flash 뱅크 (FLC2.B2/B3)\nFRI-4(CPU1 프로그램): 주소 범위 (0x10C00000 - 0x10C3FFFF), Flash 뱅크 (FLC1.B4)",
+        "The following selection allows Flash BANKMGMT memory to be configured by the user.\n\t\t      Set the bank mode mapping value necessary for BANKMGMT programming (0 for Bank Mode 0, 1 for Bank Mode 1, 2 for Bank Mode 2, 3 for Bank Mode 3).\n\t\t\t  Note:\n\t\t\t  \t\t* For Bank Mode 1 and 3 Only: Fota Enable check box should be checked to enable CPU1 bank swap or Bank mode transition.\n\t\t\t  \t\t* For Bank Mode 3 Only: Fota enable and CPU3 swap check box should be checked to swap CPU 3 bank.\n\t\t\t  \t\t* When programming the NonMain BANKMGMT Settings to set the Bank Mode, check that the Flash Bank Mode Select in the User Config Settings matches the set mode before resuming operations.\n\t\t          \t\tAfter programming the BANKMGMT, the device MUST BE RESET THROUGH XRSn to enable the new configuration.": "다음 선택 항목은 사용자가 Flash BANKMGMT 메모리를 구성할 수 있도록 허용합니다.\nBANKMGMT 프로그래밍에 필요한 뱅크 모드 매핑 값을 설정하세요. 뱅크 모드 0은 0, 뱅크 모드 1은 1, 뱅크 모드 2는 2, 뱅크 모드 3은 3입니다.\n참고:\n* 뱅크 모드 1 및 3에만 해당: CPU1 뱅크 교환이나 뱅크 모드 전환을 사용하려면 Fota Enable 확인란을 선택해야 합니다.\n* 뱅크 모드 3에만 해당: CPU 3 뱅크를 교환하려면 Fota enable 및 CPU3 swap 확인란을 선택해야 합니다.\n* 뱅크 모드를 설정하기 위해 NonMain BANKMGMT 설정을 프로그래밍한 후에는 작업을 재개하기 전에 사용자 구성 설정의 Flash 뱅크 모드 선택이 설정한 모드와 일치하는지 확인하세요.\nBANKMGMT를 프로그래밍한 후 새 구성을 적용하려면 반드시 XRSn으로 장치를 리셋해야 합니다.",
+        "Set the Flash Bank Mode Settings before load operations for either CPU1 or CPU3.\nNote: Bank Mode Flash Address Mapping\n\nBank Mode 0\n----------------\nFRI-1(CPU1 program): Address Range (0x10000000 - 0x100FFFFF), Flash Banks (FLC1.B0/B1)\nFRI-1(CPU1 program): Address Range (0x10100000 - 0x101FFFFF), Flash Banks (FLC1.B2/B3)\nFRI-1(CPU1 program): Address Range (0x10200000 - 0x102FFFFF), Flash Banks (FLC2.B0/B1)\nFRI-1(CPU1 program): Address Range (0x10300000 - 0x103FFFFF), Flash Banks (FLC2.B2/B3)\nFRI-4(CPU1 program): Address Range (0x10C00000 - 0x10C3FFFF), Flash Bank  (FLC1.B4)\n\nBank Mode 1\n----------------\nFRI-1(CPU1 program): Address Range (0x10000000 - 0x100FFFFF), Flash Banks (FLC1.B0/B1)\nFRI-1(CPU1 program): Address Range (0x10100000 - 0x101FFFFF), Flash Banks (FLC2.B0/B1)\nFRI-3(FOTA program): Address Range (0x10600000 - 0x106FFFFF), Flash Banks (FLC1.B2/B3)\nFRI-3(FOTA program): Address Range (0x10700000 - 0x107FFFFF), Flash Banks (FLC2.B2/B3)\nFRI-4(CPU1 program): Address Range (0x10C00000 - 0x10C3FFFF), Flash Bank  (FLC1.B4)\n\nBank Mode 2\n----------------\nFRI-1(CPU1 program): Address Range (0x10000000 - 0x100FFFFF), Flash Banks (FLC1.B0/B1)\nFRI-1(CPU1 program): Address Range (0x10100000 - 0x101FFFFF), Flash Banks (FLC1.B2/B3)\nFRI-2(CPU3 program): Address Range (0x10400000 - 0x104FFFFF), Flash Banks (FLC2.B0/B1)\nFRI-2(CPU3 program): Address Range (0x10500000 - 0x105FFFFF), Flash Banks (FLC2.B2/B3)\nFRI-4(CPU1 program): Address Range (0x10C00000 - 0x10C3FFFF), Flash Bank  (FLC1.B4)\n\nBank Mode 3\n----------------\nFRI-1(CPU1 program): Address Range (0x10000000 - 0x100FFFFF), Flash Banks (FLC1.B0/B1)\nFRI-2(CPU3 program): Address Range (0x10400000 - 0x104FFFFF), Flash Banks (FLC2.B0/B1)\nFRI-3(FOTA program): Address Range (0x10600000 - 0x106FFFFF), Flash Banks (FLC1.B2/B3)\nFRI-3(FOTA program): Address Range (0x10700000 - 0x107FFFFF), Flash Banks (FLC2.B2/B3)\nFRI-4(CPU1 program): Address Range (0x10C00000 - 0x10C3FFFF), Flash Bank  (FLC1.B4)": "CPU1 또는 CPU3의 로드 작업 전에 Flash 뱅크 모드를 설정하세요.\n참고: 뱅크 모드별 Flash 주소 매핑\n\n뱅크 모드 0\n----------------\nFRI-1(CPU1 프로그램): 주소 범위 (0x10000000 - 0x100FFFFF), Flash 뱅크 (FLC1.B0/B1)\nFRI-1(CPU1 프로그램): 주소 범위 (0x10100000 - 0x101FFFFF), Flash 뱅크 (FLC1.B2/B3)\nFRI-1(CPU1 프로그램): 주소 범위 (0x10200000 - 0x102FFFFF), Flash 뱅크 (FLC2.B0/B1)\nFRI-1(CPU1 프로그램): 주소 범위 (0x10300000 - 0x103FFFFF), Flash 뱅크 (FLC2.B2/B3)\nFRI-4(CPU1 프로그램): 주소 범위 (0x10C00000 - 0x10C3FFFF), Flash 뱅크 (FLC1.B4)\n\n뱅크 모드 1\n----------------\nFRI-1(CPU1 프로그램): 주소 범위 (0x10000000 - 0x100FFFFF), Flash 뱅크 (FLC1.B0/B1)\nFRI-1(CPU1 프로그램): 주소 범위 (0x10100000 - 0x101FFFFF), Flash 뱅크 (FLC2.B0/B1)\nFRI-3(FOTA 프로그램): 주소 범위 (0x10600000 - 0x106FFFFF), Flash 뱅크 (FLC1.B2/B3)\nFRI-3(FOTA 프로그램): 주소 범위 (0x10700000 - 0x107FFFFF), Flash 뱅크 (FLC2.B2/B3)\nFRI-4(CPU1 프로그램): 주소 범위 (0x10C00000 - 0x10C3FFFF), Flash 뱅크 (FLC1.B4)\n\n뱅크 모드 2\n----------------\nFRI-1(CPU1 프로그램): 주소 범위 (0x10000000 - 0x100FFFFF), Flash 뱅크 (FLC1.B0/B1)\nFRI-1(CPU1 프로그램): 주소 범위 (0x10100000 - 0x101FFFFF), Flash 뱅크 (FLC1.B2/B3)\nFRI-2(CPU3 프로그램): 주소 범위 (0x10400000 - 0x104FFFFF), Flash 뱅크 (FLC2.B0/B1)\nFRI-2(CPU3 프로그램): 주소 범위 (0x10500000 - 0x105FFFFF), Flash 뱅크 (FLC2.B2/B3)\nFRI-4(CPU1 프로그램): 주소 범위 (0x10C00000 - 0x10C3FFFF), Flash 뱅크 (FLC1.B4)\n\n뱅크 모드 3\n----------------\nFRI-1(CPU1 프로그램): 주소 범위 (0x10000000 - 0x100FFFFF), Flash 뱅크 (FLC1.B0/B1)\nFRI-2(CPU3 프로그램): 주소 범위 (0x10400000 - 0x104FFFFF), Flash 뱅크 (FLC2.B0/B1)\nFRI-3(FOTA 프로그램): 주소 범위 (0x10600000 - 0x106FFFFF), Flash 뱅크 (FLC1.B2/B3)\nFRI-3(FOTA 프로그램): 주소 범위 (0x10700000 - 0x107FFFFF), Flash 뱅크 (FLC2.B2/B3)\nFRI-4(CPU1 프로그램): 주소 범위 (0x10C00000 - 0x10C3FFFF), Flash 뱅크 (FLC1.B4)",
+        "Only CPU1 on-chip Flash Plugin can configure clock for CPU1 Flash operations.\n      Plugin automatically configures PLL when CPU1 Flash operations are invoked.\n      When this button is used, Flash Plugin will configure the Sysclock of 200MHz for CPU1 using 10MHZ INTOSC as the clock source. \n\t  Plugin will leave PLL config like this and user application should configure the PLL as required by application. \n      Before doing any flash operations using the flash plugin, \n      (a) Please select which bank mode will be used for CPU operation - Bank Mode 0, Bank Mode 1.\n      (b) Please select the flash banks that the user would like the flash plugin to erase in the flash plugin GUI.\n      Note: In this version of the flash plugin, CPU1 flash applications are supported only.": "CPU1 Flash 작업의 클록은 CPU1 온칩 Flash 플러그인에서만 구성할 수 있습니다.\nCPU1 Flash 작업을 실행하면 플러그인이 PLL을 자동으로 구성합니다.\n이 버튼을 사용하면 Flash 플러그인이 10MHZ INTOSC를 클록 소스로 사용하여 CPU1의 Sysclock을 200MHz로 구성합니다.\n플러그인은 이 PLL 구성을 유지하므로 사용자 애플리케이션에서 필요에 맞게 PLL을 구성해야 합니다.\nFlash 플러그인으로 Flash 작업을 수행하기 전에 다음을 확인하세요.\n(a) CPU 동작에 사용할 뱅크 모드를 선택하세요: Bank Mode 0, Bank Mode 1.\n(b) Flash 플러그인 GUI에서 지울 Flash 뱅크를 선택하세요.\n참고: 이 Flash 플러그인 버전은 CPU1 Flash 애플리케이션만 지원합니다.",
+        "Set the Flash Bank Mode Settings before load operations for CPU1.\nNote: Bank Mode Flash Address Mapping\n\nBank Mode 0\n----------------\nFRI-1(CPU1 program): Address Range (0x10000000 - 0x1007FFFF), Flash Banks (FLC1.B0/B1)\nFRI-1(CPU1 program): Address Range (0x10100000 - 0x1017FFFF), Flash Banks (FLC1.B2/B3)\nFRI-4(CPU1 program): Address Range (0x10C00000 - 0x10C1FFFF), Flash Bank  (FLC1.B4)\n\nBank Mode 1\n----------------\nFRI-1(CPU1 program): Address Range (0x10000000 - 0x1007FFFF), Flash Banks (FLC1.B0/B1)\nFRI-3(FOTA program): Address Range (0x10600000 - 0x1067FFFF), Flash Banks (FLC1.B2/B3)\nFRI-4(CPU1 program): Address Range (0x10C00000 - 0x10C1FFFF), Flash Bank  (FLC1.B4)": "CPU1의 로드 작업 전에 Flash 뱅크 모드를 설정하세요.\n참고: 뱅크 모드별 Flash 주소 매핑\n\n뱅크 모드 0\n----------------\nFRI-1(CPU1 프로그램): 주소 범위 (0x10000000 - 0x1007FFFF), Flash 뱅크 (FLC1.B0/B1)\nFRI-1(CPU1 프로그램): 주소 범위 (0x10100000 - 0x1017FFFF), Flash 뱅크 (FLC1.B2/B3)\nFRI-4(CPU1 프로그램): 주소 범위 (0x10C00000 - 0x10C1FFFF), Flash 뱅크 (FLC1.B4)\n\n뱅크 모드 1\n----------------\nFRI-1(CPU1 프로그램): 주소 범위 (0x10000000 - 0x1007FFFF), Flash 뱅크 (FLC1.B0/B1)\nFRI-3(FOTA 프로그램): 주소 범위 (0x10600000 - 0x1067FFFF), Flash 뱅크 (FLC1.B2/B3)\nFRI-4(CPU1 프로그램): 주소 범위 (0x10C00000 - 0x10C1FFFF), Flash 뱅크 (FLC1.B4)",
+        "The following selection allows Flash BANKMGMT memory to be configured by the user.\n\t\t      Set the bank mode mapping value necessary for BANKMGMT programming (0 for Bank Mode 0, 1 for Bank Mode 1).\n\t\t\t  Note:\n\t\t\t  \t\t* For Bank Mode 1 Only: Fota Enable check box should be checked to enable CPU1 bank swap or Bank mode transition.\n\t\t\t  \t\t* When programming the NonMain BANKMGMT Settings to set the Bank Mode, check that the Flash Bank Mode Select in the User Config Settings matches the set mode before resuming operations.\n\t\t          \t\tAfter programming the BANKMGMT, the device MUST BE RESET THROUGH XRSn to enable the new configuration.": "다음 선택 항목은 사용자가 Flash BANKMGMT 메모리를 구성할 수 있도록 허용합니다.\nBANKMGMT 프로그래밍에 필요한 뱅크 모드 매핑 값을 설정하세요. 뱅크 모드 0은 0, 뱅크 모드 1은 1입니다.\n참고:\n* 뱅크 모드 1에만 해당: CPU1 뱅크 교환이나 뱅크 모드 전환을 사용하려면 Fota Enable 확인란을 선택해야 합니다.\n* 뱅크 모드를 설정하기 위해 NonMain BANKMGMT 설정을 프로그래밍한 후에는 작업을 재개하기 전에 사용자 구성 설정의 Flash 뱅크 모드 선택이 설정한 모드와 일치하는지 확인하세요.\nBANKMGMT를 프로그래밍한 후 새 구성을 적용하려면 반드시 XRSn으로 장치를 리셋해야 합니다.",
+        "!!!!!WARNING!!!!! - The following selection allows Flash SECCFG memory to be erased by the user.\n\t\t      Enable NonMain sector erase if ONLY necessary, please proceed with caution (device may get locked).\n\t\t\t  Note: When loading data to SECCFG memory region within your .out file, you can select the option to 'Allow SECCFG Flash erase before loading data to Flash memory'.": "!!!!!경고!!!!! - 다음 선택 항목은 사용자가 Flash SECCFG 메모리를 지울 수 있도록 허용합니다.\n꼭 필요한 경우에만 NonMain 섹터 지우기를 활성화하고 주의하여 진행하세요. 장치가 잠길 수 있습니다.\n참고: .out 파일의 데이터를 SECCFG 메모리 영역에 로드할 때 'Flash 메모리에 데이터를 로드하기 전에 SECCFG Flash 지우기 허용' 옵션을 선택할 수 있습니다.",
+        "Set the Flash Bank Mode Settings before load operations for CPU1.\nNote: Bank Mode Flash Address Mapping\n\nBank Mode 0\n----------------\nFRI-1(CPU1 program): Address Range (0x10000000 - 0x1007FFFF), Flash Banks (FLC1.B0/B1)\nFRI-1(CPU1 program): Address Range (0x10100000 - 0x1017FFFF), Flash Banks (FLC1.B2/B3)\nFRI-1(CPU1 program): Address Range (0x10200000 - 0x1027FFFF), Flash Banks (FLC2.B0/B1)\nFRI-1(CPU1 program): Address Range (0x10300000 - 0x1037FFFF), Flash Banks (FLC2.B2/B3)\nFRI-4(CPU1 program): Address Range (0x10C00000 - 0x10C1FFFF), Flash Bank  (FLC1.B4)\n\nBank Mode 1\n----------------\nFRI-1(CPU1 program): Address Range (0x10000000 - 0x1007FFFF), Flash Banks (FLC1.B0/B1)\nFRI-1(CPU1 program): Address Range (0x10100000 - 0x1017FFFF), Flash Banks (FLC2.B0/B1)\nFRI-3(FOTA program): Address Range (0x10600000 - 0x1067FFFF), Flash Banks (FLC1.B2/B3)\nFRI-3(FOTA program): Address Range (0x10700000 - 0x1077FFFF), Flash Banks (FLC2.B2/B3)\nFRI-4(CPU1 program): Address Range (0x10C00000 - 0x10C1FFFF), Flash Bank  (FLC1.B4)": "CPU1의 로드 작업 전에 Flash 뱅크 모드를 설정하세요.\n참고: 뱅크 모드별 Flash 주소 매핑\n\n뱅크 모드 0\n----------------\nFRI-1(CPU1 프로그램): 주소 범위 (0x10000000 - 0x1007FFFF), Flash 뱅크 (FLC1.B0/B1)\nFRI-1(CPU1 프로그램): 주소 범위 (0x10100000 - 0x1017FFFF), Flash 뱅크 (FLC1.B2/B3)\nFRI-1(CPU1 프로그램): 주소 범위 (0x10200000 - 0x1027FFFF), Flash 뱅크 (FLC2.B0/B1)\nFRI-1(CPU1 프로그램): 주소 범위 (0x10300000 - 0x1037FFFF), Flash 뱅크 (FLC2.B2/B3)\nFRI-4(CPU1 프로그램): 주소 범위 (0x10C00000 - 0x10C1FFFF), Flash 뱅크 (FLC1.B4)\n\n뱅크 모드 1\n----------------\nFRI-1(CPU1 프로그램): 주소 범위 (0x10000000 - 0x1007FFFF), Flash 뱅크 (FLC1.B0/B1)\nFRI-1(CPU1 프로그램): 주소 범위 (0x10100000 - 0x1017FFFF), Flash 뱅크 (FLC2.B0/B1)\nFRI-3(FOTA 프로그램): 주소 범위 (0x10600000 - 0x1067FFFF), Flash 뱅크 (FLC1.B2/B3)\nFRI-3(FOTA 프로그램): 주소 범위 (0x10700000 - 0x1077FFFF), Flash 뱅크 (FLC2.B2/B3)\nFRI-4(CPU1 프로그램): 주소 범위 (0x10C00000 - 0x10C1FFFF), Flash 뱅크 (FLC1.B4)",
+        "CMDWEPROTA - Controls program/erase protection for first 32 sectors. Each bit allows users to enable/disable protection for each sector. \nEg: Bit 0 allows protection configuration for Sector 0. A value of 0 disables protection and a value of 1 enables protection from program/erase.\n\nCMDWEPROTB - Controls program/erase protection for sectors 32 to 255. Each bit allows users to enable/disable protection for a group of eight sectors. Note - The first 4 bit fields are reserved (bits 0 - 3) and protections overlap with CMDWEPROTA sections 22-31 (bit 4).\nEg: Bit 0 allows protection configuration for Sectors 32-255. A value of 0 disables protection and a value of 1 enables protection from program/erase.\n\nNote: For this device in Bank Mode 1, FLC1.B2/B3 CMDWEPROT will be used for FLC2.B0/B1.": "CMDWEPROTA - 처음 32개 섹터의 프로그래밍/지우기 보호를 제어합니다. 각 비트로 해당 섹터의 보호를 활성화하거나 비활성화할 수 있습니다.\n예: 비트 0은 섹터 0의 보호를 설정합니다. 값이 0이면 보호를 해제하고, 1이면 프로그래밍/지우기 보호를 활성화합니다.\n\nCMDWEPROTB - 섹터 32~255의 프로그래밍/지우기 보호를 제어합니다. 각 비트로 8개 섹터 그룹의 보호를 활성화하거나 비활성화할 수 있습니다. 참고: 처음 4개 비트 필드(비트 0~3)는 예약되어 있으며, 보호 범위가 CMDWEPROTA의 섹션 22~31(비트 4)과 겹칩니다.\n예: 비트 0은 섹터 32~255의 보호를 설정합니다. 값이 0이면 보호를 해제하고, 1이면 프로그래밍/지우기 보호를 활성화합니다.\n\n참고: 이 장치의 뱅크 모드 1에서는 FLC2.B0/B1에 FLC1.B2/B3 CMDWEPROT를 사용합니다.",
+        "Set the Flash Bank Mode Settings before load operations for CPU1.\nNote: Bank Mode Flash Address Mapping\n\nBank Mode 0\n----------------\nFRI-1(CPU1 program): Address Range (0x10000000 - 0x100FFFFF), Flash Banks (FLC1.B0/B1)\nFRI-1(CPU1 program): Address Range (0x10100000 - 0x101FFFFF), Flash Banks (FLC1.B2/B3)\nFRI-4(CPU1 program): Address Range (0x10C00000 - 0x10C3FFFF), Flash Bank  (FLC1.B4)\n\nBank Mode 1\n----------------\nFRI-1(CPU1 program): Address Range (0x10000000 - 0x100FFFFF), Flash Banks (FLC1.B0/B1)\nFRI-1(CPU1 program): Address Range (0x10100000 - 0x101FFFFF), Flash Banks (FLC2.B0/B1)\nFRI-4(CPU1 program): Address Range (0x10C00000 - 0x10C3FFFF), Flash Bank  (FLC1.B4)": "CPU1의 로드 작업 전에 Flash 뱅크 모드를 설정하세요.\n참고: 뱅크 모드별 Flash 주소 매핑\n\n뱅크 모드 0\n----------------\nFRI-1(CPU1 프로그램): 주소 범위 (0x10000000 - 0x100FFFFF), Flash 뱅크 (FLC1.B0/B1)\nFRI-1(CPU1 프로그램): 주소 범위 (0x10100000 - 0x101FFFFF), Flash 뱅크 (FLC1.B2/B3)\nFRI-4(CPU1 프로그램): 주소 범위 (0x10C00000 - 0x10C3FFFF), Flash 뱅크 (FLC1.B4)\n\n뱅크 모드 1\n----------------\nFRI-1(CPU1 프로그램): 주소 범위 (0x10000000 - 0x100FFFFF), Flash 뱅크 (FLC1.B0/B1)\nFRI-1(CPU1 프로그램): 주소 범위 (0x10100000 - 0x101FFFFF), Flash 뱅크 (FLC2.B0/B1)\nFRI-4(CPU1 프로그램): 주소 범위 (0x10C00000 - 0x10C3FFFF), Flash 뱅크 (FLC1.B4)",
+        "Set the Flash Bank Mode Settings before load operations for CPU1.\nNote: Bank Mode Flash Address Mapping\n\nBank Mode 0\n----------------\nFRI-1(CPU1 program): Address Range (0x10000000 - 0x100FFFFF), Flash Banks (FLC1.B0/B1)\nFRI-1(CPU1 program): Address Range (0x10100000 - 0x101FFFFF), Flash Banks (FLC1.B2/B3)\nFRI-1(CPU1 program): Address Range (0x10200000 - 0x102FFFFF), Flash Banks (FLC2.B0/B1)\nFRI-1(CPU1 program): Address Range (0x10300000 - 0x103FFFFF), Flash Banks (FLC2.B2/B3)\nFRI-4(CPU1 program): Address Range (0x10C00000 - 0x10C3FFFF), Flash Bank  (FLC1.B4)\n\nBank Mode 1\n----------------\nFRI-1(CPU1 program): Address Range (0x10000000 - 0x100FFFFF), Flash Banks (FLC1.B0/B1)\nFRI-1(CPU1 program): Address Range (0x10100000 - 0x101FFFFF), Flash Banks (FLC2.B0/B1)\nFRI-3(FOTA program): Address Range (0x10600000 - 0x106FFFFF), Flash Banks (FLC1.B2/B3)\nFRI-3(FOTA program): Address Range (0x10700000 - 0x107FFFFF), Flash Banks (FLC2.B2/B3)\nFRI-4(CPU1 program): Address Range (0x10C00000 - 0x10C3FFFF), Flash Bank  (FLC1.B4)": "CPU1의 로드 작업 전에 Flash 뱅크 모드를 설정하세요.\n참고: 뱅크 모드별 Flash 주소 매핑\n\n뱅크 모드 0\n----------------\nFRI-1(CPU1 프로그램): 주소 범위 (0x10000000 - 0x100FFFFF), Flash 뱅크 (FLC1.B0/B1)\nFRI-1(CPU1 프로그램): 주소 범위 (0x10100000 - 0x101FFFFF), Flash 뱅크 (FLC1.B2/B3)\nFRI-1(CPU1 프로그램): 주소 범위 (0x10200000 - 0x102FFFFF), Flash 뱅크 (FLC2.B0/B1)\nFRI-1(CPU1 프로그램): 주소 범위 (0x10300000 - 0x103FFFFF), Flash 뱅크 (FLC2.B2/B3)\nFRI-4(CPU1 프로그램): 주소 범위 (0x10C00000 - 0x10C3FFFF), Flash 뱅크 (FLC1.B4)\n\n뱅크 모드 1\n----------------\nFRI-1(CPU1 프로그램): 주소 범위 (0x10000000 - 0x100FFFFF), Flash 뱅크 (FLC1.B0/B1)\nFRI-1(CPU1 프로그램): 주소 범위 (0x10100000 - 0x101FFFFF), Flash 뱅크 (FLC2.B0/B1)\nFRI-3(FOTA 프로그램): 주소 범위 (0x10600000 - 0x106FFFFF), Flash 뱅크 (FLC1.B2/B3)\nFRI-3(FOTA 프로그램): 주소 범위 (0x10700000 - 0x107FFFFF), Flash 뱅크 (FLC2.B2/B3)\nFRI-4(CPU1 프로그램): 주소 범위 (0x10C00000 - 0x10C3FFFF), Flash 뱅크 (FLC1.B4)",
+        "RAM Block Selection for Flash Operations (Must Reside in Same Zone as Flash Being Programmed)\n[Note: the available options are dependent on the device you are using/available RAM sections on the device]": "Flash 작업용 RAM 블록 선택(프로그래밍할 Flash와 같은 영역에 있어야 함)\n[참고: 사용 가능한 옵션은 사용하는 장치와 해당 장치의 사용 가능한 RAM 섹션에 따라 달라집니다.]",
+        "The MAC Address will be stored in the User0 and User1 registers.\nExample: MAC Address of 00-1A-B6-00-02-74 will be stored as\nUser 0 = 0x00B61A00\tUser 1 = 0x00740200": "MAC 주소는 User0 및 User1 레지스터에 저장됩니다.\n예: MAC 주소 00-1A-B6-00-02-74는 다음과 같이 저장됩니다.\nUser 0 = 0x00B61A00\tUser 1 = 0x00740200",
+        "The following operation will erase the internal flash and the non-volatile user registers. \nOften the user registers are used to store the Ethernet MAC address. You should consider \nnoting the current value of the user registers for reprogramming at a later time using the \nUser Register Programming utility.": "다음 작업은 내부 Flash와 비휘발성 사용자 레지스터를 지웁니다.\n사용자 레지스터에는 Ethernet MAC 주소를 저장하는 경우가 많습니다.\n나중에 사용자 레지스터 프로그래밍 유틸리티로 다시 기록할 수 있도록\n사용자 레지스터의 현재 값을 기록해 두는 것을 고려하세요.",
+        "The MAC Address will be stored in the User0 and User1 registers.\nExample: MAC Address of 00-1A-B6-00-02-74 will be stored as\nUser 0 = 0x00B61A00 User 1 = 0x00740200": "MAC 주소는 User0 및 User1 레지스터에 저장됩니다.\n예: MAC 주소 00-1A-B6-00-02-74는 다음과 같이 저장됩니다.\nUser 0 = 0x00B61A00 User 1 = 0x00740200",
+        "!!!Warning: Modifying NONMAIN incorrectly, or erasing it without programming can permanently lock the device!!!\n        See MSPM0 documentation for more details": "!!!경고: NONMAIN을 잘못 수정하거나 프로그래밍하지 않고 지우면 장치가 영구적으로 잠길 수 있습니다!!!\n자세한 내용은 MSPM0 문서를 참조하세요.",
+        "Note: Option will be ignored if device does not support ECC in SRAM region.\n        See MSPM0 documentation for more details": "참고: 장치가 SRAM 영역의 ECC를 지원하지 않으면 이 옵션을 무시합니다.\n자세한 내용은 MSPM0 문서를 참조하세요.",
+        "!!!Warning: Modifying NONMAIN incorrectly, or erasing it without programming can permanently lock the device!!!\n        See MSPM33 documentation for more details": "!!!경고: NONMAIN을 잘못 수정하거나 프로그래밍하지 않고 지우면 장치가 영구적으로 잠길 수 있습니다!!!\n자세한 내용은 MSPM33 문서를 참조하세요.",
+        "Note: Option will be ignored if device does not support ECC in SRAM region.\n        See MSPM33 documentation for more details": "참고: 장치가 SRAM 영역의 ECC를 지원하지 않으면 이 옵션을 무시합니다.\n자세한 내용은 MSPM33 문서를 참조하세요.",
+        "Note: The Serial Interface Settings are associated with each core; for devices with multiple cores on the same serial interface, \nusers will need to modify these settings for each core separately.": "참고: 직렬 인터페이스 설정은 각 코어에 연결됩니다. 여러 코어가 같은 직렬 인터페이스를 사용하는 장치에서는\n각 코어의 설정을 개별적으로 수정해야 합니다.",
+        "CMDWEPROTA - controls program/erase protection for first 32 sectors. Each bit allows users to enable/disable protection for each sector. \nEg: Bit 0 allows protection configuration for Sector 0. A value of 0 disables protection and a value of 1 enables protection from program/erase.\n\nCMDWEPROTB - controls program/erase protection for sectors 33 to 128. Each bit allows users to enable/disable protection for a group of eight sectors. \nEg: Bit 0 allows protection configuration for Sectors 32-39. A value of 0 disables protection and a value of 1 enables protection from program/erase.\n\nCMDWEPROTNM - controls the program protection for DCSM USER OTP. Bit 0 allows protection configuration for DCSM User OTP. \nA value of 0 disables protection and a value of 1 enables protection from program.": "CMDWEPROTA - 처음 32개 섹터의 프로그래밍/지우기 보호를 제어합니다. 각 비트로 해당 섹터의 보호를 활성화하거나 비활성화할 수 있습니다.\n예: 비트 0은 섹터 0의 보호를 설정합니다. 값이 0이면 보호를 해제하고, 1이면 프로그래밍/지우기 보호를 활성화합니다.\n\nCMDWEPROTB - 섹터 33~128의 프로그래밍/지우기 보호를 제어합니다. 각 비트로 8개 섹터 그룹의 보호를 활성화하거나 비활성화할 수 있습니다.\n예: 비트 0은 섹터 32~39의 보호를 설정합니다. 값이 0이면 보호를 해제하고, 1이면 프로그래밍/지우기 보호를 활성화합니다.\n\nCMDWEPROTNM - DCSM USER OTP의 프로그래밍 보호를 제어합니다. 비트 0으로 DCSM User OTP의 보호를 설정합니다.\n값이 0이면 보호를 해제하고, 1이면 프로그래밍 보호를 활성화합니다.",
+        "RAM Block Selection for Flash Operations (Must Reside in Same Zone as Flash Being Programmed)\n[Note: for this device, API can only reside out of L3 RAM (and not L1 or L2) due to space constraints]": "Flash 작업용 RAM 블록 선택(프로그래밍할 Flash와 같은 영역에 있어야 함)\n[참고: 이 장치에서는 공간 제약으로 API를 L1 또는 L2가 아닌 L3 RAM에서만 실행할 수 있습니다.]",
+        "Only CPU1 on-chip Flash Plugin can configure clock for CPU1, CPU2 and CM Flash operations.\nPlugin automatically configures PLL when CPU1 Flash operations are invoked.\nHowever, if users want to do only CPU2 or CM Flash operations without doing a prior\nCPU1 operation in the current session, they should click on \"Configure Clock\" button\nin CPU1's on-chip Flash Plugin before invoking CPU2 and CM Flash operations. When this\nbutton is used, Flash Plugin will configure the clock for CPU1/CPU2 at 190MHz and CM at\n95MHz using INTOSC2 as the clock source. Plugin will leave PLL config like this and user\napplication should configure the PLL as required by application. Users can also turn on\n\"Automate Clock Configuration\" for the Flash Plugin to automatically switch to CPU1 to \ntry to configure the clock before program load/flash operation.": "CPU1, CPU2 및 CM Flash 작업의 클록은 CPU1 온칩 Flash 플러그인에서만 구성할 수 있습니다.\nCPU1 Flash 작업을 실행하면 플러그인이 PLL을 자동으로 구성합니다.\n그러나 현재 세션에서 CPU1 작업을 먼저 수행하지 않고 CPU2 또는 CM Flash 작업만 수행하려면\nCPU1 온칩 Flash 플러그인의 \"클록 구성\" 버튼을 눌러야 합니다.\nCPU2 및 CM Flash 작업을 시작하기 전에 이 버튼을 사용하세요. 이\n버튼을 사용하면 Flash 플러그인이 INTOSC2를 클록 소스로 사용하여 CPU1/CPU2는 190MHz,\nCM은 95MHz로 구성합니다. 플러그인은 이 PLL 구성을 유지하므로\n사용자 애플리케이션에서 필요에 맞게 PLL을 구성해야 합니다. 또한\n\"클록 구성 자동화\"를 활성화하면 Flash 플러그인이 CPU1으로 자동 전환하여\n프로그램 로드/Flash 작업 전에 클록 구성을 시도하도록 할 수 있습니다.",
+        "Note1: Any unwritten memory locations between sections will be filled with 1 when sections are combined,\nand ECC will be programmed if AutoEccGeneration is enabled.": "참고 1: 섹션을 결합하면 섹션 사이의 기록되지 않은 메모리 위치를 1로 채우며,\nAutoEccGeneration을 활성화한 경우 ECC도 프로그래밍합니다.",
+        "CMDWEPROTA - Controls program/erase protection for first 32 sectors. Each bit allows users to enable/disable protection for each sector. \nEg: Bit 0 allows protection configuration for Sector 0. A value of 0 disables protection and a value of 1 enables protection from program/erase.\n\nCMDWEPROTB - Controls program/erase protection for sectors 33 to 128. Each bit allows users to enable/disable protection for a group of eight sectors. \nEg: Bit 0 allows protection configuration for Sectors 32-39. A value of 0 disables protection and a value of 1 enables protection from program/erase.\n\nCMDWEPROTNM - Controls the program protection for DCSM USER OTP. Bit 0 allows protection configuration for DCSM User OTP. \nA value of 0 disables protection and a value of 1 enables protection from program.": "CMDWEPROTA - 처음 32개 섹터의 프로그래밍/지우기 보호를 제어합니다. 각 비트로 해당 섹터의 보호를 활성화하거나 비활성화할 수 있습니다.\n예: 비트 0은 섹터 0의 보호를 설정합니다. 값이 0이면 보호를 해제하고, 1이면 프로그래밍/지우기 보호를 활성화합니다.\n\nCMDWEPROTB - 섹터 33~128의 프로그래밍/지우기 보호를 제어합니다. 각 비트로 8개 섹터 그룹의 보호를 활성화하거나 비활성화할 수 있습니다.\n예: 비트 0은 섹터 32~39의 보호를 설정합니다. 값이 0이면 보호를 해제하고, 1이면 프로그래밍/지우기 보호를 활성화합니다.\n\nCMDWEPROTNM - DCSM USER OTP의 프로그래밍 보호를 제어합니다. 비트 0으로 DCSM User OTP의 보호를 설정합니다.\n값이 0이면 보호를 해제하고, 1이면 프로그래밍 보호를 활성화합니다.",
+        "Only CPU1 on-chip Flash Plugin can configure clock for CPU1 and CPU2 Flash operations.\nPlugin automatically configures PLL when CPU1 Flash operations are invoked.\nHowever, if users want to do only CPU2 Flash operations without doing a prior\nCPU1 operation in the current session, they should click on \"Configure Clock\" button\nin CPU1's on-chip Flash Plugin before invoking CPU2 Flash operations. When this\nbutton is used, Flash Plugin will configure the Sysclock of 200MHz for CPU1 and CPU2 using 10MHZ INTOSC as the clock source. Plugin will leave PLL config like this and user\napplication should configure the PLL as required by application.": "CPU1 및 CPU2 Flash 작업의 클록은 CPU1 온칩 Flash 플러그인에서만 구성할 수 있습니다.\nCPU1 Flash 작업을 실행하면 플러그인이 PLL을 자동으로 구성합니다.\n그러나 현재 세션에서 CPU1 작업을 먼저 수행하지 않고 CPU2 Flash 작업만 수행하려면\nCPU1 온칩 Flash 플러그인의 \"클록 구성\" 버튼을 눌러야 합니다.\nCPU2 Flash 작업을 시작하려면 CPU1 온칩 Flash 플러그인에서 이 버튼을 사용하세요. 이\n버튼을 사용하면 Flash 플러그인이 10MHZ INTOSC를 클록 소스로 사용하여 CPU1과 CPU2의 Sysclock을 200MHz로 구성합니다. 플러그인은 이 PLL 구성을 유지하므로\n사용자 애플리케이션에서 필요에 맞게 PLL을 구성해야 합니다.",
+        "Note: There is a known issue wherein if Zone1 JLMEnable configuration is part of the executable, DCSM OTP program operations will not succeed. \nThe SysConfig Tool will be fixed to avoid this scenario in the near future.": "참고: 실행 파일에 Zone1 JLMEnable 구성이 포함되면 DCSM OTP 프로그래밍 작업이 실패하는 알려진 문제가 있습니다.\n이 상황을 방지하기 위해 SysConfig 도구가 수정될 예정입니다.",
+        "Select which bank will be mapped to either CPU1 or CPU2. \nNote: Set the Flash Bank Map Settings before load operations for either CPU1 or CPU2. Select 0 for CPU1, 1 for CPU2.": "각 뱅크를 CPU1과 CPU2 중 어느 CPU에 매핑할지 선택하세요.\n참고: CPU1 또는 CPU2의 로드 작업 전에 Flash 뱅크 매핑을 설정하세요. CPU1은 0, CPU2는 1을 선택하세요.",
+        "Only CPU1 on-chip Flash Plugin can configure clock for CPU1 and CPU2 Flash operations.\nPlugin automatically configures PLL when CPU1 Flash operations are invoked.\nHowever, if users want to do only CPU2 Flash operations without doing a prior\nCPU1 operation in the current session, they should click on \"Configure Clock\" button\nin CPU1's on-chip Flash Plugin before invoking CPU2 Flash operations. When this\nbutton is used, Flash Plugin will configure the Sysclock of 200MHz for CPU1 and CPU2 using 10MHZ INTOSC as the clock source. Plugin will leave PLL config like this and user\napplication should configure the PLL as required by application. \nBefore doing any flash operations using the flash plugin, \n(a) Please select which flash banks should be mapped to which CPU (CPU1 vs CPU2) - This selection should be done in CPU1 flash plugin GUI. \n(b) Please select the flash banks that the user would like the flash plugin to erase (in the CPU1 flash plugin GUI and the CPU2 flash plugin GUI)": "CPU1 및 CPU2 Flash 작업의 클록은 CPU1 온칩 Flash 플러그인에서만 구성할 수 있습니다.\nCPU1 Flash 작업을 실행하면 플러그인이 PLL을 자동으로 구성합니다.\n그러나 현재 세션에서 CPU1 작업을 먼저 수행하지 않고 CPU2 Flash 작업만 수행하려면\nCPU1 온칩 Flash 플러그인의 \"클록 구성\" 버튼을 눌러야 합니다.\nCPU2 Flash 작업을 시작하려면 CPU1 온칩 Flash 플러그인에서 이 버튼을 사용하세요. 이\n버튼을 사용하면 Flash 플러그인이 10MHZ INTOSC를 클록 소스로 사용하여 CPU1과 CPU2의 Sysclock을 200MHz로 구성합니다. 플러그인은 이 PLL 구성을 유지하므로\n사용자 애플리케이션에서 필요에 맞게 PLL을 구성해야 합니다.\nFlash 플러그인으로 Flash 작업을 수행하기 전에 다음을 확인하세요.\n(a) 각 Flash 뱅크를 어느 CPU(CPU1 또는 CPU2)에 매핑할지 CPU1 Flash 플러그인 GUI에서 선택하세요.\n(b) CPU1 및 CPU2 Flash 플러그인 GUI에서 각 플러그인이 지울 Flash 뱅크를 선택하세요.",
+        "Select which bank will be mapped to which CPU (CPU1 or CPU2). \nNote: Set the Flash Bank Map Settings before load operations for either CPU1 or CPU2. Select 0 for CPU1, 1 for CPU2.": "각 뱅크를 어느 CPU(CPU1 또는 CPU2)에 매핑할지 선택하세요.\n참고: CPU1 또는 CPU2의 로드 작업 전에 Flash 뱅크 매핑을 설정하세요. CPU1은 0, CPU2는 1을 선택하세요.",
+        "Note: the range option affects erase, program load AND verification. \nIf range option is enabled, only the given range(s) will be affected for these operations.": "참고: 범위 옵션은 지우기, 프로그램 로드 및 검증 모두에 영향을 줍니다.\n범위 옵션을 활성화하면 이 작업들은 지정한 범위에만 적용됩니다.",
+        "- Select this option to perform checksum verification of Program and Data flash.\n    - This option only verifies memory sections contained in program written to flash.": "- 프로그램 Flash와 데이터 Flash의 체크섬을 검증하려면 이 옵션을 선택하세요.\n- 이 옵션은 Flash에 기록한 프로그램에 포함된 메모리 섹션만 검증합니다.",
+        "- Select this option if your firmware supports a boot program.\n    - If selected, the application program area will start above the boot program area.": "- 펌웨어가 부트 프로그램을 지원한다면 이 옵션을 선택하세요.\n- 선택하면 애플리케이션 프로그램 영역이 부트 프로그램 영역 뒤에서 시작됩니다.",
+        "- If checked, the 2kB+ checksum value will written and shown in the text box.\n\t\n    * If the boot size is less than 3kB, the 2kB+ checksum will not be written!!": "- 선택하면 2kB+ 체크섬 값을 기록하고 텍스트 상자에 표시합니다.\n\n* 부트 크기가 3kB 미만이면 2kB+ 체크섬을 기록하지 않습니다!!",
+        "Writing to data flash includes the following options:\n\t\t\n    Download: Mass erase data flash prior to writing.\n    Erase:        Mass erase data flash, no writing occurs.\n    Skip:           NO erase and NO writing of data flash occurs.\n    Partial:       Only pages specified below will be erased, then written.": "데이터 Flash 기록에는 다음 옵션이 있습니다.\n\nDownload: 기록하기 전에 데이터 Flash를 일괄 지웁니다.\nErase: 데이터 Flash를 일괄 지우며, 기록하지 않습니다.\nSkip: 데이터 Flash를 지우지도 기록하지도 않습니다.\nPartial: 아래에서 지정한 페이지만 지운 후 기록합니다.",
+        "- This option is not available if you select to skip data flash.\n    - If partial is selected, only those pages specified will be checked.": "- 데이터 Flash 건너뛰기를 선택하면 이 옵션을 사용할 수 없습니다.\n- Partial을 선택하면 지정한 페이지만 검사합니다.",
+        "SectorSize": "섹터 크기",
+        "CcfgSize": "CCFG 크기",
+        "CcfgUserRecordSize": "CCFG 사용자 레코드 크기",
+        "CcfgBase": "CCFG 기본 주소",
+        "CcfgPermissions": "CCFG 권한",
+        "ScfgSize": "SCFG 크기",
+        "ScfgBase": "SCFG 기본 주소",
+        "ScfgPermissions": "SCFG 권한",
+        "OtpSize": "OTP 크기",
+        "OtpBase": "OTP 기본 주소",
+        "Flash Nonmain BANKMGMT": "Flash Nonmain BANKMGMT",
+        "Non-Main:": "Non-Main:"
       }
     },
     "ccs-preference-descriptions": {
@@ -6469,6 +6716,9 @@
         "(if enabled) — adds tool calls for project, debug, SysConfig and serial operations": "(사용하는 경우) — 프로젝트, 디버그, SysConfig 및 직렬 작업용 도구 호출을 추가합니다",
         "— gives the agent CCStudio™ IDE-specific instructions and skills": "— CCStudio™ IDE 전용 지침과 스킬을 에이전트에 제공합니다",
         "to read your SDKs and AI workflow files": "SDK와 AI 워크플로 파일을 읽을 수 있도록 합니다"
+      },
+      "templates": {
+        "Enable CCStudio IDE ecosystem MCP servers for {0}": "{0}용 CCStudio IDE 생태계 MCP 서버 활성화"
       }
     },
     "ai-setup-attributes": {
@@ -6607,6 +6857,1196 @@
         "Export selected registers": "선택한 레지스터 내보내기",
         "(No registers selected)": "(선택한 레지스터 없음)"
       }
+    },
+    "ccs-fixed-prompts": {
+      "selector": ".dialogTitle, .dialogControl > button, .dialogContent > div:not(:has(*)), .dialogControl .error, .theia-notification-message, .theia-notification-buttons > button, .quick-input-title, .quick-input-message",
+      "messages": {
+        "Reconnecting to TI Cloud Agent...": "TI Cloud Agent에 다시 연결하는 중...",
+        "CCS debugger is not responding! Press the \"Reload\" button to restart.": "CCS 디버거가 응답하지 않습니다! 다시 시작하려면 \"다시 로드\" 버튼을 누르세요.",
+        "TI Cloud Agent Installation": "TI Cloud Agent 설치",
+        "Linked/virtual nodes cannot be moved - use 'File > Adjust Linked/Virtual Resource...' dialog": "연결된 리소스/가상 리소스 노드는 이동할 수 없습니다. '파일 > 연결된 리소스/가상 리소스 조정...' 대화상자를 사용하세요.",
+        "Destination node is a linked/virtual resource - editing it from within the IDE is not allowed": "대상 노드가 연결된 리소스/가상 리소스이므로 IDE에서 편집할 수 없습니다.",
+        "Proxy settings have changed - a window reload is recommended": "프록시 설정이 변경되었습니다. 창을 다시 로드하는 것을 권장합니다.",
+        "Delete Projects": "프로젝트 삭제",
+        "Delete Linked/Virtual Resources": "연결된 리소스/가상 리소스 삭제",
+        "CCS Crash Report": "CCS 충돌 보고서",
+        "View Details...": "세부 정보 보기...",
+        "Crash Log Cleanup": "충돌 로그 정리",
+        "Updating workspace...": "작업공간 업데이트 중...",
+        "Initializing workspace...": "작업공간 초기화 중...",
+        "Save modified files": "수정된 파일 저장",
+        "Please select a project!": "프로젝트를 선택하세요!",
+        "Select Export Location": "내보낼 위치 선택",
+        "Select Import File": "가져올 파일 선택",
+        "Import File": "파일 가져오기",
+        "Set Q-Value": "Q 값 설정",
+        "Please enter Q-Value here...": "여기에 Q 값을 입력하세요...",
+        "Invalid target configurations directory path": "대상 구성 디렉터리 경로가 유효하지 않습니다.",
+        "Target Configuration": "대상 구성",
+        "This configuration is already in the default directory and will appear automatically.": "이 구성은 이미 기본 디렉터리에 있으므로 자동으로 표시됩니다.",
+        "Failed to move to line": "해당 줄로 이동하지 못했습니다.",
+        "Overwrite Existing File": "기존 파일 덮어쓰기",
+        "Copy to Default Directory": "기본 디렉터리에 복사",
+        "Keep Original Location": "원래 위치 유지",
+        "Choose how to import this target configuration": "이 대상 구성을 가져올 방법을 선택하세요.",
+        "Config Already Imported": "이미 가져온 구성",
+        "CCS Target Configuration folder path": "CCS 대상 구성 폴더 경로",
+        "Enter type...": "형식 입력...",
+        "Enter Type:": "형식 입력:",
+        "Target Config Editor": "대상 구성 편집기",
+        "Test Connections": "연결 테스트",
+        "Add Source File": "소스 파일 추가",
+        "Valid configuration file not found": "유효한 구성 파일을 찾지 못했습니다.",
+        "Target configuration file not found for active configuration": "활성 구성의 대상 구성 파일을 찾지 못했습니다.",
+        "Browse Directories": "디렉터리 찾아보기",
+        "There are no available COM ports!": "사용 가능한 COM 포트가 없습니다!",
+        "A serial connection is already open on this port": "이 포트에는 직렬 연결이 이미 열려 있습니다.",
+        "Error connecting to COM port!": "COM 포트에 연결하는 중 오류가 발생했습니다!",
+        "please specify the path to the file...": "파일 경로를 지정하세요...",
+        "Select search directory": "검색 디렉터리 선택",
+        "Select a File": "파일 선택",
+        "Scripting Console is not connected": "스크립팅 콘솔이 연결되지 않았습니다.",
+        "Include Bitfields": "비트 필드 포함",
+        "Register export is finished.": "레지스터 내보내기를 완료했습니다.",
+        "Register import is finished.": "레지스터 가져오기를 완료했습니다.",
+        "Select Program File": "프로그램 파일 선택",
+        "Export data": "데이터 내보내기",
+        "Import Data": "데이터 가져오기",
+        "Value exceeds maximum limit of 100.": "값이 최대 제한인 100을 초과합니다.",
+        "Memory export is finished.": "메모리 내보내기를 완료했습니다.",
+        "Memory import is finished": "메모리 가져오기를 완료했습니다.",
+        "Memory Range Filters": "메모리 범위 필터",
+        "Select Link-Info File": "링크 정보 파일 선택",
+        "Graph expression limit has been reached.": "그래프 표현식 수가 한도에 도달했습니다.",
+        "Graph data export is finished.": "그래프 데이터 내보내기를 완료했습니다.",
+        "Capacity": "용량",
+        "Select File Path": "파일 경로 선택",
+        "Select GEL File": "GEL 파일 선택",
+        "GEL Input": "GEL 입력",
+        "missing debug context.": "디버그 컨텍스트가 없습니다.",
+        "No active breakpoint found on the target.": "대상에서 활성 중단점을 찾지 못했습니다.",
+        "This breakpoint has no editable name property.": "이 중단점에는 편집 가능한 이름 속성이 없습니다.",
+        "Debug probe connection serial number has been reset.": "디버그 프로브 연결 일련번호가 초기화되었습니다.",
+        "There is already a Code Composer debug session running": "Code Composer 디버그 세션이 이미 실행 중입니다.",
+        "There is no program that matches the current debug target": "현재 디버그 대상과 일치하는 프로그램이 없습니다.",
+        "The project does not have a target configuration file": "프로젝트에 대상 구성 파일이 없습니다.",
+        "The project does not have target type": "프로젝트에 대상 형식이 없습니다.",
+        "Targets are only supported through the dsLite protocol": "대상은 dsLite 프로토콜을 통해서만 지원됩니다.",
+        "User terminated the debug session": "사용자가 디버그 세션을 종료했습니다.",
+        "No compatible debug core found": "호환되는 디버그 코어를 찾지 못했습니다.",
+        "Project build failed - cannot start debug session": "프로젝트 빌드에 실패하여 디버그 세션을 시작할 수 없습니다.",
+        "An error occurred while running executable actions": "실행 파일 작업을 수행하는 중 오류가 발생했습니다.",
+        "Select Target": "대상 선택",
+        "detecting connected probes": "연결된 프로브 감지 중",
+        "initializing target support": "대상 지원 초기화 중",
+        "initializing debugger properties": "디버거 속성 초기화 중",
+        "Initialization script failed - continue with debug session launch?": "초기화 스크립트가 실패했습니다. 디버그 세션 시작을 계속할까요?",
+        "TI Cloud Agent was forcefully shut down due to a timeout. You may want to reload the window.": "시간 초과로 TI Cloud Agent가 강제 종료되었습니다. 창을 다시 로드하는 것이 좋습니다.",
+        "Project contains errors - continue with debug session launch?": "프로젝트에 오류가 있습니다. 디버그 세션 시작을 계속할까요?",
+        "Sync mode not supported for one or more groups. Affected group(s) converted to fixed group(s).": "하나 이상의 그룹이 동기화 모드를 지원하지 않습니다. 해당 그룹을 고정 그룹으로 변환했습니다.",
+        "Cmd + click to follow link": "Cmd + 클릭으로 링크 열기",
+        "Select Scripting Console Language": "스크립팅 콘솔 언어 선택",
+        "Clear All Settings": "모든 설정 지우기",
+        "Debug Connected Targets failed.": "연결된 대상 디버깅에 실패했습니다.",
+        "Refreshing...": "새로 고치는 중...",
+        "Cannot display breakpoint properties.": "중단점 속성을 표시할 수 없습니다.",
+        "Select File": "파일 선택",
+        "Failed to fetch installed products. Agent skills and read permissions may not be automatically configured.": "설치된 제품을 가져오지 못했습니다. 에이전트 스킬과 읽기 권한이 자동으로 구성되지 않을 수 있습니다.",
+        "Failed to fetch installed extensions. Agent skills and read permissions may not be automatically configured.": "설치된 확장을 가져오지 못했습니다. 에이전트 스킬과 읽기 권한이 자동으로 구성되지 않을 수 있습니다.",
+        "A window reload is required to apply all your changes.": "모든 변경 사항을 적용하려면 창을 다시 로드해야 합니다.",
+        "AI assistant configured successfully.": "AI 도우미 구성을 완료했습니다.",
+        "Select a file": "파일 선택",
+        "Select a folder": "폴더 선택",
+        "Preview Editor": "미리 보기 편집기",
+        "Try new Resource Explorer Offline (beta)": "새 오프라인 리소스 탐색기(베타) 사용",
+        "Stop using new Resource Explorer Offline (beta)": "새 오프라인 리소스 탐색기(베타) 사용 중지",
+        "Add SysConfig support?": "SysConfig 지원을 추가할까요?",
+        "Project Wizard": "프로젝트 마법사",
+        "Revert overridden build-settings?": "재정의한 빌드 설정을 되돌릴까요?",
+        "Revert copied resources back to linked/virtual?": "복사된 리소스를 연결된 리소스/가상 리소스로 되돌릴까요?",
+        "Importing project...": "프로젝트 가져오는 중...",
+        "Renaming project...": "프로젝트 이름 바꾸는 중...",
+        "Copying project...": "프로젝트 복사 중...",
+        "SysConfig Editor": "SysConfig 편집기",
+        "Failed to load SysConfig. Session registration will not complete.": "SysConfig를 로드하지 못했습니다. 세션 등록이 완료되지 않습니다.",
+        "SysConfig MCP server has been restarted. Click \"Reload window\" to reload the IDE, or re-establish the connection in your AI agent manually to restore functionality.": "SysConfig MCP 서버가 다시 시작되었습니다. \"창 다시 로드\"를 눌러 IDE를 다시 로드하거나 AI 에이전트에서 수동으로 다시 연결하여 기능을 복구하세요.",
+        "Select MCP-compatible SysConfig version": "MCP 호환 SysConfig 버전 선택",
+        "Collecting folders available for import...": "가져올 수 있는 폴더 수집 중...",
+        "Importing": "가져오는 중",
+        "Exporting": "내보내는 중",
+        "Confirm Delete": "삭제 확인",
+        "Project variables exported": "프로젝트 변수를 내보냈습니다.",
+        "Workspace variables exported": "작업공간 변수를 내보냈습니다.",
+        "Specify destination directory": "대상 디렉터리 지정",
+        "Please specify a directory to search...": "검색할 디렉터리를 지정하세요...",
+        "Identically named project exists in workspace": "작업공간에 같은 이름의 프로젝트가 있습니다.",
+        "Specify search directory": "검색 디렉터리 지정",
+        "Specify archive file": "압축 파일 지정",
+        "Importing uploaded projects...": "업로드한 프로젝트 가져오는 중...",
+        "Importing projects...": "프로젝트 가져오는 중...",
+        "Exporting projects...": "프로젝트 내보내는 중...",
+        "Adding": "추가하는 중",
+        "Select files to copy": "복사할 파일 선택",
+        "Select files to link": "연결할 파일 선택",
+        "Select folders to copy": "복사할 폴더 선택",
+        "Select folders to link": "연결할 폴더 선택",
+        "Create a virtual folder": "가상 폴더 만들기",
+        "Extend path": "경로 확장",
+        "Delete selected build-configurations?": "선택한 빌드 구성을 삭제할까요?",
+        "Specify destination for export": "내보낼 대상 지정",
+        "Specify file to import": "가져올 파일 지정",
+        "Select Log File Path": "로그 파일 경로 선택",
+        "Confirm Log Clearing": "로그 지우기 확인",
+        "Select Log Archive Destination": "로그 압축 파일 저장 위치 선택",
+        "Launching trace server...": "추적 서버 시작 중...",
+        "Trace server started.": "추적 서버가 시작되었습니다.",
+        "Error starting the server (port busy)": "서버 시작 중 오류 발생(포트 사용 중)",
+        "Failed to start the trace server: no such file or directory. Please make sure that the path is correct in Trace Viewer settings and retry": "추적 서버를 시작하지 못했습니다. 해당 파일 또는 디렉터리가 없습니다. 추적 뷰어 설정의 경로가 올바른지 확인한 뒤 다시 시도하세요.",
+        "Trace: server started.": "추적: 서버가 시작되었습니다.",
+        "Trace server terminated successfully.": "추적 서버가 정상적으로 종료되었습니다.",
+        "Failed to stop the trace server.": "추적 서버를 중지하지 못했습니다.",
+        "Open traces": "추적 열기",
+        "Finding traces": "추적 찾는 중",
+        "Complete": "완료",
+        "Opening traces": "추적 여는 중",
+        "Rolling back traces": "추적 되돌리는 중",
+        "Merging traces": "추적 병합 중",
+        "License Agreements": "라이선스 계약"
+      },
+      "templates": {
+        "Imported watch expressions, but could not set values for: {0}": "감시 표현식을 가져왔지만 다음 항목의 값을 설정하지 못했습니다: {0}",
+        "Error sending CCS crash logs: {0}": "CCS 충돌 로그를 보내는 중 오류 발생: {0}",
+        "Export Failed:\n{0}": "내보내기 실패:\n{0}",
+        "Import Failed:\n{0}": "가져오기 실패:\n{0}",
+        "Failed to create target configuration: {0}": "대상 구성을 만들지 못했습니다: {0}",
+        "Failed to import target configuration: {0}": "대상 구성을 가져오지 못했습니다: {0}",
+        "Failed to delete target configuration: {0}": "대상 구성을 삭제하지 못했습니다: {0}",
+        "Failed to open serial port {0}": "직렬 포트 {0}을(를) 열지 못했습니다.",
+        "Port {0} is not connected": "포트 {0}이(가) 연결되지 않았습니다.",
+        "Failed to close serial port {0}": "직렬 포트 {0}을(를) 닫지 못했습니다.",
+        "Loading {0}": "{0} 로드 중",
+        "Running {0}...": "{0} 실행 중...",
+        "Rename breakpoint failed. \n\n {0}": "중단점 이름 변경 실패. \n\n {0}",
+        "Breakpoint add failed. \n\n {0}": "중단점 추가 실패. \n\n {0}",
+        "Breakpoint update failed. \n\n {0}": "중단점 업데이트 실패. \n\n {0}",
+        "Invalid property \n\n {0}": "유효하지 않은 속성 \n\n {0}",
+        "Installing {0}...": "{0} 설치 중...",
+        "Enabling {0}...": "{0} 활성화 중...",
+        "Disabling {0}...": "{0} 비활성화 중...",
+        "Failed to update MCP settings. {0}": "MCP 설정을 업데이트하지 못했습니다. {0}",
+        "Failed to update Claude read permissions. {0}": "Claude 읽기 권한을 업데이트하지 못했습니다. {0}",
+        "Failed to configure AI assistant. {0}": "AI 도우미를 구성하지 못했습니다. {0}",
+        "Problems building projects: {0}": "프로젝트 빌드 중 발생한 문제: {0}",
+        "Problems uploading files: {0}": "파일 업로드 중 발생한 문제: {0}",
+        "Projects exported to: {0}": "프로젝트를 내보낸 위치: {0}",
+        "EnergyTrace Capture complete(max duration = {0}s)": "EnergyTrace 캡처 완료(최대 지속 시간 = {0}s)",
+        "Trace server disconnected on port: {0}.": "추적 서버 연결이 끊어진 포트: {0}.",
+        "Trace: server started using the following arguments:  {0}.": "추적: 다음 인수로 서버를 시작했습니다:  {0}.",
+        "Error starting the server (port busy) using the following arguments: {0}": "다음 인수로 서버를 시작하는 중 오류 발생(포트 사용 중): {0}",
+        "No valid traces found in the selected directory: {0}": "선택한 디렉터리에서 유효한 추적을 찾지 못했습니다: {0}",
+        "{0} - Initializing...": "{0} 초기화 중...",
+        "{0} - Shutting down...": "{0} 종료 중...",
+        "{0} has gone offline - trying to re-connect...": "{0}의 연결이 끊어졌습니다. 다시 연결하는 중...",
+        "Your {0} session has expired.": "{0} 세션이 만료되었습니다.",
+        "Your {0} session has been closed because you logged out.": "로그아웃하여 {0} 세션이 종료되었습니다.",
+        "Your {0} session has been closed due to inactivity.": "사용하지 않아 {0} 세션이 종료되었습니다.",
+        "Your {0} session has been closed.": "{0} 세션이 종료되었습니다.",
+        "Add files/folders into: {0}": "파일/폴더 추가 위치: {0}",
+        "Manage build-configurations for: {0}": "빌드 구성 관리: {0}",
+        "Migrating project '{0}'...": "'{0}' 프로젝트 마이그레이션 중...",
+        "Build of project '{0}' has been interrupted before completion. The project may have been left in an inconsistent state - a 'clean' build may be necessary before this project can be built again.": "'{0}' 프로젝트의 빌드가 완료되기 전에 중단되었습니다. 프로젝트가 일관되지 않은 상태일 수 있으므로 다시 빌드하기 전에 정리(clean) 빌드가 필요할 수 있습니다.",
+        "{0}: Update finished": "{0}: 업데이트 완료"
+      }
+    },
+    "ccs-fixed-input-placeholders": {
+      "selector": ".dialogContent input.theia-input, .quick-input-widget input",
+      "messages": {},
+      "attributes": {
+        "placeholder": {
+          "Please enter Q-Value here...": "여기에 Q 값을 입력하세요...",
+          "Enter type...": "형식 입력...",
+          "please specify the path to the file...": "파일 경로를 지정하세요...",
+          "Please specify a directory to search...": "검색할 디렉터리를 지정하세요..."
+        }
+      }
+    },
+    "extension-description-editorconfig.generateAuto": {
+      "selector": "[data-pref-id=\"editorconfig.generateAuto\"] .pref-description",
+      "messages": {
+        "Automatically generates an .editorconfig file according to your current editor settings.": "현재 편집기 설정에 따라 .editorconfig 파일을 자동으로 생성합니다."
+      }
+    },
+    "extension-description-editorconfig.template": {
+      "selector": "[data-pref-id=\"editorconfig.template\"] .pref-description",
+      "messages": {
+        "If generateAuto is false, this template path will be used for each newly-generated .editorconfig file.": "generateAuto가 false이면 새로 생성하는 각 .editorconfig 파일에 이 템플릿 경로를 사용합니다."
+      }
+    },
+    "extension-description-editorconfig.showMenuEntry": {
+      "selector": "[data-pref-id=\"editorconfig.showMenuEntry\"] .pref-description",
+      "messages": {
+        "Show the 'Generate .editorconfig' entry in the context menu of the Explorer view.": "탐색기 보기의 상황에 맞는 메뉴에 '.editorconfig 생성' 항목을 표시합니다."
+      }
+    },
+    "extension-description-c2000-idea.project.defaultDevice": {
+      "selector": "[data-pref-id=\"c2000-idea.project.defaultDevice\"] .pref-description",
+      "messages": {
+        "When working on a projectless file, what device should the tool default back to": "프로젝트에 속하지 않는 파일에서 작업할 때 기본으로 사용할 장치입니다."
+      }
+    },
+    "extension-description-c2000-idea.collateral.useInternalBrowser": {
+      "selector": "[data-pref-id=\"c2000-idea.collateral.useInternalBrowser\"] .pref-description",
+      "messages": {
+        "Use internal browser (if available)": "내부 브라우저를 사용할 수 있으면 사용합니다."
+      }
+    },
+    "extension-description-c2000-idea.mcp.port": {
+      "selector": "[data-pref-id=\"c2000-idea.mcp.port\"] .pref-description",
+      "messages": {
+        "Port for the MCP server to listen on": "MCP 서버가 수신할 포트입니다."
+      }
+    },
+    "extension-description-c2000-idea.mcp.host": {
+      "selector": "[data-pref-id=\"c2000-idea.mcp.host\"] .pref-description",
+      "messages": {
+        "Host address for the MCP server to bind to": "MCP 서버가 바인딩할 호스트 주소입니다."
+      }
+    },
+    "extension-description-c2000-idea.ideaMcp.port": {
+      "selector": "[data-pref-id=\"c2000-idea.ideaMcp.port\"] .pref-description",
+      "messages": {
+        "Port for the IDEA MCP server to listen on": "IDEA MCP 서버가 수신할 포트입니다."
+      }
+    },
+    "extension-description-c2000-idea.ideaMcp.host": {
+      "selector": "[data-pref-id=\"c2000-idea.ideaMcp.host\"] .pref-description",
+      "messages": {
+        "Host address for the IDEA MCP server to bind to": "IDEA MCP 서버가 바인딩할 호스트 주소입니다."
+      }
+    },
+    "extension-description-ccstudio-ai.ccstudioAI.claudeCode": {
+      "selector": "[data-pref-id=\"ccstudio-ai.ccstudioAI.claudeCode\"] .pref-description",
+      "messages": {
+        "Enable CCStudio AI (skills, instructions, MCP servers) for Claude Code.": "Claude Code용 CCStudio AI(스킬, 지침, MCP 서버)를 활성화합니다."
+      }
+    },
+    "extension-description-ccstudio-ai.ccstudioAI.codex": {
+      "selector": "[data-pref-id=\"ccstudio-ai.ccstudioAI.codex\"] .pref-description",
+      "messages": {
+        "Enable CCStudio AI (skills, instructions, MCP servers) for Codex.": "Codex용 CCStudio AI(스킬, 지침, MCP 서버)를 활성화합니다."
+      }
+    },
+    "extension-description-ccstudio-ai.ccstudioAI.copilot": {
+      "selector": "[data-pref-id=\"ccstudio-ai.ccstudioAI.copilot\"] .pref-description",
+      "messages": {
+        "Enable CCStudio AI (skills, instructions, MCP servers) for GitHub Copilot.": "GitHub Copilot용 CCStudio AI(스킬, 지침, MCP 서버)를 활성화합니다."
+      }
+    },
+    "extension-description-github.copilot.advanced.mcp.disabledServers": {
+      "selector": "[data-pref-id=\"github.copilot.advanced.mcp.disabledServers\"] .pref-description",
+      "messages": {
+        "MCP server keys to disable for GitHub Copilot.": "GitHub Copilot에서 비활성화할 MCP 서버 키입니다."
+      }
+    },
+    "extension-description-clangd.path": {
+      "selector": "[data-pref-id=\"clangd.path\"] .pref-description",
+      "messages": {
+        "The path to clangd executable, e.g.: /usr/bin/clangd.": "clangd 실행 파일 경로입니다. 예: /usr/bin/clangd."
+      }
+    },
+    "extension-description-clangd.arguments": {
+      "selector": "[data-pref-id=\"clangd.arguments\"] .pref-description",
+      "messages": {
+        "Arguments for clangd server.": "clangd 서버에 전달할 인수입니다."
+      }
+    },
+    "extension-description-clangd.trace": {
+      "selector": "[data-pref-id=\"clangd.trace\"] .pref-description",
+      "messages": {
+        "Names a file that clangd should log a performance trace to, in chrome trace-viewer JSON format.": "clangd가 Chrome trace-viewer JSON 형식으로 성능 추적을 기록할 파일을 지정합니다."
+      }
+    },
+    "extension-description-clangd.semanticHighlighting": {
+      "selector": "[data-pref-id=\"clangd.semanticHighlighting\"] .pref-description",
+      "messages": {
+        "Enable semantic highlighting in clangd.": "clangd의 의미 기반 강조 표시를 활성화합니다."
+      }
+    },
+    "extension-description-clangd.fallbackFlags": {
+      "selector": "[data-pref-id=\"clangd.fallbackFlags\"] .pref-description",
+      "messages": {
+        "Extra clang flags used to parse files when no compilation database is found.": "컴파일 데이터베이스를 찾지 못했을 때 파일 분석에 사용할 추가 clang 플래그입니다."
+      }
+    },
+    "extension-description-clangd.serverCompletionRanking": {
+      "selector": "[data-pref-id=\"clangd.serverCompletionRanking\"] .pref-description",
+      "messages": {
+        "Always rank completion items on the server as you type. This produces more accurate results at the cost of higher latency than client-side filtering.": "입력하는 동안 항상 서버에서 완성 항목의 순위를 정합니다. 클라이언트 측 필터링보다 지연은 늘지만 결과가 더 정확합니다."
+      }
+    },
+    "extension-description-clangd.restartAfterCrash": {
+      "selector": "[data-pref-id=\"clangd.restartAfterCrash\"] .pref-description",
+      "messages": {
+        "Auto restart clangd (up to 4 times) if it crashes.": "clangd가 비정상 종료되면 자동으로 다시 시작합니다(최대 4회)."
+      }
+    },
+    "extension-description-clangd.checkUpdates": {
+      "selector": "[data-pref-id=\"clangd.checkUpdates\"] .pref-description",
+      "messages": {
+        "Check for language server updates on startup.": "시작할 때 언어 서버 업데이트를 확인합니다."
+      }
+    },
+    "extension-description-clangd.onConfigChanged": {
+      "selector": "[data-pref-id=\"clangd.onConfigChanged\"] .pref-description",
+      "messages": {
+        "What to do when clangd configuration files are changed. Ignored for clangd 12+, which can reload such files itself.": "clangd 구성 파일이 변경됐을 때 수행할 작업입니다. 자체적으로 파일을 다시 로드할 수 있는 clangd 12 이상에서는 무시합니다."
+      }
+    },
+    "extension-description-clangd.detectExtensionConflicts": {
+      "selector": "[data-pref-id=\"clangd.detectExtensionConflicts\"] .pref-description",
+      "messages": {
+        "Warn about conflicting extensions and suggest disabling them.": "충돌하는 확장을 경고하고 비활성화를 제안합니다."
+      }
+    },
+    "extension-description-clangd.inactiveRegions.useBackgroundHighlight": {
+      "selector": "[data-pref-id=\"clangd.inactiveRegions.useBackgroundHighlight\"] .pref-description",
+      "messages": {
+        "Use a background highlight rather than opacity to identify inactive preprocessor regions.": "비활성 전처리기 영역을 불투명도 대신 배경 강조 표시로 구분합니다."
+      }
+    },
+    "extension-description-clangd.inactiveRegions.opacity": {
+      "selector": "[data-pref-id=\"clangd.inactiveRegions.opacity\"] .pref-description",
+      "messages": {
+        "Opacity of inactive regions (used only if clangd.inactiveRegions.useBackgroundHighlight=false)": "비활성 영역의 불투명도입니다(clangd.inactiveRegions.useBackgroundHighlight=false인 경우에만 사용)."
+      }
+    },
+    "extension-description-clangd.enableCodeCompletion": {
+      "selector": "[data-pref-id=\"clangd.enableCodeCompletion\"] .pref-description",
+      "messages": {
+        "Enable code completion provided by the language server": "언어 서버가 제공하는 코드 완성을 활성화합니다."
+      }
+    },
+    "extension-description-clangd.enableHover": {
+      "selector": "[data-pref-id=\"clangd.enableHover\"] .pref-description",
+      "messages": {
+        "Enable hovers provided by the language server": "언어 서버가 제공하는 마우스 호버 정보를 활성화합니다."
+      }
+    },
+    "extension-description-clangd.enable": {
+      "selector": "[data-pref-id=\"clangd.enable\"] .pref-description",
+      "messages": {
+        "Enable clangd language server features": "clangd 언어 서버 기능을 활성화합니다."
+      }
+    },
+    "extension-description-ccs-project.saveBeforeBuild": {
+      "selector": "[data-pref-id=\"ccs-project.saveBeforeBuild\"] .pref-description",
+      "messages": {
+        "Automatically save all open files before starting a build.": "빌드를 시작하기 전에 열려 있는 모든 파일을 자동으로 저장합니다."
+      }
+    },
+    "extension-description-ccs-project.detectLinkerCommandFiles": {
+      "selector": "[data-pref-id=\"ccs-project.detectLinkerCommandFiles\"] .pref-description",
+      "messages": {
+        "Automatically use the TI Linker Command File language for .cmd files that contain linker directives.": "링커 지시문을 포함하는 .cmd 파일에 TI Linker Command File 언어를 자동으로 사용합니다."
+      }
+    },
+    "component-gc-widget-virtual-oscilloscope-input-177": {
+      "selector": "gc-widget-knob#verticalPosition",
+      "shadowRoots": [
+        "gc-widget-virtual-oscilloscope-input"
+      ],
+      "messages": {},
+      "attributes": {
+        "caption": {
+          "Vertical Pos": "수직 위치"
+        }
+      }
+    },
+    "component-gc-widget-virtual-oscilloscope-input-178": {
+      "selector": "gc-widget-knob#verticalScale",
+      "shadowRoots": [
+        "gc-widget-virtual-oscilloscope-input"
+      ],
+      "messages": {},
+      "attributes": {
+        "caption": {
+          "Vertical Scale": "수직 눈금"
+        }
+      }
+    },
+    "component-gc-widget-virtual-oscilloscope-179": {
+      "selector": "gc-widget-knob#horizontalPosition",
+      "shadowRoots": [
+        "gc-widget-virtual-oscilloscope"
+      ],
+      "messages": {},
+      "attributes": {
+        "caption": {
+          "Horizontal Pos": "수평 위치"
+        }
+      }
+    },
+    "component-gc-widget-virtual-oscilloscope-180": {
+      "selector": "gc-widget-knob#horizontalScale",
+      "shadowRoots": [
+        "gc-widget-virtual-oscilloscope"
+      ],
+      "messages": {},
+      "attributes": {
+        "caption": {
+          "Horizontal Scale": "수평 눈금"
+        }
+      }
+    },
+    "component-gc-widget-virtual-oscilloscope-181": {
+      "selector": "gc-widget-select#triggerIndex",
+      "shadowRoots": [
+        "gc-widget-virtual-oscilloscope"
+      ],
+      "messages": {},
+      "attributes": {
+        "caption": {
+          "Trigger Select": "트리거 선택"
+        }
+      }
+    },
+    "component-gc-widget-virtual-oscilloscope-182": {
+      "selector": "gc-widget-knob#triggerLevel",
+      "shadowRoots": [
+        "gc-widget-virtual-oscilloscope"
+      ],
+      "messages": {},
+      "attributes": {
+        "caption": {
+          "Trigger Level": "트리거 레벨"
+        }
+      }
+    },
+    "component-gc-widget-virtual-oscilloscope-183": {
+      "selector": "gc-widget-select#triggerMode",
+      "shadowRoots": [
+        "gc-widget-virtual-oscilloscope"
+      ],
+      "messages": {},
+      "attributes": {
+        "caption": {
+          "Trigger mode": "트리거 모드"
+        }
+      }
+    },
+    "component-gc-widget-virtual-oscilloscope-184": {
+      "selector": "gc-widget-toggle-switch#armed",
+      "shadowRoots": [
+        "gc-widget-virtual-oscilloscope"
+      ],
+      "messages": {},
+      "attributes": {
+        "label": {
+          "armed": "트리거 대기"
+        }
+      }
+    },
+    "component-gc-widget-tirex-186": {
+      "selector": "gc-widget-dialog",
+      "shadowRoots": [
+        "gc-widget-tirex"
+      ],
+      "messages": {},
+      "attributes": {
+        "heading": {
+          "Success!": "완료!"
+        }
+      }
+    },
+    "component-gc-widget-terminal-187": {
+      "selector": "gc-widget-menuaction#download_all",
+      "shadowRoots": [
+        "gc-widget-terminal"
+      ],
+      "messages": {},
+      "attributes": {
+        "label": {
+          "Download All Content": "전체 내용 다운로드"
+        }
+      }
+    },
+    "component-gc-widget-statusbar-188": {
+      "selector": "gc-widget-icon#event-log-icon",
+      "shadowRoots": [
+        "gc-widget-statusbar"
+      ],
+      "messages": {},
+      "attributes": {
+        "tooltip": {
+          "Toggle Event Log View": "이벤트 로그 보기 전환"
+        }
+      }
+    },
+    "component-gc-widget-register-view-191": {
+      "selector": "gc-widget-select#modelSelect",
+      "shadowRoots": [
+        "gc-widget-register-view"
+      ],
+      "messages": {},
+      "attributes": {
+        "caption": {
+          "Register model": "레지스터 모델"
+        }
+      }
+    },
+    "component-gc-widget-register-view-192": {
+      "selector": "gc-widget-select#autoReadSelect",
+      "shadowRoots": [
+        "gc-widget-register-view"
+      ],
+      "messages": {},
+      "attributes": {
+        "caption": {
+          "Auto read": "자동 읽기"
+        }
+      }
+    },
+    "component-gc-widget-register-view-193": {
+      "selector": "gc-widget-button#readAll",
+      "shadowRoots": [
+        "gc-widget-register-view"
+      ],
+      "messages": {},
+      "attributes": {
+        "label": {
+          "Read all": "모두 읽기"
+        }
+      }
+    },
+    "component-gc-widget-register-view-194": {
+      "selector": "gc-widget-button#writeAll",
+      "shadowRoots": [
+        "gc-widget-register-view"
+      ],
+      "messages": {},
+      "attributes": {
+        "label": {
+          "Write all": "모두 쓰기"
+        }
+      }
+    },
+    "component-gc-widget-register-view-195": {
+      "selector": "gc-widget-toggle-switch#deferredModeSwitch",
+      "shadowRoots": [
+        "gc-widget-register-view"
+      ],
+      "messages": {},
+      "attributes": {
+        "caption": {
+          "Write mode": "쓰기 모드"
+        }
+      }
+    },
+    "component-gc-widget-register-view-196": {
+      "selector": "gc-widget-toggle-switch#deferredModeSwitch",
+      "shadowRoots": [
+        "gc-widget-register-view"
+      ],
+      "messages": {},
+      "attributes": {
+        "label": {
+          "Immediate": "즉시"
+        }
+      }
+    },
+    "component-gc-widget-register-view-197": {
+      "selector": "gc-widget-input-filter#search",
+      "shadowRoots": [
+        "gc-widget-register-view"
+      ],
+      "messages": {},
+      "attributes": {
+        "placeholder": {
+          "Search registers by name": "이름으로 레지스터 검색"
+        }
+      }
+    },
+    "component-gc-widget-register-view-198": {
+      "selector": "gc-widget-checkbox#searchBitFieldsCheckbox",
+      "shadowRoots": [
+        "gc-widget-register-view"
+      ],
+      "messages": {},
+      "attributes": {
+        "label": {
+          "Search bitfields": "비트 필드 검색"
+        }
+      }
+    },
+    "component-gc-widget-register-view-199": {
+      "selector": "gc-widget-register-bitfield-viewer#bitFieldViewer",
+      "shadowRoots": [
+        "gc-widget-register-view"
+      ],
+      "messages": {},
+      "attributes": {
+        "heading": {
+          "Field View": "필드 보기"
+        }
+      }
+    },
+    "component-gc-widget-register-grid-200": {
+      "selector": "gc-widget-grid-tree-column",
+      "shadowRoots": [
+        "gc-widget-register-grid"
+      ],
+      "messages": {},
+      "attributes": {
+        "heading": {
+          "Register Name": "레지스터 이름"
+        }
+      }
+    },
+    "component-gc-widget-register-grid-201": {
+      "selector": "gc-widget-register-bits-column#bitsHeader",
+      "shadowRoots": [
+        "gc-widget-register-grid"
+      ],
+      "messages": {},
+      "attributes": {
+        "heading": {
+          "Bits": "비트"
+        }
+      }
+    },
+    "component-gc-widget-readme-203": {
+      "selector": "gc-widget-checkbox#dontShowCheckbox",
+      "shadowRoots": [
+        "gc-widget-readme"
+      ],
+      "messages": {},
+      "attributes": {
+        "label": {
+          "Don't show again": "다시 표시하지 않음"
+        }
+      }
+    },
+    "component-gc-widget-project-build-205": {
+      "selector": "gc-widget-icon#errorMessageIcon",
+      "shadowRoots": [
+        "gc-widget-project-build"
+      ],
+      "messages": {},
+      "attributes": {
+        "tooltip": {
+          "Missing required properties": "필수 속성이 없습니다"
+        }
+      }
+    },
+    "component-gc-widget-project-build-206": {
+      "selector": "gc-widget-button",
+      "shadowRoots": [
+        "gc-widget-project-build"
+      ],
+      "messages": {},
+      "attributes": {
+        "label": {
+          "Import": "가져오기"
+        }
+      }
+    },
+    "component-gc-widget-project-build-207": {
+      "selector": "gc-widget-button",
+      "shadowRoots": [
+        "gc-widget-project-build"
+      ],
+      "messages": {},
+      "attributes": {
+        "label": {
+          "Export Workspace": "작업공간 내보내기"
+        }
+      }
+    },
+    "component-gc-widget-port-selection-dialog-208": {
+      "selector": "gc-widget-button",
+      "shadowRoots": [
+        "gc-widget-port-selection-dialog"
+      ],
+      "messages": {},
+      "attributes": {
+        "label": {
+          "Select Port": "포트 선택"
+        }
+      }
+    },
+    "component-gc-widget-port-selection-dialog-209": {
+      "selector": "gc-widget-select.baud-select",
+      "shadowRoots": [
+        "gc-widget-port-selection-dialog"
+      ],
+      "messages": {},
+      "attributes": {
+        "placeholder": {
+          "Input Baud Rate": "전송 속도 입력"
+        }
+      }
+    },
+    "component-gc-widget-port-selection-dialog-210": {
+      "selector": "gc-widget-dialog",
+      "shadowRoots": [
+        "gc-widget-port-selection-dialog"
+      ],
+      "messages": {},
+      "attributes": {
+        "heading": {
+          "Serial Port Configuration": "직렬 포트 구성"
+        }
+      }
+    },
+    "component-gc-widget-event-log-view-211": {
+      "selector": "gc-widget-grid-data-column#sequence",
+      "shadowRoots": [
+        "gc-widget-event-log-view"
+      ],
+      "messages": {},
+      "attributes": {
+        "heading": {
+          "No.": "번호"
+        }
+      }
+    },
+    "component-gc-widget-event-log-view-212": {
+      "selector": "gc-widget-grid-data-column#date",
+      "shadowRoots": [
+        "gc-widget-event-log-view"
+      ],
+      "messages": {},
+      "attributes": {
+        "heading": {
+          "Date & Time": "날짜 및 시간"
+        }
+      }
+    },
+    "component-gc-widget-event-log-view-213": {
+      "selector": "gc-widget-grid-data-column#eventMessage",
+      "shadowRoots": [
+        "gc-widget-event-log-view"
+      ],
+      "messages": {},
+      "attributes": {
+        "heading": {
+          "Event Log": "이벤트 로그"
+        }
+      }
+    },
+    "component-gc-widget-event-log-view-214": {
+      "selector": "gc-widget-input-filter#searchInput",
+      "shadowRoots": [
+        "gc-widget-event-log-view"
+      ],
+      "messages": {},
+      "attributes": {
+        "placeholder": {
+          "Search events": "이벤트 검색"
+        }
+      }
+    },
+    "component-gc-widget-disassembly-view-215": {
+      "selector": "gc-widget-disassembly-view-annotation-column",
+      "shadowRoots": [
+        "gc-widget-disassembly-view"
+      ],
+      "messages": {},
+      "attributes": {
+        "heading": {
+          "Annotation": "주석"
+        }
+      }
+    },
+    "component-gc-widget-disassembly-view-216": {
+      "selector": "gc-widget-select",
+      "shadowRoots": [
+        "gc-widget-disassembly-view"
+      ],
+      "messages": {},
+      "attributes": {
+        "placeholder": {
+          "Enter location here...": "여기에 위치 입력..."
+        }
+      }
+    },
+    "component-gc-widget-disassembly-view-217": {
+      "selector": "gc-widget-toolbar-action[part='toolbar-action refresh']",
+      "shadowRoots": [
+        "gc-widget-disassembly-view"
+      ],
+      "messages": {},
+      "attributes": {
+        "tooltip": {
+          "Refresh view": "보기 새로 고침"
+        }
+      }
+    },
+    "component-gc-widget-disassembly-view-218": {
+      "selector": "gc-widget-toolbar-action[part='toolbar-action goto-pc']",
+      "shadowRoots": [
+        "gc-widget-disassembly-view"
+      ],
+      "messages": {},
+      "attributes": {
+        "tooltip": {
+          "Goto current PC location": "현재 PC 위치로 이동"
+        }
+      }
+    },
+    "component-gc-widget-color-input-220": {
+      "selector": "gc-widget-icon",
+      "shadowRoots": [
+        "gc-widget-color-input"
+      ],
+      "messages": {},
+      "attributes": {
+        "tooltip": {
+          "Reset to default": "기본값으로 초기화"
+        }
+      }
+    },
+    "breakpoint-remove-tooltip": {
+      "selector": "button.ccs-delete-button",
+      "messages": {},
+      "attributes": {
+        "title": {
+          "delete": "삭제"
+        }
+      }
+    },
+    "connection-test-unavailable": {
+      "selector": ".ccs-test-connection-error-message",
+      "messages": {
+        "Cannot test connection. Skipping...": "연결을 테스트할 수 없어 건너뜁니다..."
+      }
+    },
+    "wizard-save-modified": {
+      "selector": ".dialogContent input[type=\"checkbox\"] + label",
+      "messages": {
+        "Save modified files": "수정된 파일 저장"
+      }
+    },
+    "register-message-dialog": {
+      "selector": "#content-message",
+      "messages": {
+        "Must be connected to target to read registers.": "레지스터를 읽으려면 대상에 연결해야 합니다."
+      },
+      "shadowRoots": [
+        "gc-widget-message-dialog"
+      ]
+    },
+    "component-gc-widget-register-grid-200-nested": {
+      "selector": "gc-widget-grid-tree-column",
+      "shadowRoots": [
+        "gc-widget-register-view",
+        "gc-widget-register-grid"
+      ],
+      "messages": {},
+      "attributes": {
+        "heading": {
+          "Register Name": "레지스터 이름"
+        }
+      }
+    },
+    "component-gc-widget-register-grid-201-nested": {
+      "selector": "gc-widget-register-bits-column#bitsHeader",
+      "shadowRoots": [
+        "gc-widget-register-view",
+        "gc-widget-register-grid"
+      ],
+      "messages": {},
+      "attributes": {
+        "heading": {
+          "Bits": "비트"
+        }
+      }
+    },
+    "project-destination-labels": {
+      "selector": "#ccs-create-new-project-dialog option, #ccs-import-projects-dialog option",
+      "messages": {},
+      "templates": {
+        "Create the project in:  {0}": "프로젝트 생성 위치: {0}",
+        "Create each project in:  {0}": "각 프로젝트 생성 위치: {0}",
+        "Copy imported projects into:  {0}": "가져온 프로젝트 복사 위치: {0}"
+      }
+    },
+    "graph-properties-title": {
+      "selector": ".dialogBlock:has(#ccs-graph-dialog) .dialogTitle",
+      "messages": {
+        "Create a New Graph": "새 그래프 만들기",
+        "Graph Display Properties": "그래프 표시 속성"
+      }
+    },
+    "debug-view-empty-message": {
+      "selector": "#ccs-gel-files-view .treetable-message, #ccs-scripts-view .treetable-message, #ccs-memory-map-view .memory-map-view-margin",
+      "messages": {
+        "To populate this view, make sure a debug session has been started and the target is selected in Threads view.": "이 보기에 내용을 표시하려면 디버그 세션을 시작하고 스레드 보기에서 대상을 선택하세요."
+      }
+    },
+    "memory-map-instructions": {
+      "selector": "#ccs-memory-map-view .memory-map-view-margin",
+      "messages": {
+        "Note that this page can only be used to view the memory map of the selected target. To modify the memory map, click on": "이 페이지에서는 선택한 대상의 메모리 맵을 볼 수만 있습니다. 메모리 맵을 수정하려면 다음을 클릭하세요:",
+        "and specify a GEL file with the desired memory map.": "그리고 원하는 메모리 맵이 정의된 GEL 파일을 지정하세요."
+      }
+    },
+    "memory-allocation-instructions": {
+      "selector": "#ccs-memory-allocation-view .memory-allocation-margin, #ccs-memory-allocation-view .memory-allocation-view-tree",
+      "messages": {
+        "The Memory Allocation view graphically displays your project's memory allocation details. When memory allocation fails, this view would recommend alternative object placements.": "메모리 할당 보기는 프로젝트의 메모리 할당 세부 정보를 그래프로 표시합니다. 메모리 할당에 실패하면 다른 객체 배치를 제안합니다.",
+        "Select an executable project to view its memory allocation...": "메모리 할당을 확인할 실행 파일 프로젝트를 선택하세요...",
+        "ℹ️ The project must be successfully built first.": "ℹ️ 먼저 프로젝트 빌드가 성공해야 합니다.",
+        "❌ The format of the selected link-info file is not recognized. Please select a TI XML link-info file.": "❌ 선택한 링크 정보 파일의 형식을 인식할 수 없습니다. TI XML 링크 정보 파일을 선택하세요.",
+        "Please select a project...": "프로젝트를 선택하세요..."
+      }
+    },
+    "stack-usage-instructions": {
+      "selector": "#ccs-stack-usage-view .treetable-message",
+      "messages": {
+        "ℹ️ The Stack Usage view graphically displays your project's stack usage details.": "ℹ️ 스택 사용량 보기는 프로젝트의 스택 사용량 세부 정보를 그래프로 표시합니다.",
+        "ℹ️ The Stack Usage view graphically displays your project's stack usage details.\n\n Stack usage is not currently supported for C29 devices.": "ℹ️ 스택 사용량 보기는 프로젝트의 스택 사용량 세부 정보를 그래프로 표시합니다.\n\n 현재 C29 장치에서는 스택 사용량을 지원하지 않습니다.",
+        "ℹ️ The Stack Usage view graphically displays your project's stack usage details.\n\n Select an executable project to view its stack usage details.": "ℹ️ 스택 사용량 보기는 프로젝트의 스택 사용량 세부 정보를 그래프로 표시합니다.\n\n 스택 사용량을 확인할 실행 파일 프로젝트를 선택하세요.",
+        "ℹ️ The Stack Usage view graphically displays your project's stack usage details.\n\n The project must be successfully built first.": "ℹ️ 스택 사용량 보기는 프로젝트의 스택 사용량 세부 정보를 그래프로 표시합니다.\n\n 먼저 프로젝트 빌드가 성공해야 합니다."
+      }
+    },
+    "stack-usage-project-title": {
+      "selector": "#ccs-stack-usage-view .stack-usage-title-content > div:first-child",
+      "messages": {
+        "Please select a project...": "프로젝트를 선택하세요..."
+      },
+      "templates": {
+        "Project '{0}'": "프로젝트 '{0}'"
+      }
+    },
+    "program-reload-instructions": {
+      "selector": ".dialogBlock:has(.program-reload-div) .dialogContent",
+      "messages": {
+        "The program you have been debugging has been modified. Do you want to reload the program?": "디버깅 중인 프로그램이 변경되었습니다. 프로그램을 다시 로드하시겠습니까?",
+        "Program image:": "프로그램 이미지:",
+        "Remember my decision": "선택 기억"
+      }
+    },
+    "xds-register-headings": {
+      "selector": "gc-widget-grid-tree-column, gc-widget-grid-data-column",
+      "messages": {},
+      "attributes": {
+        "heading": {
+          "Register": "레지스터",
+          "Value": "값",
+          "Location": "위치",
+          "Description": "설명"
+        }
+      },
+      "shadowRoots": [
+        "gc-widget-xds-register-view"
+      ]
+    },
+    "setting-heading-CCS.debug.serial.port": {
+      "selector": "[data-pref-id=\"CCS.debug.serial.port\"] .preference-leaf-headline-name",
+      "messages": {
+        "Port": "포트"
+      }
+    },
+    "setting-heading-CCS.debug.serial.baud": {
+      "selector": "[data-pref-id=\"CCS.debug.serial.baud\"] .preference-leaf-headline-name",
+      "messages": {
+        "Baud": "전송 속도"
+      }
+    },
+    "setting-heading-CCS.debug.serial.parity": {
+      "selector": "[data-pref-id=\"CCS.debug.serial.parity\"] .preference-leaf-headline-name",
+      "messages": {
+        "Parity": "패리티"
+      }
+    },
+    "setting-heading-CCS.debug.serial.dataBits": {
+      "selector": "[data-pref-id=\"CCS.debug.serial.dataBits\"] .preference-leaf-headline-name",
+      "messages": {
+        "Data Bits": "데이터 비트"
+      }
+    },
+    "setting-heading-CCS.debug.serial.stopBits": {
+      "selector": "[data-pref-id=\"CCS.debug.serial.stopBits\"] .preference-leaf-headline-name",
+      "messages": {
+        "Stop Bits": "정지 비트"
+      }
+    },
+    "setting-heading-CCS.debug.serial.options.localEcho": {
+      "selector": "[data-pref-id=\"CCS.debug.serial.options.localEcho\"] .preference-leaf-headline-name",
+      "messages": {
+        "Local Echo": "로컬 에코"
+      }
+    },
+    "setting-heading-CCS.debug.serial.options.sendCharactersOnEnter": {
+      "selector": "[data-pref-id=\"CCS.debug.serial.options.sendCharactersOnEnter\"] .preference-leaf-headline-name",
+      "messages": {
+        "Send Characters On Enter": "Enter 키를 누를 때 문자 전송"
+      }
+    },
+    "setting-heading-CCS.debug.serial.remember": {
+      "selector": "[data-pref-id=\"CCS.debug.serial.remember\"] .preference-leaf-headline-name",
+      "messages": {
+        "Remember": "설정 기억"
+      }
+    },
+    "setting-heading-CCS.debug.targetConfigurations.directory": {
+      "selector": "[data-pref-id=\"CCS.debug.targetConfigurations.directory\"] .preference-leaf-headline-name",
+      "messages": {
+        "Directory": "디렉터리"
+      }
+    },
+    "setting-heading-CCS.debug.refreshInterval": {
+      "selector": "[data-pref-id=\"CCS.debug.refreshInterval\"] .preference-leaf-headline-name",
+      "messages": {
+        "Refresh Interval": "새로 고침 간격"
+      }
+    },
+    "setting-heading-CCS.debug.breakpoint.showCore": {
+      "selector": "[data-pref-id=\"CCS.debug.breakpoint.showCore\"] .preference-leaf-headline-name",
+      "messages": {
+        "Show Core": "코어 표시"
+      }
+    },
+    "setting-heading-CCS.debug.watch.showAddress": {
+      "selector": "[data-pref-id=\"CCS.debug.watch.showAddress\"] .preference-leaf-headline-name",
+      "messages": {
+        "Show Address": "주소 표시"
+      }
+    },
+    "setting-heading-CCS.debug.variable.showAddress": {
+      "selector": "[data-pref-id=\"CCS.debug.variable.showAddress\"] .preference-leaf-headline-name",
+      "messages": {
+        "Show Address": "주소 표시"
+      }
+    },
+    "setting-heading-CCS.debug.watch.showType": {
+      "selector": "[data-pref-id=\"CCS.debug.watch.showType\"] .preference-leaf-headline-name",
+      "messages": {
+        "Show Type": "형식 표시"
+      }
+    },
+    "setting-heading-CCS.debug.variable.showType": {
+      "selector": "[data-pref-id=\"CCS.debug.variable.showType\"] .preference-leaf-headline-name",
+      "messages": {
+        "Show Type": "형식 표시"
+      }
+    },
+    "setting-heading-CCS.debug.detectProbeOnLaunch": {
+      "selector": "[data-pref-id=\"CCS.debug.detectProbeOnLaunch\"] .preference-leaf-headline-name",
+      "messages": {
+        "Detect Probe On Launch": "시작 시 프로브 감지"
+      }
+    },
+    "setting-heading-CCS.debug.watch.autoPinToCore": {
+      "selector": "[data-pref-id=\"CCS.debug.watch.autoPinToCore\"] .preference-leaf-headline-name",
+      "messages": {
+        "Auto Pin To Core": "코어에 자동 고정"
+      }
+    },
+    "setting-heading-CCS.programReload.automaticReload": {
+      "selector": "[data-pref-id=\"CCS.programReload.automaticReload\"] .preference-leaf-headline-name",
+      "messages": {
+        "Automatic Reload": "자동 다시 로드"
+      }
+    },
+    "setting-heading-CCS.gettingStarted.showOnStartup": {
+      "selector": "[data-pref-id=\"CCS.gettingStarted.showOnStartup\"] .preference-leaf-headline-name",
+      "messages": {
+        "Show On Startup": "시작 시 표시"
+      }
+    },
+    "setting-heading-CCS.AI.SysConfig.exposeDynamicTools": {
+      "selector": "[data-pref-id=\"CCS.AI.SysConfig.exposeDynamicTools\"] .preference-leaf-headline-name",
+      "messages": {
+        "Expose Dynamic Tools": "동적 도구 제공"
+      }
+    },
+    "setting-heading-CCS.update.autoCheckUpdate": {
+      "selector": "[data-pref-id=\"CCS.update.autoCheckUpdate\"] .preference-leaf-headline-name",
+      "messages": {
+        "Auto Check Update": "업데이트 자동 확인"
+      }
+    },
+    "watch-transfer-options": {
+      "selector": ".dialogBlock:has(input.single-input-file-input) label",
+      "messages": {
+        "Include values": "값 포함",
+        "Remove existing expressions before import": "가져오기 전에 기존 표현식 제거"
+      }
+    },
+    "update-availability-message": {
+      "selector": ".ccs-updater-dialog > .description",
+      "messages": {
+        "Select the available package(s) below and press install to start the update.": "아래에서 사용 가능한 패키지를 선택하고 설치를 눌러 업데이트를 시작하세요.",
+        "Software packages are up to date!": "소프트웨어 패키지가 최신 상태입니다!"
+      }
+    },
+    "source-mapping-missing-message": {
+      "selector": ".ccs-source-mapping-prompt-main",
+      "messages": {
+        "Source file was not found.": "소스 파일을 찾을 수 없습니다."
+      },
+      "templates": {
+        "Source file '{0}' was not found.": "소스 파일 '{0}'을(를) 찾을 수 없습니다."
+      }
+    },
+    "graph-export-path": {
+      "selector": "#export-graph-data-dialog input",
+      "messages": {},
+      "attributes": {
+        "placeholder": {
+          "Enter full path": "전체 경로 입력"
+        }
+      }
+    },
+    "generic-required-field": {
+      "selector": "label.ccs-generic-form-element-name",
+      "messages": {},
+      "attributes": {
+        "title": {
+          "Required": "필수"
+        }
+      }
+    },
+    "gc-about-labels": {
+      "selector": "#content h2, #content .label",
+      "messages": {
+        "Application info": "애플리케이션 정보",
+        "Name:": "이름:",
+        "Version:": "버전:",
+        "Published Date:": "게시 날짜:",
+        "Installed software": "설치된 소프트웨어",
+        "Name": "이름",
+        "Version": "버전",
+        "Additional Info": "추가 정보"
+      },
+      "shadowRoots": [
+        "gc-widget-about-dialog"
+      ]
+    },
+    "gc-port-empty-message": {
+      "selector": "#busySplash p",
+      "messages": {
+        "Nothing found. Please reconnect and press": "검색된 포트가 없습니다. 다시 연결한 다음",
+        "to try again.": "를 눌러 다시 시도하세요."
+      },
+      "shadowRoots": [
+        "gc-widget-port-selection-dialog"
+      ]
+    },
+    "gc-port-selection-label": {
+      "selector": "gc-widget-label",
+      "messages": {},
+      "attributes": {
+        "label": {
+          "unknown COM port selected.": "알 수 없는 COM 포트가 선택되었습니다.",
+          "Not selected.  Please click here ==>": "선택되지 않았습니다. 여기를 클릭하세요 ==>"
+        }
+      },
+      "shadowRoots": [
+        "gc-widget-port-selection-dialog"
+      ]
     }
   },
   "widgets": {
@@ -6665,6 +8105,62 @@
     "trace-explorer-tooltip-widget": {
       "source": "Item Properties",
       "target": "항목 속성"
+    },
+    "ccs-memory-view": {
+      "source": "Memory",
+      "target": "메모리"
+    },
+    "ccs-register-view": {
+      "source": "Registers",
+      "target": "레지스터"
+    },
+    "ccs-disassembly-view": {
+      "source": "Disassembly",
+      "target": "디스어셈블리"
+    },
+    "ccs-rov-view": {
+      "source": "Runtime (RTOS) Objects",
+      "target": "런타임(RTOS) 객체"
+    },
+    "ccs-memory-allocation-view": {
+      "source": "Memory Allocation",
+      "target": "메모리 할당"
+    },
+    "ccs-stack-usage-view": {
+      "source": "Stack Usage",
+      "target": "스택 사용량"
+    },
+    "ccs-memory-map-view": {
+      "source": "Memory Map",
+      "target": "메모리 맵"
+    },
+    "ccs-modules-view": {
+      "source": "Modules",
+      "target": "모듈"
+    },
+    "ccs-gel-files-view": {
+      "source": "GEL Files",
+      "target": "GEL 파일"
+    },
+    "ccs-scripts-view": {
+      "source": "Script Commands",
+      "target": "스크립트 명령"
+    },
+    "ccs-graph-time-view": {
+      "source": "Graph - Time",
+      "target": "그래프 - 시간"
+    },
+    "ccs-graph-fft-mag-view": {
+      "source": "Graph - FFT Magnitude",
+      "target": "그래프 - FFT 크기"
+    },
+    "ccs-graph-fft-phase-view": {
+      "source": "Graph - FFT Phase",
+      "target": "그래프 - FFT 위상"
+    },
+    "ccs-graph-fft-waterfall-view": {
+      "source": "Graph - FFT Waterfall",
+      "target": "그래프 - FFT 워터폴"
     }
   },
   "tooltips": {

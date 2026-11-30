@@ -1,0 +1,10 @@
+{
+  "version": "1.0.0",
+  "contents": {
+    "package": {
+      "displayName": "GIT 기준",
+      "description": "GIT 고정적 기여 및 선택기입니다.",
+      "command.api.getRemoteSources": "원격 원본 가져오기"
+    }
+  }
+}

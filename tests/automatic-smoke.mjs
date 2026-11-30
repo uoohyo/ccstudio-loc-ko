@@ -8,7 +8,7 @@ import { CdpPipe } from '../tools/pipe.mjs';
 import sessionState from '../tools/session.cjs';
 import { isolatedMcpSettings } from './profile-settings.mjs';
 
-const [exe, vsix, profile, otherVsix, portMode] = process.argv.slice(2);
+const [exe, vsix, profile, otherVsix, portMode, previousVsix] = process.argv.slice(2);
 assert(!portMode || portMode === 'default-mcp-ports', 'Unknown MCP port mode');
 assert.equal(process.platform, 'win32');
 assert(exe && vsix && profile, 'Usage: node tests/automatic-smoke.mjs <ccstudio.exe> <vsix> <new-profile>');
@@ -20,7 +20,7 @@ const observed = path.join(profile, 'observed.json');
 const consumed = path.join(profile, 'consumed.txt');
 const storage = sessionState.locations(path.join(profile,'localapp'), {publisher:'uoohyo',name:'ccstudio-loc-ko'}, config, profile).storage;
 const bridge = fileURLToPath(new URL('./inspection-bridge.cjs',import.meta.url));
-await fs.mkdir(driver, { recursive: true });
+await sessionState.ensureDirectory(driver);
 await fs.mkdir(path.join(profile, 'workspace'));
 const mcpSettings = portMode === 'default-mcp-ports' ? {'c2000-idea.mcp.port':55000,'c2000-idea.ideaMcp.port':55001} : await isolatedMcpSettings();
 const preservedSettings = {...mcpSettings,'editor.fontSize':15,'files.autoSave':'off'};
@@ -33,7 +33,7 @@ await fs.writeFile(path.join(driver, 'index.cjs'), `const v=require('vscode'),fs
 exports.activate=context=>{process.env.NODE_OPTIONS='--require='+JSON.stringify(${JSON.stringify(bridge)});process.env.CCSTUDIO_LOC_TEST_PROFILE=${JSON.stringify(profile)};let last=fs.existsSync(${JSON.stringify(consumed)})?Number(fs.readFileSync(${JSON.stringify(consumed)},'utf8')):undefined;
 const timer=setInterval(async()=>{try{
 const target=v.extensions.getExtension('uoohyo.ccstudio-loc-ko');
-fs.writeFileSync(${JSON.stringify(observed)},JSON.stringify({pid:process.pid,managed:process.env.CCSTUDIO_LOC_MANAGED==='1',active:target?.isActive,otherActive:v.extensions.getExtension('example.ccstudio-loc-fr')?.isActive,dirtyTestContent:v.workspace.textDocuments.some(d=>d.isDirty&&d.getText()==='CCStudio localization cancellation test'),token:process.env.CCSTUDIO_LOC_SESSION,language:v.env.language,owner:process.env.CCSTUDIO_LOC_OWNER,appName:v.env.appName,appRoot:v.env.appRoot,configDir:process.env.THEIA_CONFIG_DIR,localApp:process.env.LOCALAPPDATA,parentPid:process.env.THEIA_PARENT_PID,globalStorage:context.globalStorageUri.fsPath,executable:process.execPath,electron:process.versions.electron,archiveExists:fs.existsSync('C:\\ti\\ccs2110\\ccs\\theia\\resources\\app.asar'),workspace:v.workspace.workspaceFolders?.[0]?.uri.fsPath}));
+fs.writeFileSync(${JSON.stringify(observed)},JSON.stringify({pid:process.pid,managed:process.env.CCSTUDIO_LOC_MANAGED==='1',active:target?.isActive,version:target?.packageJSON.version,otherActive:v.extensions.getExtension('example.ccstudio-loc-fr')?.isActive,dirtyTestContent:v.workspace.textDocuments.some(d=>d.isDirty&&d.getText()==='CCStudio localization cancellation test'),token:process.env.CCSTUDIO_LOC_SESSION,language:v.env.language,owner:process.env.CCSTUDIO_LOC_OWNER,appName:v.env.appName,appRoot:v.env.appRoot,configDir:process.env.THEIA_CONFIG_DIR,localApp:process.env.LOCALAPPDATA,parentPid:process.env.THEIA_PARENT_PID,globalStorage:context.globalStorageUri.fsPath,executable:process.execPath,electron:process.versions.electron,archiveExists:fs.existsSync('C:\\ti\\ccs2110\\ccs\\theia\\resources\\app.asar'),workspace:v.workspace.workspaceFolders?.[0]?.uri.fsPath}));
 if(!fs.existsSync(${JSON.stringify(request)}))return;
 const r=JSON.parse(fs.readFileSync(${JSON.stringify(request)},'utf8'));
 if(r.id===last)return;last=r.id;fs.writeFileSync(${JSON.stringify(consumed)},String(last));
@@ -66,6 +66,7 @@ const initial=start(true);
 const pipe=new CdpPipe(initial.stdio[4],initial.stdio[3]);
 const evidence=[];
 async function record(entry) {
+ if (entry.report) assert.deepEqual(entry.report.mismatches, [], 'Overlay source mismatch after '+entry.step);
  const ports = await until(async()=>{
   const rows=await mcpPorts(), o=await read(observed);
   return rows.length===2 && rows.every(row=>row.OwningProcess===o?.pid) && rows;
@@ -75,7 +76,7 @@ async function record(entry) {
  assert.equal(await fs.readFile(path.join(profile,'workspace','.vscode','extensions.json'),'utf8'),recommendations);
  const log=await fs.readFile(path.join(config,'ccs_theia.log'),'utf8');
  assert(!/EADDRINUSE/.test(log),'MCP port collision in CCS log after '+entry.step);
- await fs.mkdir(path.join(profile,'step-logs'),{recursive:true});
+ await sessionState.ensureDirectory(path.join(profile,'step-logs'));
  await fs.writeFile(path.join(profile,'step-logs',entry.step+'.log'),log);
  evidence.push({...entry,mcpPorts:ports,settingsPreserved:true,recommendationsPreserved:true});
  await fs.writeFile(path.join(profile,'automatic-verification.json'),JSON.stringify(evidence,null,2));
@@ -89,12 +90,21 @@ try{
   return r.result?.value;
  },'initial CCS');
  await pipe.call('Runtime.evaluate',{expression:`[...document.querySelectorAll('button')].find(b=>/No, I don.t trust|아니요/.test(b.innerText))?.click()`},session);
+ if(previousVsix) {
+  const old=await pipe.call('Runtime.evaluate',{expression:`window.theia.container.get(window.theia['@theia/core/lib/common/command'].CommandRegistry).executeCommand('workbench.extensions.command.installFromVSIX',{scheme:'file',authority:'',query:'',fragment:'',path:${JSON.stringify(decodeURIComponent(pathToFileURL(previousVsix).pathname))}}).then(()=>true)`,returnByValue:true,awaitPromise:true},session);
+  assert(!old.exceptionDetails,JSON.stringify(old.exceptionDetails));
+  await until(async()=> (await read(observed))?.version==='0.1.1','prior extension installed');
+ }
  const installed=await pipe.call('Runtime.evaluate',{expression:`window.theia.container.get(window.theia['@theia/core/lib/common/command'].CommandRegistry).executeCommand('workbench.extensions.command.installFromVSIX',{scheme:'file',authority:'',query:'',fragment:'',path:${JSON.stringify(decodeURIComponent(pathToFileURL(vsix).pathname))}}).then(()=>true)`,returnByValue:true,awaitPromise:true},session);
  assert(!installed.exceptionDetails,JSON.stringify(installed.exceptionDetails));
+ if(previousVsix) {
+  await pipe.call('Runtime.evaluate',{expression:`void window.theia.container.get(window.theia['@theia/core/lib/common/command'].CommandRegistry).executeCommand('view.reload')`},session);
+  await pause(3000);
+ }
  await until(async()=> {
   await pipe.call('Runtime.evaluate',{expression:`[...document.querySelectorAll('button')].find(b=>/No, I don.t trust|아니요/.test(b.innerText))?.click()`},session);
   const seen=await read(observed);
-  return seen?.active;
+  return seen?.active && seen.version==='0.1.2';
  },'extension activation');
  console.log('Installed and activated',await read(observed));
  await until(async()=> {
@@ -109,6 +119,7 @@ try{
  assert.equal(clicked.result?.value,true,'Click the real setup notification button');
  await fs.writeFile(path.join(profile,'prompt-verification.json'),JSON.stringify({promptVisible:true,setupAbsentBeforeClick:true,ccsRunningBeforeClick:true,buttonClicked:true},null,2));
 
+ if(previousVsix) evidence.push({step:'upgrade-0.1.1-to-0.1.2',previousCompanionEnabled:false,version:(await read(observed)).version});
  let current=await ready(); await record({step:'setup-button',...current});console.log('Setup button restart',current);
  let inspectId=0;
  async function inspect(method,params={}) {
@@ -235,6 +246,28 @@ try{
   await fs.writeFile(overlayFile,original);
   setup.enabled=false;await fs.writeFile(path.join(storage,'bootstrap.json'),JSON.stringify(setup));
  }
+ setup.enabled=true;await fs.writeFile(path.join(storage,'bootstrap.json'),JSON.stringify(setup));
+ shortcut();current=await ready();
+ const locations=sessionState.locations(path.join(profile,'localapp'),{publisher:'uoohyo',name:'ccstudio-loc-ko'},config,profile);
+ const beforeKill=await read(locations.guard);
+ const beforeHost=await read(observed);
+ process.kill(beforeKill.launcherPid,'SIGKILL');
+ await until(()=>!sessionState.alive(beforeKill.launcherPid),'companion terminated');
+ await pause(2000);
+ if(sessionState.alive(beforeKill.ccsPid)||sessionState.alive(beforeKill.backendPid)) {
+  assert.equal((await sessionState.liveSession(locations.guard)).orphaned,true);
+  shortcut();await pause(4000);
+  assert.equal((await read(locations.guard)).token,beforeKill.token,'No new owner while CCS survives');
+  assert.equal((await read(observed)).pid,beforeHost.pid,'No duplicate extension host');
+  await record({step:'terminated-companion-surviving-ccs',ccsPid:beforeKill.ccsPid,duplicatePrevented:true});
+  await command('ccs.exit');
+  await until(()=>!sessionState.alive(beforeKill.ccsPid)&&!sessionState.alive(beforeKill.backendPid),'orphaned CCS normal close');
+ } else evidence.push({step:'terminated-companion',ccsExited:true});
+ await fs.unlink(request).catch(()=>{});
+ shortcut();current=await ready(beforeKill.ccsPid);
+ await record({step:'recovery-after-companion-termination',...current});
+ await command('ccs.exit');
+ await until(async()=> (await read(path.join(storage,'last-run.json')))?.state==='closed','close recovered session');
  await fs.writeFile(path.join(profile,'automatic-verification.json'),JSON.stringify(evidence,null,2));
  console.log('PASSED',JSON.stringify(evidence));
 }catch(error){

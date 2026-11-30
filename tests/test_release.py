@@ -42,6 +42,10 @@ class ReleaseTests(unittest.TestCase):
     def test_matching_source_is_accepted(self):
         self.assertEqual(release.check(self.root, self.archive), self.package)
 
+    def test_development_source_scanner_is_not_required_in_the_vsix(self):
+        (self.root / 'tools/audit_ui_ast.cjs').write_text('development scanner')
+        self.assertEqual(release.check(self.root, self.archive), self.package)
+
     def test_changed_runtime_or_manifest_is_rejected(self):
         for name in ['extension/extension.cjs', 'extension/translations/main.i18n.json', 'extension/package.json']:
             self.pack({name: '{"changed":true}'})

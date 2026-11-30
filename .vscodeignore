@@ -15,3 +15,4 @@ docs/**
 tools/release.py
 SHA256SUMS
 tools/audit_sources.py
+tools/audit_ui_ast.cjs
