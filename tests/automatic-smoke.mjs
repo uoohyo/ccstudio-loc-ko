@@ -60,14 +60,19 @@ try{
   return seen?.active;
  },'extension activation');
  console.log('Installed and activated',await read(observed));
- await until(async()=> (await read(path.join(storage,'bootstrap.json')))?.enabled,'silent setup');
- assert.equal(initial.exitCode,null,'Installation must not restart CCS automatically');
- const notice=await pipe.call('Runtime.evaluate',{expression:`document.body.innerText.includes('적용하고 다시 시작')`,returnByValue:true},session);
- assert.equal(notice.result.value,false,'The extension must not show its own restart prompt');
- await command('ccs.relaunch');
+ await until(async()=> {
+  const notice=await pipe.call('Runtime.evaluate',{expression:`[...document.querySelectorAll('button')].some(b=>b.textContent.trim()==='적용하고 다시 시작')`,returnByValue:true},session);
+  return notice.result?.value;
+ },'setup notification button');
+ assert.equal(initial.exitCode,null,'Setup notification must not close CCS');
+ assert.equal(await read(path.join(storage,'bootstrap.json')),undefined,'Setup must wait for the button');
+ const screenshot=await pipe.call('Page.captureScreenshot',{},session);
+ await fs.writeFile(path.join(profile,'setup-prompt.png'),Buffer.from(screenshot.data,'base64'));
+ const clicked=await pipe.call('Runtime.evaluate',{expression:`(() => {const button=[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='적용하고 다시 시작');button?.click();return !!button;})()`,returnByValue:true},session);
+ assert.equal(clicked.result?.value,true,'Click the real setup notification button');
+ await fs.writeFile(path.join(profile,'prompt-verification.json'),JSON.stringify({promptVisible:true,setupAbsentBeforeClick:true,ccsRunningBeforeClick:true,buttonClicked:true},null,2));
 
- let current=await ready(); evidence.push({step:'ide-restart',...current});console.log('First automatic restart',current);
- await fs.unlink(request);
+ let current=await ready(); evidence.push({step:'setup-button',...current});console.log('Setup button restart',current);
  await command('ccs.relaunch');
  current=await ready(current.ccsPid); evidence.push({step:'ccs-relaunch',...current});console.log('CCS relaunch',current);
  await fs.unlink(request);

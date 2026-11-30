@@ -1,7 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.1.2 - 2026-11-30
 
+- Restore the Apply and Restart setup notification to initialize the companion explicitly.
+- Verify first setup by clicking the actual notification button in CCS.
 - Allow up to twelve minutes for registry metadata propagation before requiring a retry.
 
 ## 0.1.1 - 2026-11-30
