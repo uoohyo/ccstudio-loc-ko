@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- Use the existing CCS configuration, cache, and workspace on normal startup without creating profiles or desktop shortcuts.
+- Preserve ownership when CCS survives its companion, recover interrupted acquisitions, and handle Unicode Windows paths.
+- Audit conditional and joined UI strings, JSX, extension JavaScript and HTML, generated setting labels, and value-bound inputs without launching CCS.
+- Add bundled Microsoft extension declaration catalogs, numbered debugger view titles, scoped empty-state messages, and XDS register headings.
+- Report unresolved webview, extension-host, and data-backed text separately from verified translations.
+
 ## 0.1.2 - 2026-11-30
 
 - Wait for the CCS process to exit before releasing companion ownership or handing off to another language pack.
