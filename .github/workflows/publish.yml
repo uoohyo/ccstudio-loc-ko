@@ -1,0 +1,84 @@
+name: Publish language pack
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing version tag to publish or recover
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: publish-${{ inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: open-vsx
+    permissions:
+      contents: write
+      actions: read
+      id-token: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ inputs.tag || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.tag || github.ref_name }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Verify release identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$(git rev-parse "refs/tags/$TAG^{commit}")"
+          git merge-base --is-ancestor HEAD origin/main
+          python3 tools/release.py notes "$TAG" > "$RUNNER_TEMP/release-notes.md"
+          echo "VSIX=ccstudio-loc-ko-${TAG#v}.vsix" >> "$GITHUB_ENV"
+      - name: Retrieve the tested package
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir dist
+          if gh release view "$TAG" --json tagName > /dev/null 2>&1; then
+            gh release download "$TAG" --dir dist --pattern "$VSIX" --pattern SHA256SUMS
+          else
+            RUN_ID=$(gh run list --workflow validate.yml --branch main --event push --commit "$(git rev-parse HEAD)" --status success --json databaseId --jq '.[0].databaseId // empty')
+            test -n "$RUN_ID" || { echo 'Wait for a successful main CI run of this exact commit, then retry.'; exit 1; }
+            gh run download "$RUN_ID" --name language-pack-vsix --dir dist
+          fi
+          (cd dist && sha256sum --check SHA256SUMS)
+          python3 tools/release.py check "dist/$VSIX" > /dev/null
+      - name: Preserve release assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! gh release view "$TAG" --json tagName > /dev/null 2>&1; then
+            gh release create "$TAG" "dist/$VSIX" dist/SHA256SUMS --verify-tag --draft --title "$TAG" --notes-file "$RUNNER_TEMP/release-notes.md"
+          fi
+      - name: Publish to Open VSX
+        shell: bash
+        env:
+          OVSX_PAT: ${{ secrets.OVSX_PAT }}
+        run: |
+          set -euo pipefail
+          STATUS=$(python3 tools/release.py registry "dist/$VSIX")
+          if [ "$STATUS" = missing ]; then
+            if [ -n "$OVSX_PAT" ]; then
+              npx --yes ovsx@1.4.0 publish "dist/$VSIX" --registryUrl https://open-vsx.org
+            else
+              npx --yes ovsx@1.4.0 publish "dist/$VSIX" --registryUrl https://open-vsx.org --trusted-publishing
+            fi
+          fi
+          python3 tools/release.py registry "dist/$VSIX" | grep -x published
+      - name: Publish GitHub Release
+        run: gh release edit "$TAG" --draft=false

@@ -54,6 +54,10 @@ CCStudio IDE **21.1.0.12__1.12.1**용 커뮤니티 한국어 언어팩입니다.
 
 검사 파이프의 수명은 CCS 세션과 연결됩니다. 보조 프로세스를 강제로 종료하지 마세요. 번역 처리 오류가 발생하면 번역 변경을 복원하고 CCS가 정상 종료될 때까지 연결을 유지하도록 설계했습니다.
 
+## 배포 파일
+
+검증 workflow의 `language-pack-vsix` artifact에서 VSIX와 `SHA256SUMS`를 다운로드할 수 있습니다. 공개 배포본은 [GitHub Releases](https://github.com/uoohyo/ccstudio-loc-ko/releases)에 보관합니다. 버전 배포 절차는 [게시 안내](docs/publishing.md)를 참조하세요.
+
 ## 개발 및 검증
 
 ```sh

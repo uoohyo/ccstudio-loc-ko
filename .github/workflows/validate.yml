@@ -18,3 +18,15 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run package
+      - name: Verify and hash VSIX
+        run: |
+          python3 tools/release.py check ccstudio-loc-ko-*.vsix
+          sha256sum ccstudio-loc-ko-*.vsix > SHA256SUMS
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: language-pack-vsix
+          path: |
+            ccstudio-loc-ko-*.vsix
+            SHA256SUMS
+          if-no-files-found: error
+          retention-days: 30

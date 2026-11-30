@@ -1,7 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.1.0 - 2026-11-30
 
+- Add CI package artifacts and version-tag publishing to Open VSX and GitHub Releases.
 - Add the extension icon and a centered README banner with status badges and documentation links.
 
 - Add Korean translations for VS Code-derived and Theia interface strings in CCStudio IDE 21.1.0.12__1.12.1.
@@ -10,4 +11,4 @@
 - Validate translation keys, placeholders, the supported CCS installation, and restoration behavior.
 - Include English and Korean search keywords, GitHub homepage and issue links, and license notices.
 
-Build console output and every TI dialog are outside the translation coverage. See the [validation report](https://github.com/uoohyo/ccstudio-loc-ko/blob/main/docs/validation-report.md) for tested behavior and limitations.
+Build console output is not translated, and coverage does not extend to every TI dialog. See the [validation report](https://github.com/uoohyo/ccstudio-loc-ko/blob/main/docs/validation-report.md) for tested behavior and limitations.

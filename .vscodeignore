@@ -12,3 +12,5 @@ tools/catalog.py
 *.vsix
 docs/**
 .gitignore
+tools/release.py
+SHA256SUMS
