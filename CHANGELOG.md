@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add the extension icon and a centered README banner with status badges and documentation links.
+
 - Add Korean translations for VS Code-derived and Theia interface strings in CCStudio IDE 21.1.0.12__1.12.1.
 - Add an optional Windows companion for TI commands, menus, and selected start-page text without modifying the CCS installation.
 - Add one-time setup, automatic startup and relaunch, a desktop shortcut, and commands to disable translation or inspect its status.

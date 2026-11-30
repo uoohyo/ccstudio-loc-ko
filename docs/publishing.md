@@ -22,6 +22,6 @@ Namespace 생성은 필요한 경우에만 실행합니다. 실제 토큰은 저
 
 `package.json`의 검색 키워드에는 CCStudio, CCS, Code Composer Studio, language pack, localization, Theia, ko, Korean, 한국어, 언어팩이 포함됩니다. 홈페이지는 [GitHub 저장소](https://github.com/uoohyo/ccstudio-loc-ko), 오류 신고는 [Issues](https://github.com/uoohyo/ccstudio-loc-ko/issues)로 연결합니다. 변경 이력은 루트의 [CHANGELOG.md](../CHANGELOG.md)에 기록하며 VSIX에도 포함합니다. 게시 전 `Unreleased` 항목에 실제 배포 버전과 날짜를 반영합니다.
 
-아이콘은 256×256px PNG를 권장하며 최소 크기는 128×128px입니다. 파일을 `images/icon.png`에 추가한 뒤 `package.json`에 `"icon": "images/icon.png"`를 지정합니다. SVG는 `vsce` 게시용 아이콘으로 사용할 수 없습니다. 아이콘 파일이 없는 동안에는 `icon` 필드를 설정하지 않습니다.
+확장 아이콘은 `imgs/icon.png`(256×256px PNG)이며 `package.json`의 `icon`에서 참조합니다. README 배너는 `imgs/ccstudio-loc-ko_banner.png`(1280×640px)를 너비 800px로 표시합니다. 두 이미지 모두 VSIX에 포함됩니다. 아이콘 교체 시 최소 128×128px를 유지합니다. SVG는 `vsce` 게시용 아이콘으로 사용할 수 없습니다.
 
 규격: [Extension Manifest](https://code.visualstudio.com/api/references/extension-manifest), [Publishing Extensions](https://code.visualstudio.com/api/working-with-extensions/publishing-extension).

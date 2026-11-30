@@ -1,4 +1,17 @@
-# Korean Language Pack for CCStudio IDE
+<!-- markdownlint-disable MD033 MD041 -->
+<p align="center">
+  <img src="./imgs/ccstudio-loc-ko_banner.png" alt="Korean Language Pack for CCStudio IDE" width="800" />
+</p>
+
+<p align="center">
+  <a href="https://github.com/uoohyo/ccstudio-loc-ko/actions/workflows/validate.yml"><img src="https://img.shields.io/github/actions/workflow/status/uoohyo/ccstudio-loc-ko/validate.yml?branch=main&amp;label=validate&amp;logo=github-actions&amp;style=flat-square" alt="Validate language pack" /></a>
+  <a href="https://github.com/uoohyo/ccstudio-loc-ko/blob/main/sources.lock.json"><img src="https://img.shields.io/badge/CCS-21.1-red?style=flat-square" alt="CCStudio IDE 21.1 baseline" /></a>
+  <a href="https://github.com/uoohyo/ccstudio-loc-ko/blob/main/package.json"><img src="https://img.shields.io/badge/VS_Code_API-1.110.1-blue?style=flat-square" alt="VS Code API 1.110.1 baseline" /></a>
+  <a href="https://github.com/uoohyo/ccstudio-loc-ko/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-see_notices-yellow?style=flat-square" alt="License notices" /></a>
+</p>
+<!-- markdownlint-enable MD033 MD041 -->
+
+## 개요
 
 CCStudio IDE **21.1.0.12__1.12.1**용 커뮤니티 한국어 언어팩입니다. VS Code API **1.110.1**, Theia **1.70.2**를 기준으로 제작했습니다. TI 공식 확장이 아닙니다.
 
@@ -53,6 +66,17 @@ npm run package
 
 Windows에서는 `python3` 대신 `py -3`를 사용할 수 있습니다. `sources.lock.json`과 `translation-status.json`에 기준 소스와 번역 재사용·제외 항목을 기록했습니다.
 
-Microsoft 번역은 고정한 vscode-loc 커밋에서 가져왔으며, 동일한 영어 원문에 대응하는 번역이 하나뿐인 경우에 한해 누락 키에도 재사용했습니다. 자리표시자가 맞지 않는 번역 7개는 채택하지 않았습니다. 원본 도구의 MIT 라이선스와 Microsoft·Theia·TI 자료의 개별 라이선스는 `LICENSE` 및 `licenses/`를 참조하세요.
+Microsoft 번역은 고정한 vscode-loc 커밋에서 가져왔으며, 동일한 영어 원문에 대응하는 번역이 하나뿐인 경우에 한해 누락 키에도 재사용했습니다. 자리표시자가 맞지 않는 번역 7개는 채택하지 않았습니다.
 
 검증 환경·실측 결과·제한 사항은 [검증 보고서](docs/validation-report.md)를 참조하세요.
+
+## 문서 및 관련 프로젝트
+
+- [변경 이력](CHANGELOG.md)
+- [검증 보고서](docs/validation-report.md)
+- [패키징 및 Open VSX 게시](docs/publishing.md)
+- [Language Pack for CCStudio IDE](https://github.com/uoohyo/ccstudio-loc-template): 다른 언어의 번역과 확장 제작을 위한 템플릿
+
+## 라이선스
+
+원본 도구와 문서는 [MIT License](LICENSE)를 따릅니다. Microsoft·Theia·TI에서 가져온 자료에는 [개별 라이선스 고지](licenses/)가 적용됩니다. TI 파생 문구에는 TI 기기 사용 제한이 있으며, CCS 설치 아카이브·컴파일러·TI 구현 소스는 패키지에 포함하지 않습니다.
