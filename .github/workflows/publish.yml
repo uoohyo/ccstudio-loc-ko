@@ -79,6 +79,11 @@ jobs:
               npx --yes ovsx@1.4.0 publish "dist/$VSIX" --registryUrl https://open-vsx.org --trusted-publishing
             fi
           fi
-          python3 tools/release.py registry "dist/$VSIX" | grep -x published
+          for attempt in {1..12}; do
+            STATUS=$(python3 tools/release.py registry "dist/$VSIX")
+            if [ "$STATUS" = published ]; then break; fi
+            sleep 5
+          done
+          test "$STATUS" = published || { echo 'Registry metadata is still pending; retry this workflow.'; exit 1; }
       - name: Publish GitHub Release
         run: gh release edit "$TAG" --draft=false

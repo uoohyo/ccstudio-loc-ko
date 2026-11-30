@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Wait for Open VSX metadata propagation before completing a release.
+
 ## 0.1.0 - 2026-11-30
 
 - Reconnect automatic translation when a native CCS relaunch inherits a stale companion marker.
