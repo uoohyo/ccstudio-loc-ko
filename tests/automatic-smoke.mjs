@@ -127,8 +127,6 @@ try{
  },'setup notification button');
  assert.equal(initial.exitCode,null,'Setup notification must not close CCS');
  assert.equal(await read(path.join(storage,'bootstrap.json')),undefined,'Setup must wait for the button');
- const screenshot=await pipe.call('Page.captureScreenshot',{},session);
- await fs.writeFile(path.join(profile,'setup-prompt.png'),Buffer.from(screenshot.data,'base64'));
  const clicked=await pipe.call('Runtime.evaluate',{expression:`(() => {const button=[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='적용하고 다시 시작');button?.click();return !!button;})()`,returnByValue:true},session);
  assert.equal(clicked.result?.value,true,'Click the real setup notification button');
  await fs.writeFile(path.join(profile,'prompt-verification.json'),JSON.stringify({promptVisible:true,setupAbsentBeforeClick:true,ccsRunningBeforeClick:true,buttonClicked:true},null,2));
@@ -162,10 +160,10 @@ try{
   await until(async()=>evaluate(`(() => {const b=[...document.querySelectorAll('button')].find(b=>/다시 시작|Restart/.test(b.textContent));b?.click();return !!b;})()`),'native restart confirmation');
   await until(async()=> (await read(observed))?.language===locale,'display language '+locale);
  }
- await evaluate(`(() => {const t=window.theia;void t.container.get(t['@theia/workspace/lib/browser/workspace-trust-service'].WorkspaceTrustService).requestWorkspaceTrust();return true;})()`);
+ await evaluate(`(() => {window.__ccstudioLocTestReload=true;const t=window.theia;void t.container.get(t['@theia/workspace/lib/browser/workspace-trust-service'].WorkspaceTrustService).requestWorkspaceTrust();return true;})()`);
  await until(async()=>evaluate(`(() => {const b=[...document.querySelectorAll('.dialogBlock button')].find(b=>/^(예,|Yes,)/.test(b.textContent.trim()));b?.click();return !!b;})()`),'workspace trust confirmation');
  await until(async()=>evaluate(`(() => {const b=[...document.querySelectorAll('.dialogBlock button')].find(b=>/다시 시작|Restart/.test(b.textContent));b?.click();return !!b;})()`),'trust restart confirmation');
- await until(async()=>evaluate(`(() => {const t=window.theia;if(!t?.container||!window.__ccstudioLocOverlay)return false;return t.container.get(t['@theia/workspace/lib/browser/workspace-trust-service'].WorkspaceTrustService).currentTrust===true&&t.container.get(t['@theia/core/lib/common/command'].CommandRegistry).getCommand('ccs.buildProjects')?.label==='프로젝트 빌드';})()`),'overlay after workspace trust reload');
+ await until(async()=>evaluate(`(() => {const t=window.theia;if(!t?.container||window.__ccstudioLocTestReload||!window.__ccstudioLocOverlay||t.container.get(t['@theia/core/lib/browser/frontend-application-state'].FrontendApplicationStateService).state!=='ready')return false;return t.container.get(t['@theia/workspace/lib/browser/workspace-trust-service'].WorkspaceTrustService).currentTrust===true&&t.container.get(t['@theia/core/lib/common/command'].CommandRegistry).getCommand('ccs.buildProjects')?.label==='프로젝트 빌드';})()`),'overlay after workspace trust reload');
  await record({step:'workspace-trust-reload',ccsPid:current.ccsPid,translated:true});
  await chooseLanguage('en');
  await until(async()=> (await read(path.join(storage,'bootstrap.json')))?.enabled===false,'different language disables companion');
@@ -245,6 +243,7 @@ try{
  process.kill(current.ccsPid,0);
  assert.equal((await read(path.join(storage,'bootstrap.json'))).enabled,false);
  await record({step:'disabled',ccsStillRunning:true});
+ await until(async()=>evaluate(`(() => {const t=window.theia;return !!t?.container && t['@theia/core/lib/common/nls'].nls.locale==='en' && t.container.get(t['@theia/core/lib/browser/frontend-application-state'].FrontendApplicationStateService).state==='ready';})()`),'English workbench ready before closing');
  await fs.unlink(request);
  await command('ccs.exit');
  await until(async()=> (await read(path.join(storage,'last-run.json')))?.state==='closed','final close');
@@ -288,7 +287,7 @@ try{
  await record({step:'recovery-after-companion-termination',...current});
  await command('uoohyo.ccstudio-loc-ko.disable');
  await until(async()=> (await read(path.join(storage,'last-run.json')))?.state==='disabled','disable before uninstall');
- await until(async()=>evaluate(`(() => {const t=window.theia;return !!t?.container && t.container.get(t['@theia/core/lib/browser/frontend-application-state'].FrontendApplicationStateService).state==='ready';})()`),'English workbench ready before uninstall');
+ await until(async()=>evaluate(`(() => {const t=window.theia;return !!t?.container && t['@theia/core/lib/common/nls'].nls.locale==='en' && t.container.get(t['@theia/core/lib/browser/frontend-application-state'].FrontendApplicationStateService).state==='ready';})()`),'English workbench ready before uninstall');
  const removed=await inspect('Runtime.evaluate',{expression:`(async () => {const t=window.theia,m=t.container.get(t['@theia/vsx-registry/lib/browser/vsx-extensions-model'].VSXExtensionsModel);await m.updateInstalled();const e=m.getExtension('uoohyo.ccstudio-loc-ko');if(!e)throw Error('Installed Korean extension is missing from the model');await e.uninstall();return true;})()`,awaitPromise:true,returnByValue:true});
  assert(!removed.exceptionDetails,JSON.stringify(removed.exceptionDetails));
  await evaluate(`(() => {const t=window.theia;void t.container.get(t['@theia/core/lib/common/command'].CommandRegistry).executeCommand('view.reload');return true;})()`);

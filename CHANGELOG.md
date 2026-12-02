@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.3 - 2026-12-02
+
+- Support macOS arm64 and Linux x64 companion startup with platform-specific installation hashes, bundled runtimes, profile storage, and process locks.
+- Wait for bootstrap completion before shutting down CCS to preserve the detached launcher on Unix systems.
+- Allow up to one minute for normal CCS shutdown and five minutes for startup on slower machines while retaining short timeouts after translation is active.
+- Run runtime regression tests on Windows, macOS, and Linux, and verify upgrade and native tooltip behavior.
+
 ## 0.1.2 - 2026-12-01
 
 - Translate delayed dialog titles, restored view captions, and contextual project commands while preserving user values and command handlers.
