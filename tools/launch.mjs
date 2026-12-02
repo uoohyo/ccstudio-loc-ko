@@ -34,7 +34,7 @@ const profile = path.resolve(values.profile || paths.storage);
 if (values['wait-pid']) {
     const pid = Number(values['wait-pid']);
     if (!Number.isInteger(pid) || pid < 1) throw new Error('Invalid process ID');
-    for (let i = 0; i < 16 && alive(pid); i++) await pause(500);
+    for (let i = 0; i < 120 && alive(pid); i++) await pause(500);
     if (alive(pid)) throw new Error('CCStudio is still open. Close it normally, then start CCS normally again.');
     await pause(1000);
 }

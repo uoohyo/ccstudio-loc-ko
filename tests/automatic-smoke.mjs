@@ -288,7 +288,8 @@ try{
  await record({step:'recovery-after-companion-termination',...current});
  await command('uoohyo.ccstudio-loc-ko.disable');
  await until(async()=> (await read(path.join(storage,'last-run.json')))?.state==='disabled','disable before uninstall');
- const removed=await inspect('Runtime.evaluate',{expression:`(() => {const t=window.theia;return t.container.get(t['@theia/vsx-registry/lib/browser/vsx-extensions-model'].VSXExtensionsModel).getExtension('uoohyo.ccstudio-loc-ko').uninstall().then(()=>true);})()`,awaitPromise:true,returnByValue:true});
+ await until(async()=>evaluate(`(() => {const t=window.theia;return !!t?.container && t.container.get(t['@theia/core/lib/browser/frontend-application-state'].FrontendApplicationStateService).state==='ready';})()`),'English workbench ready before uninstall');
+ const removed=await inspect('Runtime.evaluate',{expression:`(async () => {const t=window.theia,m=t.container.get(t['@theia/vsx-registry/lib/browser/vsx-extensions-model'].VSXExtensionsModel);await m.updateInstalled();const e=m.getExtension('uoohyo.ccstudio-loc-ko');if(!e)throw Error('Installed Korean extension is missing from the model');await e.uninstall();return true;})()`,awaitPromise:true,returnByValue:true});
  assert(!removed.exceptionDetails,JSON.stringify(removed.exceptionDetails));
  await evaluate(`(() => {const t=window.theia;void t.container.get(t['@theia/core/lib/common/command'].CommandRegistry).executeCommand('view.reload');return true;})()`);
  await until(async()=> {const o=await read(observed);return o && !o.version;},'extension removed after reload');
