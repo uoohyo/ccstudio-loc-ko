@@ -4,11 +4,11 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 const { spawn } = require('node:child_process');
 const { randomUUID } = require('node:crypto');
-const { findInstallation, verifyInstallation, prepare } = require('./tools/bootstrap.cjs');
+const { findInstallation, installationPaths, verifyInstallation, prepare } = require('./tools/bootstrap.cjs');
 const sessions = require('./tools/session.cjs');
 
 exports.activate = async context => {
-    if (process.platform !== 'win32' || !/^(CCStudio IDE|Code Composer Studio)$/i.test(vscode.env.appName)) return;
+    if (!['win32', 'darwin', 'linux'].includes(process.platform) || !/^(CCStudio IDE|Code Composer Studio)$/i.test(vscode.env.appName)) return;
     const pkg = context.extension.packageJSON;
     const owner = sessions.identity(pkg);
     const localization = pkg.contributes.localizations[0];
@@ -19,7 +19,7 @@ exports.activate = async context => {
     const configDir = process.env.THEIA_CONFIG_DIR || (path.basename(globalStorage) === 'globalStorage' ? path.dirname(globalStorage) : undefined);
     const cacheRoot = process.env.THEIA_CACHE_ROOT_DIR || (configDir && path.dirname(configDir));
     if (!configDir || !cacheRoot) { output.appendLine('CCStudio configuration directory is unavailable.'); return; }
-    const { root, storage, guard, cacheGuard } = sessions.locations(process.env.LOCALAPPDATA || globalStorage, pkg, configDir, cacheRoot);
+    const { root, storage, guard, cacheGuard } = sessions.locations(process.env.LOCALAPPDATA, pkg, configDir, cacheRoot);
     const filename = path.join(storage, 'bootstrap.json');
     const parentPid = Number(process.env.THEIA_PARENT_PID);
     const active = await sessions.liveSession(guard);
@@ -44,9 +44,8 @@ exports.activate = async context => {
         checkConflicts();
         const ccs = await findInstallation(vscode.env.appRoot, process.execPath);
         const lock = await sessions.readJson(path.join(context.extensionPath, 'sources.lock.json'));
-        await verifyInstallation(ccs, lock.appAsarSha256);
-        const node = path.resolve(path.dirname(ccs), '..', 'tools', 'node', 'node.exe');
-        await fs.access(node);
+        await verifyInstallation(ccs, lock);
+        const { node } = await installationPaths(ccs);
         return { owner, locale, revision: randomUUID(), enabled: true, extensionRoot: context.extensionPath,
             ccs, node, workspace: workspace(), profile: storage, configDir, cacheRoot, guard };
     }
@@ -74,10 +73,16 @@ exports.activate = async context => {
             // A cancelled Save All must not leave a waiting launcher behind.
             if (!await vscode.workspace.saveAll()) return;
             const config = await sessions.readJson(filename);
-            const child = spawn(config.node, [path.join(context.extensionPath, 'tools', 'bootstrap.cjs'), filename, String(parentPid)],
-                { detached: true, stdio: 'ignore', windowsHide: true });
-            await new Promise((resolve, reject) => { child.once('spawn', resolve); child.once('error', reject); });
-            child.unref();
+            const log = await fs.open(path.join(storage, 'last-run.log'), 'a');
+            try {
+                const child = spawn(config.node, [path.join(context.extensionPath, 'tools', 'bootstrap.cjs'), filename, String(parentPid)],
+                    { detached: true, stdio: ['ignore', log.fd, log.fd], windowsHide: true });
+                // Unix CCS shutdown kills descendants; let bootstrap exit and reparent the launcher first.
+                await new Promise((resolve, reject) => {
+                    child.once('error', reject);
+                    child.once('exit', code => code === 0 ? resolve() : reject(new Error(`Companion startup failed; see ${path.join(storage, 'last-run.log')}.`)));
+                });
+            } finally { await log.close(); }
             await vscode.commands.executeCommand('ccs.exit');
         } finally { restarting = false; }
     }

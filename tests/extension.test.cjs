@@ -7,19 +7,20 @@ const { EventEmitter } = require('node:events');
 const source = fs.readFileSync(path.join(__dirname, '../extension.cjs'), 'utf8');
 const ui = require('../translations/extension-ui.json');
 
-async function fixture({ language = 'en', previousLanguage, managed = false, automatic = false, disabled = false, deferred = false, apply = false, pendingPrompt = false, mismatch = false, omitConfigEnv = false, orphaned = false, foreign = false, duplicate = false, prepareError = false, prepareDeferred = false, emptyWindow = false, saveCancelled = false, appName = 'CCStudio IDE', platform = 'win32', initializing = false, pendingLocale, survivingCcs = false } = {}) {
+async function fixture({ language = 'en', previousLanguage, managed = false, automatic = false, disabled = false, deferred = false, apply = false, pendingPrompt = false, mismatch = false, omitConfigEnv = false, orphaned = false, foreign = false, duplicate = false, prepareError = false, prepareDeferred = false, emptyWindow = false, saveCancelled = false, appName = 'CCStudio IDE', platform = 'win32', initializing = false, pendingLocale, survivingCcs = false, bootstrapCode = 0, bootstrapDeferred = false } = {}) {
+    const hostPath = value => platform === 'win32' ? value : value.replace(/^C:/, '').replace(/\\/g, '/');
     const state = new Map(deferred ? [['setupOffered', true]] : []);
     if (previousLanguage) state.set('displayLanguage', previousLanguage);
     const calls = [], commands = new Map(), errors = [];
-    let config = managed || automatic || disabled ? { enabled: !disabled && (managed || automatic), node: 'C:\\ccs\\node.exe', configDir: 'C:\\profile\\config', ...(pendingLocale ? { pendingLocale } : {}) } : undefined;
-    let releasePrepare;
-    const context = { subscriptions: [], extensionPath: 'C:\\extensions\\pack', extension: { id: 'example.test-pack', packageJSON: { publisher: 'example', name: 'test-pack', displayName: 'Test', contributes: { localizations: [{ languageId: 'ko', translations: [{id:'vscode'}] }] } } },
-        globalStorageUri: { fsPath: 'C:\\profile\\config\\globalStorage\\test-pack' }, globalState: { get: k => state.get(k), update: async (k, v) => state.set(k, v) } };
-    const session = (managed || foreign || survivingCcs) && !orphaned ? {owner:foreign ? 'other.pack' : 'example.test-pack', token:'test-token', requestedLocale: initializing ? 'ko' : null, ccsPid:123, launcherPid:456,profile:'C:\\active-profile', ...(survivingCcs ? {orphaned:true} : {})} : undefined;
+    let config = managed || automatic || disabled ? { enabled: !disabled && (managed || automatic), node: hostPath('C:\\ccs\\node.exe'), configDir: hostPath('C:\\profile\\config'), ...(pendingLocale ? { pendingLocale } : {}) } : undefined;
+    let releasePrepare, releaseBootstrap;
+    const context = { subscriptions: [], extensionPath: hostPath('C:\\extensions\\pack'), extension: { id: 'example.test-pack', packageJSON: { publisher: 'example', name: 'test-pack', displayName: 'Test', contributes: { localizations: [{ languageId: 'ko', translations: [{id:'vscode'}] }] } } },
+        globalStorageUri: { fsPath: hostPath('C:\\profile\\config\\globalStorage\\test-pack') }, globalState: { get: k => state.get(k), update: async (k, v) => state.set(k, v) } };
+    const session = (managed || foreign || survivingCcs) && !orphaned ? {owner:foreign ? 'other.pack' : 'example.test-pack', token:'test-token', requestedLocale: initializing ? 'ko' : null, ccsPid:123, launcherPid:456,profile:hostPath('C:\\active-profile'), ...(survivingCcs ? {orphaned:true} : {})} : undefined;
     const vscode = {
         extensions: { all: duplicate ? [{id:'duplicate.pack',packageJSON:{contributes:{localizations:[{languageId:'ko',translations:[{id:'vscode'}]}]}}}] : [] },
-        env: { language, appName, appRoot: 'C:\\ccs\\resources\\app.asar' },
-        workspace: { saveAll: async () => !saveCancelled, workspaceFile: emptyWindow ? undefined : { fsPath: 'C:\\projects\\my project.code-workspace' } },
+        env: { language, appName, appRoot: hostPath('C:\\ccs\\resources\\app.asar') },
+        workspace: { saveAll: async () => !saveCancelled, workspaceFile: emptyWindow ? undefined : { fsPath: hostPath('C:\\projects\\my project.code-workspace') } },
         window: {
             createOutputChannel: () => ({ appendLine: () => {}, dispose: () => {} }),
             showInformationMessage: async (message, ...actions) => { calls.push(['message', message]); if (pendingPrompt) return new Promise(() => {}); return apply ? actions[0] : undefined; },
@@ -31,32 +32,33 @@ async function fixture({ language = 'en', previousLanguage, managed = false, aut
         }
     };
     const modules = {
-        vscode, './translations/extension-ui.json': ui, 'node:path': path.win32, 'node:util': require('node:util'), 'node:crypto': require('node:crypto'),
+        vscode, './translations/extension-ui.json': ui, 'node:path': platform === 'win32' ? path.win32 : path.posix, 'node:util': require('node:util'), 'node:crypto': require('node:crypto'),
         'node:fs/promises': { readFile: async filename => { if (filename.endsWith('bootstrap.json') && !config) { const error = new Error('Not configured'); error.code = 'ENOENT'; throw error; } return filename.endsWith('.launcher.lock') ? '456' : JSON.stringify(filename.endsWith('sources.lock.json') ? { appAsarSha256: 'expected' } : config); },
-            access: async () => {}, rm: async file => calls.push(['remove', file]), writeFile: async (file, value) => { if (file.endsWith('bootstrap.json')) config = JSON.parse(value); else calls.push([file.endsWith('language-request.json') ? 'language-request' : 'restart-request', file, JSON.parse(value)]); } },
+            open: async () => ({fd:99, close:async()=>{}}), access: async () => {}, rm: async file => calls.push(['remove', file]), writeFile: async (file, value) => { if (file.endsWith('bootstrap.json')) config = JSON.parse(value); else calls.push([file.endsWith('language-request.json') ? 'language-request' : 'restart-request', file, JSON.parse(value)]); } },
         'node:child_process': {
-            spawn: (_exe, args) => { calls.push(['spawn', args]); const child = new EventEmitter(); child.unref = () => {}; queueMicrotask(() => child.emit('spawn')); return child; },
+            spawn: (_exe, args) => { calls.push(['spawn', args]); const child = new EventEmitter(); child.unref = () => {}; releaseBootstrap = () => child.emit('exit', bootstrapCode); queueMicrotask(() => { child.emit('spawn'); if (!bootstrapDeferred) releaseBootstrap(); }); return child; },
             execFile: () => { throw Error('Extension must not create a shortcut'); }
         },
         './tools/session.cjs': {
             ...require('../tools/session.cjs'),
-            locations: () => ({root:'C:\\state',storage:'C:\\state\\profile\\example.test-pack',guard:'C:\\state\\guard.json'}),
+            locations: () => ({root:hostPath('C:\\state'),storage:hostPath('C:\\state\\profile\\example.test-pack'),guard:hostPath('C:\\state\\guard.json')}),
             liveSession: async () => session, legacySession: async () => undefined,
             readJson: async filename => filename.endsWith('sources.lock.json') ? {appAsarSha256:'expected'} : filename.includes('profile') && filename.endsWith('bootstrap.json') ? config : undefined,
             writeJson: async (file, value) => { if (file.endsWith('bootstrap.json')) config = value; else calls.push([file.endsWith('language-request.json') ? 'language-request' : file.endsWith('restart-request.json') ? 'restart-request' : 'heartbeat', file, value]); }
         },
         './tools/bootstrap.cjs': {
-            findInstallation: async () => 'C:\\ti\\ccs\\theia\\ccstudio.exe',
+            findInstallation: async () => hostPath('C:\\ti\\ccs\\theia\\ccstudio.exe'),
+            installationPaths: async () => ({ node: hostPath('C:\\ti\\ccs\\tools\\node\\' + (platform === 'win32' ? 'node.exe' : 'node')) }),
             verifyInstallation: async () => { if (mismatch) throw Error('Unsupported version'); },
             prepare: async (_storage, value) => { if (prepareDeferred && !releasePrepare && calls.some(call => call[0] === 'message')) await new Promise(resolve => { releasePrepare = resolve; }); if (prepareError) throw Error('Storage unavailable'); config = value; calls.push(['prepare', value]); }
         }
     };
     const exports = {};
     vm.runInNewContext(source, { exports, setInterval:()=>0, clearInterval:()=>{}, require: name => { assert(name in modules, name); return modules[name]; },
-        process: { kill: pid => { assert.equal(pid, 456); if (orphaned) { const error = new Error('Process exited'); error.code = 'ESRCH'; throw error; } }, platform, execPath: 'C:\\ccs\\node.exe', env: { LOCALAPPDATA: 'C:\\local', ...(omitConfigEnv ? {} : {THEIA_CONFIG_DIR: 'C:\\profile\\config'}), THEIA_PARENT_PID: '123', ...((managed || foreign) ? { CCSTUDIO_LOC_MANAGED: '1', CCSTUDIO_LOC_OWNER:foreign?'other.pack':'example.test-pack',CCSTUDIO_LOC_SESSION:'test-token' } : {}) } } });
+        process: { kill: pid => { assert.equal(pid, 456); if (orphaned) { const error = new Error('Process exited'); error.code = 'ESRCH'; throw error; } }, platform, execPath: hostPath('C:\\ccs\\node.exe'), env: { LOCALAPPDATA: hostPath('C:\\local'), ...(omitConfigEnv ? {} : {THEIA_CONFIG_DIR: hostPath('C:\\profile\\config')}), THEIA_PARENT_PID: '123', ...((managed || foreign) ? { CCSTUDIO_LOC_MANAGED: '1', CCSTUDIO_LOC_OWNER:foreign?'other.pack':'example.test-pack',CCSTUDIO_LOC_SESSION:'test-token' } : {}) } } });
     await exports.activate(context);
     await new Promise(resolve => setImmediate(resolve));
-    return { state, calls, commands, errors, config: () => config, releasePrepare: () => releasePrepare() };
+    return { state, calls, commands, errors, config: () => config, releasePrepare: () => releasePrepare(), releaseBootstrap: () => releaseBootstrap() };
 }
 
 test('accepting setup preserves the workspace and starts the companion before closing CCS', async () => {
@@ -293,7 +295,7 @@ test('non-CCS hosts cannot register handlers, write setup, or launch companions'
         assert.equal(f.commands.size,0);
         assert.deepEqual(f.calls,[]);
     }
-    const f=await fixture({platform:'linux',apply:true});
+    const f=await fixture({platform:'freebsd',apply:true});
     assert.equal(f.commands.size,0);
     assert.deepEqual(f.calls,[]);
 });
@@ -310,4 +312,33 @@ test('setup in an empty window does not create a workspace or shortcut', async (
     assert.equal(f.config().shortcutName,undefined);
     assert.equal(f.config().configDir,'C:\\profile\\config');
     assert(f.calls.some(call=>call[0]==='spawn'));
+});
+
+
+test('macOS and Linux activation use the bundled runtime and preserve POSIX profile paths', async () => {
+    for (const platform of ['darwin', 'linux']) {
+        const f = await fixture({platform, apply:true, omitConfigEnv:true});
+        assert.deepEqual(f.errors, []);
+        assert.equal(f.config().node, '/ti/ccs/tools/node/node');
+        assert.equal(f.config().configDir, '/profile/config');
+        assert.equal(f.config().workspace, '/projects/my project.code-workspace');
+        assert(f.calls.some(call => call[0] === 'spawn'));
+        assert(f.calls.some(call => call[0] === 'execute' && call[1] === 'ccs.exit'));
+    }
+});
+
+
+test('CCS stays open until bootstrap exits successfully and reparents the launcher', async () => {
+    const f = await fixture({apply:true, bootstrapDeferred:true});
+    assert(f.calls.some(call => call[0] === 'spawn'));
+    assert(!f.calls.some(call => call[0] === 'execute'));
+    f.releaseBootstrap();
+    await new Promise(resolve => setImmediate(resolve));
+    assert(f.calls.some(call => call[0] === 'execute' && call[1] === 'ccs.exit'));
+});
+
+test('bootstrap failure keeps CCS open and reports the startup log', async () => {
+    const f = await fixture({apply:true, bootstrapCode:1});
+    assert(!f.calls.some(call => call[0] === 'execute'));
+    assert(f.errors.some(message => message.includes('last-run.log')));
 });

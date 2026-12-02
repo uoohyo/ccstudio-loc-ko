@@ -1,9 +1,9 @@
 {
   "name": "ccstudio-loc-ko",
   "displayName": "Korean Language Pack for CCStudio IDE",
-  "description": "Community language pack for CCStudio IDE with an optional Windows companion launcher.",
+  "description": "Community language pack for CCStudio IDE with an optional Windows, macOS and Linux companion launcher.",
   "publisher": "uoohyo",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "icon": "imgs/icon.png",
   "license": "SEE LICENSE IN LICENSE",
   "repository": {

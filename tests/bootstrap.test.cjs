@@ -5,7 +5,8 @@ const os = require('node:os');
 const path = require('node:path');
 const { createHash } = require('node:crypto');
 const { spawnSync } = require('node:child_process');
-const { findInstallation, verifyInstallation, prepare } = require('../tools/bootstrap.cjs');
+const { findInstallation, installationPaths, verifyInstallation, prepare } = require('../tools/bootstrap.cjs');
+const { ensureDirectory } = require('../tools/session.cjs');
 
 test('bootstrap loads from a Unicode extension directory', async t => {
     const root = await fs.mkdtemp(path.join(os.tmpdir(), 'ccs-loc-bootstrap-'));
@@ -44,4 +45,33 @@ test('bootstrap data preserves paths as data and requires an explicit profile', 
     await prepare(storage, config);
     assert.deepEqual(JSON.parse(await fs.readFile(path.join(storage, 'bootstrap.json'), 'utf8')), config);
     await assert.rejects(prepare(storage, { ...config, configDir: undefined }), /unavailable/);
+});
+
+test('detects Windows, Linux and macOS layouts from app roots and backend executables', async t => {
+    const root = await fs.mkdtemp(path.join(os.tmpdir(), 'ccs-layout-'));
+    t.after(() => fs.rm(root, { recursive: true, force: true }));
+    for (const [name, executable, archive, node] of [
+        ['Windows', 'theia/ccstudio.exe', 'theia/resources/app.asar', 'tools/node/node.exe'],
+        ['Linux', 'theia/ccstudio', 'theia/resources/app.asar', 'tools/node/node'],
+        ['Linux bin', 'theia/ccstudio', 'theia/resources/app.asar', 'tools/node/bin/node'],
+        ['macOS', 'Code Composer Studio.app/Contents/MacOS/Code Composer Studio', 'Code Composer Studio.app/Contents/Resources/app.asar', 'tools/node/node'],
+    ]) {
+        const directory = path.join(root, name, '한글 CCS');
+        const exe = path.join(directory, executable);
+        const asar = path.join(directory, archive);
+        const runtime = path.join(directory, node);
+        for (const file of [exe, asar, runtime]) {
+            await ensureDirectory(path.dirname(file));
+            await fs.writeFile(file, 'fixture');
+        }
+        assert.equal(await findInstallation(asar), exe);
+        assert.equal(await findInstallation(undefined, runtime), exe);
+        assert.deepEqual(await installationPaths(exe), { archive: asar, node: runtime });
+        const digest = createHash('sha256').update('fixture').digest('hex');
+        const lock = { appAsarSha256: 'windows-only', appAsarSha256ByPlatform: { [`${process.platform}-${process.arch}`]: digest } };
+        await verifyInstallation(exe, lock);
+        await assert.rejects(verifyInstallation(exe, { ...lock, appAsarSha256ByPlatform: {} }), /not been validated/);
+        await fs.writeFile(asar, 'changed');
+        await assert.rejects(verifyInstallation(exe, lock), /not been validated/);
+    }
 });

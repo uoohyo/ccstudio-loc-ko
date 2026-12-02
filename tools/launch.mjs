@@ -2,14 +2,13 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawn } from 'node:child_process';
-import { createHash } from 'node:crypto';
-import { createReadStream } from 'node:fs';
 import { parseArgs } from 'node:util';
 import { applyOverlay, prepareLocale } from './overlay.mjs';
 import { CdpPipe } from './pipe.mjs';
 import { translateStaticUi } from './static-ui.mjs';
 import sessionState from './session.cjs';
 import { randomUUID } from 'node:crypto';
+import bootstrap from './bootstrap.cjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const { values } = parseArgs({ options: {
@@ -18,22 +17,20 @@ const { values } = parseArgs({ options: {
 } });
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
 const { alive, readJson, writeJson } = sessionState;
-if (process.platform !== 'win32') throw new Error('The companion is validated on Windows only.');
-if (!values.ccs) throw new Error('Specify --ccs C:\\ti\\ccs2110\\ccs\\theia\\ccstudio.exe');
+if (!values.ccs) throw new Error('Specify --ccs with the CCStudio executable path.');
 const exe = path.resolve(values.ccs);
 const lock = JSON.parse(await fs.readFile(path.join(root, 'sources.lock.json'), 'utf8'));
-const hash = createHash('sha256');
-for await (const chunk of createReadStream(path.join(path.dirname(exe), 'resources', 'app.asar'))) hash.update(chunk);
-if (hash.digest('hex') !== lock.appAsarSha256) throw new Error('CCStudio does not match the validated baseline; start it normally to use the standard language pack.');
+await bootstrap.verifyInstallation(exe, lock);
 const pkg = JSON.parse(await fs.readFile(path.join(root, 'package.json'), 'utf8'));
 const catalog = JSON.parse(await fs.readFile(path.join(root, 'translations', 'ccs-overlay.json'), 'utf8'));
 if (catalog.locale !== pkg.contributes.localizations[0].languageId) throw new Error('Language mismatch.');
 const owner = sessionState.identity(pkg);
-const profile = path.resolve(values.profile || path.join(process.env.LOCALAPPDATA, 'CCStudioLanguagePack', owner));
 const workspace = values.workspace && path.resolve(values.workspace);
 if (!values['cache-root'] || !values['config-dir']) throw new Error('The existing CCS configuration and cache directories are required.');
 const cache = path.resolve(values['cache-root']);
 const config = path.resolve(values['config-dir']);
+const paths = sessionState.locations(process.env.LOCALAPPDATA, pkg, config, cache);
+const profile = path.resolve(values.profile || paths.storage);
 if (values['wait-pid']) {
     const pid = Number(values['wait-pid']);
     if (!Number.isInteger(pid) || pid < 1) throw new Error('Invalid process ID');
@@ -42,7 +39,6 @@ if (values['wait-pid']) {
     await pause(1000);
 }
 await sessionState.ensureDirectory(profile);
-const paths = sessionState.locations(process.env.LOCALAPPDATA, pkg, config, cache);
 if (await sessionState.legacySession(paths.root, config)) throw new Error('Close the older companion session first.');
 const guard = paths.guard;
 const token = randomUUID();
@@ -181,7 +177,7 @@ try {
             }
         }
         let targets;
-        try { targets = (await pipe.call('Target.getTargets')).targetInfos; }
+        try { targets = (await pipe.call('Target.getTargets', {}, undefined, applied ? 15000 : Math.max(15000, deadline - Date.now()))).targetInfos; }
         catch (error) { if (stopping || pipe.closed) break; throw error; }
         const pages = targets.filter(t => t.type === 'page' && t.url.includes('/app.asar/lib/frontend/index.html'));
         if (pendingRestart && pages.length > 1) {

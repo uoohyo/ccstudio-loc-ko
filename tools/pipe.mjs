@@ -30,14 +30,14 @@ export class CdpPipe {
         output.on('error', error => this.close(error));
     }
 
-    call(method, params = {}, sessionId) {
+    call(method, params = {}, sessionId, timeout = 15000) {
         if (this.closed) return Promise.reject(this.closed);
         return new Promise((resolve, reject) => {
             const id = ++this.next;
             const timer = setTimeout(() => {
                 this.pending.delete(id);
                 reject(new Error(`CCStudio request timed out: ${method}`));
-            }, 15000);
+            }, timeout);
             this.pending.set(id, { resolve, reject, timer });
             this.output.write(JSON.stringify({ id, method, params, ...(sessionId ? { sessionId } : {}) }) + '\0');
         });

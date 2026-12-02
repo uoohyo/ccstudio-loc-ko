@@ -207,3 +207,12 @@ test('legacy detection returns only a live matching profile', async t => {
     await fs.unlink(path.join(active, '.launcher.lock'));
     assert.equal(await session.legacySession(root, configDir), undefined);
 });
+
+
+test('launcher and extension share profile paths without LOCALAPPDATA', async t => {
+    const base = await temporary(t);
+    const config = path.join(base, '설정');
+    const pkg = { publisher: 'example', name: 'pack' };
+    assert.deepEqual(session.locations(undefined, pkg, config, base),
+        session.locations(path.join(config, 'globalStorage'), pkg, config, base));
+});

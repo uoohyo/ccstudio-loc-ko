@@ -9,16 +9,18 @@ import sessionState from '../tools/session.cjs';
 import { isolatedMcpSettings } from './profile-settings.mjs';
 
 const [exe, vsix, profile, otherVsix, portMode, previousVsix] = process.argv.slice(2);
+const expectedVersion = JSON.parse(await fs.readFile(new URL('../package.json', import.meta.url), 'utf8')).version;
+let previousVersion;
 assert(!portMode || portMode === 'default-mcp-ports', 'Unknown MCP port mode');
-assert.equal(process.platform, 'win32');
-assert(exe && vsix && profile, 'Usage: node tests/automatic-smoke.mjs <ccstudio.exe> <vsix> <new-profile>');
+assert(exe && vsix && profile, 'Usage: node tests/automatic-smoke.mjs <ccstudio-executable> <vsix> <new-profile>');
 await fs.mkdir(profile); // A fresh profile prevents access to an existing user workspace.
 const config = path.join(profile, 'config');
 const driver = path.join(config, 'plugins', 'localization-test-driver');
 const request = path.join(profile, 'request.json');
 const observed = path.join(profile, 'observed.json');
 const consumed = path.join(profile, 'consumed.txt');
-const storage = sessionState.locations(path.join(profile,'localapp'), {publisher:'uoohyo',name:'ccstudio-loc-ko'}, config, profile).storage;
+const localApp = process.platform === 'win32' ? path.join(profile, 'localapp') : undefined;
+const storage = sessionState.locations(localApp, {publisher:'uoohyo',name:'ccstudio-loc-ko'}, config, profile).storage;
 const bridge = fileURLToPath(new URL('./inspection-bridge.cjs',import.meta.url));
 await sessionState.ensureDirectory(driver);
 await fs.mkdir(path.join(profile, 'workspace'));
@@ -33,7 +35,7 @@ await fs.writeFile(path.join(driver, 'index.cjs'), `const v=require('vscode'),fs
 exports.activate=context=>{process.env.NODE_OPTIONS='--require='+JSON.stringify(${JSON.stringify(bridge)});process.env.CCSTUDIO_LOC_TEST_PROFILE=${JSON.stringify(profile)};let last=fs.existsSync(${JSON.stringify(consumed)})?Number(fs.readFileSync(${JSON.stringify(consumed)},'utf8')):undefined;
 const timer=setInterval(async()=>{try{
 const target=v.extensions.getExtension('uoohyo.ccstudio-loc-ko');
-fs.writeFileSync(${JSON.stringify(observed)},JSON.stringify({pid:process.pid,managed:process.env.CCSTUDIO_LOC_MANAGED==='1',active:target?.isActive,version:target?.packageJSON.version,otherActive:v.extensions.getExtension('example.ccstudio-loc-fr')?.isActive,dirtyTestContent:v.workspace.textDocuments.some(d=>d.isDirty&&d.getText()==='CCStudio localization cancellation test'),token:process.env.CCSTUDIO_LOC_SESSION,language:v.env.language,owner:process.env.CCSTUDIO_LOC_OWNER,appName:v.env.appName,appRoot:v.env.appRoot,configDir:process.env.THEIA_CONFIG_DIR,localApp:process.env.LOCALAPPDATA,parentPid:process.env.THEIA_PARENT_PID,globalStorage:context.globalStorageUri.fsPath,executable:process.execPath,electron:process.versions.electron,archiveExists:fs.existsSync('C:\\ti\\ccs2110\\ccs\\theia\\resources\\app.asar'),workspace:v.workspace.workspaceFolders?.[0]?.uri.fsPath}));
+fs.writeFileSync(${JSON.stringify(observed)},JSON.stringify({pid:process.pid,managed:process.env.CCSTUDIO_LOC_MANAGED==='1',active:target?.isActive,version:target?.packageJSON.version,otherActive:v.extensions.getExtension('example.ccstudio-loc-fr')?.isActive,dirtyTestContent:v.workspace.textDocuments.some(d=>d.isDirty&&d.getText()==='CCStudio localization cancellation test'),token:process.env.CCSTUDIO_LOC_SESSION,language:v.env.language,owner:process.env.CCSTUDIO_LOC_OWNER,appName:v.env.appName,appRoot:v.env.appRoot,configDir:process.env.THEIA_CONFIG_DIR,localApp:process.env.LOCALAPPDATA,parentPid:process.env.THEIA_PARENT_PID,globalStorage:context.globalStorageUri.fsPath,executable:process.execPath,cwd:process.cwd(),electron:process.versions.electron,workspace:v.workspace.workspaceFolders?.[0]?.uri.fsPath}));
 if(!fs.existsSync(${JSON.stringify(request)}))return;
 const r=JSON.parse(fs.readFileSync(${JSON.stringify(request)},'utf8'));
 if(r.id===last)return;last=r.id;fs.writeFileSync(${JSON.stringify(consumed)},String(last));
@@ -43,20 +45,22 @@ if(!['uoohyo.ccstudio-loc-ko.enable','uoohyo.ccstudio-loc-ko.disable','ccs.relau
 await v.commands.executeCommand(r.command);
 }catch(e){fs.writeFileSync(${JSON.stringify(path.join(profile,'driver-error.txt'))},String(e.stack));}},500);
 context.subscriptions.push({dispose:()=>clearInterval(timer)});};`);
-const env={...process.env,THEIA_CONFIG_DIR:config,THEIA_CACHE_ROOT_DIR:profile,LOCALAPPDATA:path.join(profile,'localapp')};
+const env={...process.env,THEIA_CONFIG_DIR:config,THEIA_CACHE_ROOT_DIR:profile,THEIA_PLUGINS:`local-dir:${path.dirname(driver)}`};
+if (localApp) env.LOCALAPPDATA = localApp; else delete env.LOCALAPPDATA;
 delete env.CCSTUDIO_LOC_OWNER; delete env.CCSTUDIO_LOC_SESSION; delete env.CCSTUDIO_LOC_MANAGED; delete env.CCSTUDIO_LOC_ROOT; delete env.THEIA_PARENT_PID; delete env.ELECTRON_RUN_AS_NODE;
 const pause=ms=>new Promise(r=>setTimeout(r,ms));
 async function read(file){try{return JSON.parse(await fs.readFile(file,'utf8'));}catch(e){if(e.code==='ENOENT'||e instanceof SyntaxError)return;throw e;}}
 async function until(fn,label){for(let i=0;i<150;i++){const result=await fn();if(result)return result;await pause(1000);}throw Error('Timed out: '+label);}
-function start(inspect=false){return spawn(exe,[...(inspect?['--remote-debugging-pipe']:[]),`--electronUserData=${path.join(profile,'electron')}`,path.join(profile,'workspace')],{env,stdio:inspect?['ignore','ignore','ignore','pipe','pipe']:'ignore'});}
+function start(inspect=false){return spawn(exe,[...(inspect?['--remote-debugging-pipe']:[]),`--electronUserData=${path.join(profile,'electron')}`,path.join(profile,'workspace')],{env,stdio:inspect?['ignore','ignore','inherit','pipe','pipe']:['ignore','ignore','inherit']});}
 let id=0;
 async function command(command){await fs.writeFile(request,JSON.stringify({id:++id,command}));}
 async function ready(previous,wantedOwner='uoohyo.ccstudio-loc-ko'){
  const [publisher,name]=wantedOwner.split('.');
- const locations=sessionState.locations(path.join(profile,'localapp'),{publisher,name},config,profile);
+ const locations=sessionState.locations(localApp,{publisher,name},config,profile);
  return until(async()=>{const s=await read(path.join(locations.storage,'last-run.json'));const o=await read(observed);const g=await read(locations.guard);return s?.state==='applied'&&s.ccsPid!==previous&&g?.ccsPid===s.ccsPid&&g.owner===wantedOwner&&g.backendPid===Number(o?.parentPid)&&g.token===o?.token&&o?.managed&&(wantedOwner==='uoohyo.ccstudio-loc-ko'?o.active:o.otherActive)&&s;},'managed translated session '+wantedOwner);
 }
 async function mcpPorts() {
+ if (process.platform !== 'win32') return [];
  const script = `$ErrorActionPreference='Stop'; ConvertTo-Json -Compress -InputObject @(Get-NetTCPConnection -State Listen | Where-Object {$_.LocalPort -in ${Object.values(mcpSettings).join(',')}} | Select-Object LocalAddress,LocalPort,OwningProcess)`;
  const {stdout} = await promisify(execFile)('powershell.exe',['-NoProfile','-Command',script],{windowsHide:true});
  return JSON.parse(stdout);
@@ -67,10 +71,11 @@ const pipe=new CdpPipe(initial.stdio[4],initial.stdio[3]);
 const evidence=[];
 async function record(entry) {
  if (entry.report) assert.deepEqual(entry.report.mismatches, [], 'Overlay source mismatch after '+entry.step);
- const ports = await until(async()=>{
+ // Fixed C2000 MCP ports belong to the Windows installation used by this test.
+ const ports = process.platform === 'win32' ? await until(async()=>{
   const rows=await mcpPorts(), o=await read(observed);
   return rows.length===2 && rows.every(row=>row.OwningProcess===o?.pid) && rows;
- },'MCP ownership after '+entry.step);
+ },'MCP ownership after '+entry.step) : undefined;
  const settings=await read(path.join(config,'settings.json'));
  for(const [key,value] of Object.entries(preservedSettings))assert.equal(settings[key],value,'User setting preserved: '+key);
  assert.equal(await fs.readFile(path.join(profile,'workspace','.vscode','extensions.json'),'utf8'),recommendations);
@@ -84,7 +89,7 @@ async function record(entry) {
 try{
  let session;
  await until(async()=>{
-  if(!session){const t=(await pipe.call('Target.getTargets')).targetInfos.find(x=>x.type==='page'&&x.url.includes('/app.asar/lib/frontend/index.html'));if(t)session=(await pipe.call('Target.attachToTarget',{targetId:t.targetId,flatten:true})).sessionId;}
+  if(!session){const t=(await pipe.call('Target.getTargets',{},undefined,120000)).targetInfos.find(x=>x.type==='page'&&x.url.includes('/app.asar/lib/frontend/index.html'));if(t)session=(await pipe.call('Target.attachToTarget',{targetId:t.targetId,flatten:true})).sessionId;}
   if(!session)return false;
   const r=await pipe.call('Runtime.evaluate',{expression:`!!window.theia?.container && !!window.theia.container.get(window.theia['@theia/core/lib/common/command'].CommandRegistry).getCommand('workbench.extensions.command.installFromVSIX')`,returnByValue:true},session);
   return r.result?.value;
@@ -93,7 +98,10 @@ try{
  if(previousVsix) {
   const old=await pipe.call('Runtime.evaluate',{expression:`window.theia.container.get(window.theia['@theia/core/lib/common/command'].CommandRegistry).executeCommand('workbench.extensions.command.installFromVSIX',{scheme:'file',authority:'',query:'',fragment:'',path:${JSON.stringify(decodeURIComponent(pathToFileURL(previousVsix).pathname))}}).then(()=>true)`,returnByValue:true,awaitPromise:true},session);
   assert(!old.exceptionDetails,JSON.stringify(old.exceptionDetails));
-  await until(async()=> (await read(observed))?.version==='0.1.1','prior extension installed');
+  previousVersion = await until(async()=> {
+   await pipe.call('Runtime.evaluate',{expression:`[...document.querySelectorAll('button')].find(b=>/No, I don.t trust|아니요/.test(b.innerText))?.click()`},session);
+   const version=(await read(observed))?.version;return version && version!==expectedVersion && version;
+  },'prior extension installed');
  }
  const installed=await pipe.call('Runtime.evaluate',{expression:`window.theia.container.get(window.theia['@theia/core/lib/common/command'].CommandRegistry).executeCommand('workbench.extensions.command.installFromVSIX',{scheme:'file',authority:'',query:'',fragment:'',path:${JSON.stringify(decodeURIComponent(pathToFileURL(vsix).pathname))}}).then(()=>true)`,returnByValue:true,awaitPromise:true},session);
  assert(!installed.exceptionDetails,JSON.stringify(installed.exceptionDetails));
@@ -104,7 +112,7 @@ try{
  await until(async()=> {
   await pipe.call('Runtime.evaluate',{expression:`[...document.querySelectorAll('button')].find(b=>/No, I don.t trust|아니요/.test(b.innerText))?.click()`},session);
   const seen=await read(observed);
-  return seen?.active && seen.version==='0.1.2';
+  return seen?.active && seen.version===expectedVersion;
  },'extension activation');
  console.log('Installed and activated',await read(observed));
  await until(async()=> {
@@ -119,7 +127,7 @@ try{
  assert.equal(clicked.result?.value,true,'Click the real setup notification button');
  await fs.writeFile(path.join(profile,'prompt-verification.json'),JSON.stringify({promptVisible:true,setupAbsentBeforeClick:true,ccsRunningBeforeClick:true,buttonClicked:true},null,2));
 
- if(previousVsix) evidence.push({step:'upgrade-0.1.1-to-0.1.2',previousCompanionEnabled:false,version:(await read(observed)).version});
+ if(previousVsix) evidence.push({step:`upgrade-${previousVersion}-to-${expectedVersion}`,previousCompanionEnabled:false,version:(await read(observed)).version});
  let current=await ready(); await record({step:'setup-button',...current});console.log('Setup button restart',current);
  let inspectId=0;
  async function inspect(method,params={}) {
@@ -139,8 +147,8 @@ try{
   await inspect('Page.bringToFront');
   await evaluate(`(() => {const t=window.theia;const c=t.container.get(t['@theia/core/lib/common/command'].CommandRegistry);void c.executeCommand(t['@theia/core/lib/browser/common-commands'].CommonCommands.CONFIGURE_DISPLAY_LANGUAGE.id);return true;})()`);
   await until(async()=> evaluate(`[...document.querySelectorAll('.quick-input-widget input')].some(e=>e.offsetParent!==null && e===document.activeElement)`),'native language picker');
-  await inspect('Input.dispatchKeyEvent',{type:'keyDown',key:'a',code:'KeyA',windowsVirtualKeyCode:65,modifiers:2});
-  await inspect('Input.dispatchKeyEvent',{type:'keyUp',key:'a',code:'KeyA',windowsVirtualKeyCode:65,modifiers:2});
+  await inspect('Input.dispatchKeyEvent',{type:'keyDown',key:'a',code:'KeyA',windowsVirtualKeyCode:65,modifiers:process.platform==='darwin'?4:2});
+  await inspect('Input.dispatchKeyEvent',{type:'keyUp',key:'a',code:'KeyA',windowsVirtualKeyCode:65,modifiers:process.platform==='darwin'?4:2});
   await inspect('Input.insertText',{text:locale==='en'?'English':locale==='fr'?'Français':'한국어'});
   await pause(500);
   await inspect('Input.dispatchKeyEvent',{type:'keyDown',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});
@@ -191,7 +199,7 @@ try{
  await command('ccs.relaunch');
  await until(async()=>evaluate(`[...document.querySelectorAll('.dialogBlock button')].some(b=>/^(취소|Cancel)$/.test(b.textContent.trim()))`),'native unsaved changes dialog');
  assert(await evaluate(`(() => {const b=[...document.querySelectorAll('.dialogBlock button')].find(b=>/^(취소|Cancel)$/.test(b.textContent.trim()));b?.click();return !!b;})()`));
- await until(async()=> (await read(path.join(storage,'last-run.json')))?.state==='restart-cancelled','cancelled restart');
+ await until(async()=> evaluate('!window.__ccstudioLocRestart'),'cancelled restart');
  await pause(2500);
  process.kill(current.ccsPid,0);
  assert.equal((await read(observed)).dirtyTestContent,true);
@@ -210,12 +218,17 @@ try{
  await command('ccs.exit');
  await until(async()=> (await read(path.join(storage,'last-run.json')))?.state==='closed','close before shortcut');
  await fs.unlink(request);
- const powershell=path.join(process.env.SystemRoot,'System32/WindowsPowerShell/v1.0/powershell.exe');
- function shortcut(){const p=spawn(powershell,['-NoProfile','-ExecutionPolicy','Bypass','-File',path.join(storage,'start.ps1')],{env,stdio:'ignore'});p.unref();}
- shortcut();
+ async function shortcut(){
+  const setup=await read(path.join(storage,'bootstrap.json'));
+  const p=process.platform==='win32'
+   ? spawn(path.join(process.env.SystemRoot,'System32/WindowsPowerShell/v1.0/powershell.exe'),['-NoProfile','-ExecutionPolicy','Bypass','-File',path.join(storage,'start.ps1')],{env,stdio:'ignore'})
+   : setup.enabled ? spawn(setup.node,[path.join(setup.extensionRoot,'tools','bootstrap.cjs'),path.join(storage,'bootstrap.json')],{env,stdio:'ignore'}) : start();
+  p.unref();
+ }
+ await shortcut();
  current=await ready(current.ccsPid);await record({step:'shortcut-script',...current});console.log('Shortcut script',current);
  const shortcutSession = await read(observed);
- shortcut(); shortcut();
+ await shortcut(); await shortcut();
  await pause(5000);
  assert.equal((await ready()).ccsPid,current.ccsPid,'Repeated shortcuts must reuse the running session');
  assert.equal((await read(observed)).pid,shortcutSession.pid,'Repeated shortcuts must not start another extension host');
@@ -236,7 +249,7 @@ try{
   const broken=JSON.parse(original);broken.menus=null;
   await fs.writeFile(overlayFile,JSON.stringify(broken));
   setup.enabled=true;await fs.writeFile(path.join(storage,'bootstrap.json'),JSON.stringify(setup));
-  shortcut();
+  await shortcut();
   const failure=await until(async()=>{const s=await read(path.join(storage,'last-run.json'));return s?.state==='error'&&s;},'injected translation failure');
   await pause(2000);process.kill(failure.ccsPid,0);
   await record({step:'translation-error',ccsStillRunning:true});
@@ -247,8 +260,8 @@ try{
   setup.enabled=false;await fs.writeFile(path.join(storage,'bootstrap.json'),JSON.stringify(setup));
  }
  setup.enabled=true;await fs.writeFile(path.join(storage,'bootstrap.json'),JSON.stringify(setup));
- shortcut();current=await ready();
- const locations=sessionState.locations(path.join(profile,'localapp'),{publisher:'uoohyo',name:'ccstudio-loc-ko'},config,profile);
+ await shortcut();current=await ready();
+ const locations=sessionState.locations(localApp,{publisher:'uoohyo',name:'ccstudio-loc-ko'},config,profile);
  const beforeKill=await read(locations.guard);
  const beforeHost=await read(observed);
  process.kill(beforeKill.launcherPid,'SIGKILL');
@@ -256,7 +269,7 @@ try{
  await pause(2000);
  if(sessionState.alive(beforeKill.ccsPid)||sessionState.alive(beforeKill.backendPid)) {
   assert.equal((await sessionState.liveSession(locations.guard)).orphaned,true);
-  shortcut();await pause(4000);
+  await shortcut();await pause(4000);
   assert.equal((await read(locations.guard)).token,beforeKill.token,'No new owner while CCS survives');
   assert.equal((await read(observed)).pid,beforeHost.pid,'No duplicate extension host');
   await record({step:'terminated-companion-surviving-ccs',ccsPid:beforeKill.ccsPid,duplicatePrevented:true});
@@ -264,7 +277,7 @@ try{
   await until(()=>!sessionState.alive(beforeKill.ccsPid)&&!sessionState.alive(beforeKill.backendPid),'orphaned CCS normal close');
  } else evidence.push({step:'terminated-companion',ccsExited:true});
  await fs.unlink(request).catch(()=>{});
- shortcut();current=await ready(beforeKill.ccsPid);
+ await shortcut();current=await ready(beforeKill.ccsPid);
  await record({step:'recovery-after-companion-termination',...current});
  await command('ccs.exit');
  await until(async()=> (await read(path.join(storage,'last-run.json')))?.state==='closed','close recovered session');
@@ -273,6 +286,14 @@ try{
 }catch(error){
  console.error('Observed',await read(observed));
  console.error('Status',await read(path.join(storage,'last-run.json')));
+ try {
+  const target=(await pipe.call('Target.getTargets')).targetInfos.find(t=>t.type==='page'&&t.url.includes('/app.asar/lib/frontend/index.html'));
+  if(target) {
+   const {sessionId}=await pipe.call('Target.attachToTarget',{targetId:target.targetId,flatten:true});
+   console.error('Visible diagnostics',(await pipe.call('Runtime.evaluate',{expression:'document.body.innerText',returnByValue:true},sessionId)).result?.value);
+  }
+ } catch {}
+
  for(const f of [path.join(profile,'driver-error.txt'),path.join(storage,'last-run.log')]){
   try{console.error((await fs.readFile(f,'utf8')).slice(-3000));}catch{}
  }

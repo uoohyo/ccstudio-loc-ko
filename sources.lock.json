@@ -5,6 +5,10 @@
   "vscodeCommit": "61b3d0ab13be7dda2389f1d3e60a119c7f660cc3",
   "vscodeLocCommit": "27ca299058e5ff97360d3f2a7167a1821403cc7c",
   "appAsarSha256": "2b610ae58836b8cc04db73a163afa41ef84823d6b1c2a6317dd831a57270825e",
+  "appAsarSha256ByPlatform": {
+    "linux-x64": "cc42f94e56bae43291bdd17e5a1697c76149bf43907e8ec015c494a45f6c7f1a",
+    "darwin-arm64": "a98ce761ec28ced822c344f300d2ce6ab955d854c83af0ca8433b99f30c7770d"
+  },
   "sources": {
     "catalogs/en/ccs-commands.json": "8e4f1569420a2996e1198a3de9d515a18c15c9112fed252460a211df3356afeb",
     "catalogs/en/ccs-menus.json": "2d73ec64b2bf3e0186c210da14a7ab1a929dd95bab745d2b3c7baa0ddf88d06e",

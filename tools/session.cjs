@@ -2,6 +2,7 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 const { createHash, randomUUID } = require('node:crypto');
 const net = require('node:net');
+const { execFileSync } = require('node:child_process');
 
 function identity(pkg) {
     const id = `${pkg.publisher}.${pkg.name}`.toLowerCase();
@@ -13,7 +14,7 @@ function key(directory) {
     return createHash('sha256').update(process.platform === 'win32' ? normalized.toLowerCase() : normalized).digest('hex').slice(0, 20);
 }
 function locations(base, pkg, configDir, cacheRoot) {
-    const root = path.join(base, 'CCStudioLanguagePack');
+    const root = path.join(base || path.join(configDir, 'globalStorage'), 'CCStudioLanguagePack');
     return { root, storage: path.join(root, 'profiles', key(configDir), identity(pkg)),
         guard: path.join(root, 'sessions', `config-${key(configDir)}.json`),
         cacheGuard: path.join(root, 'sessions', `cache-${key(cacheRoot)}.json`) };
@@ -61,8 +62,19 @@ function validRequest(request, session, lifetime, now = Date.now()) {
     return request?.token === session.token && request.ccsPid === session.ccsPid &&
         Number.isFinite(age) && age >= 0 && age < lifetime;
 }
-async function acquire(guard, value) {
-    await ensureDirectory(path.dirname(guard));
+async function acquisitionLock(guard) {
+    if (process.platform === 'darwin') {
+        // BSD flock stays attached to this inherited descriptor until it closes or the process exits.
+        const file = await fs.open(`${guard}.kernel`, 'a+');
+        try {
+            execFileSync('/usr/bin/lockf', ['-t', '0', '3'], { stdio: ['ignore', 'ignore', 'pipe', file.fd] });
+        } catch (error) {
+            await file.close();
+            if (error.status === 75) throw new Error('Another companion is starting.');
+            throw error;
+        }
+        return () => file.close();
+    }
     // Kernel ownership disappears on process exit, including termination during recovery.
     const address = (process.platform === 'win32' ? '\\\\.\\pipe\\' : '\0') + `ccstudio-loc-${key(guard)}`;
     const server = net.createServer(socket => socket.destroy());
@@ -75,6 +87,11 @@ async function acquire(guard, value) {
         if (error.code === 'EADDRINUSE') throw new Error('Another companion is starting.');
         throw error;
     }
+    return () => new Promise(resolve => server.close(resolve));
+}
+async function acquire(guard, value) {
+    await ensureDirectory(path.dirname(guard));
+    const unlock = await acquisitionLock(guard);
     // Retain the file guard so older launchers also refuse a concurrent acquisition.
     const recovery = `${guard}.acquire`;
     const temporary = `${recovery}.${randomUUID()}.tmp`;
@@ -102,7 +119,7 @@ async function acquire(guard, value) {
         try {
             if (linked) await fs.unlink(recovery);
             await fs.rm(temporary, { force: true });
-        } finally { await new Promise(resolve => server.close(resolve)); }
+        } finally { await unlock(); }
     }
 }
 async function release(guard, token) {

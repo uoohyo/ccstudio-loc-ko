@@ -14,12 +14,11 @@ import { surveyUi } from './ui-survey.mjs';
 import { checkMetadataUi } from './metadata-ui.mjs';
 
 const [exe, vsix, profile, survey] = process.argv.slice(2);
-assert(exe && vsix && profile, 'Usage: node tests/smoke.mjs <ccstudio.exe> <package.vsix> <new-profile>');
-assert.equal(process.platform, 'win32');
+assert(exe && vsix && profile, 'Usage: node tests/smoke.mjs <ccstudio-executable> <package.vsix> <new-profile>');
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const catalog = JSON.parse(await fs.readFile(path.join(root, 'translations/ccs-overlay.json'), 'utf8'));
 const lock = JSON.parse(await fs.readFile(path.join(root, 'sources.lock.json'), 'utf8'));
-await bootstrap.verifyInstallation(exe, lock.appAsarSha256);
+await bootstrap.verifyInstallation(exe, lock);
 await fs.mkdir(profile); // Refuse to reuse a profile or touch an existing workspace.
 await fs.mkdir(path.join(profile, 'plugins'));
 await fs.mkdir(path.join(profile, 'workspace'));
@@ -55,7 +54,7 @@ try {
     let selected = false, ready = false, installed = false;
     for (let i = 0; i < 120; i++) {
         if (!sessionId) {
-            const target = (await pipe.call('Target.getTargets')).targetInfos.find(t => t.type === 'page' && t.url.includes('/app.asar/lib/frontend/index.html'));
+            const target = (await pipe.call('Target.getTargets', {}, undefined, 120000)).targetInfos.find(t => t.type === 'page' && t.url.includes('/app.asar/lib/frontend/index.html'));
             if (target) sessionId = (await pipe.call('Target.attachToTarget', { targetId: target.targetId, flatten: true })).sessionId;
         }
         if (sessionId) {
@@ -144,7 +143,7 @@ try {
     assert.equal(checks.extensionCommand, true);
     assert.equal(checks.commands['ccs.debug.project'], catalog.commands['ccs.debug.project'].target);
     assert.equal(checks.commands['ccs.buildProjects'], catalog.commands['ccs.buildProjects'].target);
-    for (const label of [...Object.entries(catalog.submenus).filter(([key])=>key.split('/').length===2).map(([,e])=>e.target), ...(catalog.locale === 'ko' ? ['파일','편집','터미널'] : [])]) { assert(checks.menus.includes(label), label); assert(checks.visibleMenus.includes(label), 'Visible '+label); }
+    for (const label of [...Object.entries(catalog.submenus).filter(([key])=>key.split('/').length===2).map(([,e])=>e.target), ...(catalog.locale === 'ko' ? ['파일','편집','터미널'] : [])]) { assert(checks.menus.includes(label), label); if(process.platform!=='darwin')assert(checks.visibleMenus.includes(label), 'Visible '+label); }
     assert(checks.startText.includes(catalog.ui['getting-started'].messages['Common actions']));
     const domCheck = await evaluate(`(() => {
         const doc=new DOMParser().parseFromString('<body><section id="safe"><label>Common actions</label><div class="monaco-editor">Common actions</div><textarea>Common actions</textarea></section><div id="outside">Common actions</div></body>','text/html');
@@ -242,20 +241,23 @@ try {
     await fs.writeFile(path.join(profile, 'verification.json'), JSON.stringify({ applied, checks, domCheck, attributeCheck, dynamicCheck, shadowCheck, deviceHeading }, null, 2));
     const screenshot = await pipe.call('Page.captureScreenshot', {}, sessionId);
     await fs.writeFile(path.join(profile, 'korean-ui.png'), Buffer.from(screenshot.data, 'base64'));
-    const projectTitle=catalog.submenus['menubar/6_ccs_project'].target;
-    const projectBox=await evaluate(`(() => {const e=[...document.querySelectorAll('.lm-MenuBar-itemLabel, .p-MenuBar-itemLabel')].find(n=>n.textContent===${JSON.stringify(projectTitle)});if(!e)return;const b=e.getBoundingClientRect();return{x:b.x+b.width/2,y:b.y+b.height/2};})()`);
-    assert(projectBox,'Project menu is visible');
-    await pipe.call('Input.dispatchMouseEvent',{type:'mousePressed',...projectBox,button:'left',clickCount:1},sessionId);
-    await pipe.call('Input.dispatchMouseEvent',{type:'mouseReleased',...projectBox,button:'left',clickCount:1},sessionId);
-    await pause(700);
-    const projectMenu=await evaluate(`[...document.querySelectorAll('.lm-Menu-itemLabel, .p-Menu-itemLabel')].filter(e=>e.getBoundingClientRect().width>0).map(e=>e.textContent)`);
-    const advancedTitle=catalog.submenus['menubar/6_ccs_project/2_ccs_build/9_ccs_advanced_build']?.target;
-    if(advancedTitle)assert(projectMenu.includes(advancedTitle),'Advanced Build submenu is translated on screen');
-    const menuShot=await pipe.call('Page.captureScreenshot',{},sessionId);
-    await fs.writeFile(path.join(profile,'project-menu.png'),Buffer.from(menuShot.data,'base64'));
-    await fs.writeFile(path.join(profile,'project-menu.json'),JSON.stringify(projectMenu,null,2));
-    await pipe.call('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27},sessionId);
-    await pipe.call('Input.dispatchKeyEvent',{type:'keyUp',key:'Escape',code:'Escape',windowsVirtualKeyCode:27},sessionId);
+    // macOS renders the application menu outside the Chromium document.
+    if (process.platform !== 'darwin') {
+        const projectTitle=catalog.submenus['menubar/6_ccs_project'].target;
+        const projectBox=await evaluate(`(() => {const e=[...document.querySelectorAll('.lm-MenuBar-itemLabel, .p-MenuBar-itemLabel')].find(n=>n.textContent===${JSON.stringify(projectTitle)});if(!e)return;const b=e.getBoundingClientRect();return{x:b.x+b.width/2,y:b.y+b.height/2};})()`);
+        assert(projectBox,'Project menu is visible');
+        await pipe.call('Input.dispatchMouseEvent',{type:'mousePressed',...projectBox,button:'left',clickCount:1},sessionId);
+        await pipe.call('Input.dispatchMouseEvent',{type:'mouseReleased',...projectBox,button:'left',clickCount:1},sessionId);
+        await pause(700);
+        const projectMenu=await evaluate(`[...document.querySelectorAll('.lm-Menu-itemLabel, .p-Menu-itemLabel')].filter(e=>e.getBoundingClientRect().width>0).map(e=>e.textContent)`);
+        const advancedTitle=catalog.submenus['menubar/6_ccs_project/2_ccs_build/9_ccs_advanced_build']?.target;
+        if(advancedTitle)assert(projectMenu.includes(advancedTitle),'Advanced Build submenu is translated on screen');
+        const menuShot=await pipe.call('Page.captureScreenshot',{},sessionId);
+        await fs.writeFile(path.join(profile,'project-menu.png'),Buffer.from(menuShot.data,'base64'));
+        await fs.writeFile(path.join(profile,'project-menu.json'),JSON.stringify(projectMenu,null,2));
+        await pipe.call('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27},sessionId);
+        await pipe.call('Input.dispatchKeyEvent',{type:'keyUp',key:'Escape',code:'Escape',windowsVirtualKeyCode:27},sessionId);
+    }
     const screens=[];
     for (const screen of [
         {name:'project-create',command:'ccs.createNewProject',selector:'#ccs-create-new-project-dialog'},

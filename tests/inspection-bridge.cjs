@@ -5,7 +5,7 @@ const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const spawn = cp.spawn;
 cp.spawn = function (exe, args, options) {
-    if (!/ccstudio\.exe$/i.test(exe) || !args?.includes('--remote-debugging-pipe')) return spawn.apply(this, arguments);
+    if (!/^(ccstudio(?:\.exe)?|Code Composer Studio)$/i.test(path.basename(exe)) || !args?.includes('--remote-debugging-pipe')) return spawn.apply(this, arguments);
     const env = { ...options.env };
     delete env.NODE_OPTIONS;
     const child = spawn.call(this, exe, args, { ...options, env });
