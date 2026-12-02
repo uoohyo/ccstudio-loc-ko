@@ -1,8 +1,9 @@
 import { StringDecoder } from 'node:string_decoder';
 
 export class CdpPipe {
-    constructor(input, output) {
+    constructor(input, output, timeout = 15000) {
         this.output = output;
+        this.timeout = timeout;
         this.next = 0;
         this.pending = new Map();
         this.buffer = '';
@@ -30,7 +31,7 @@ export class CdpPipe {
         output.on('error', error => this.close(error));
     }
 
-    call(method, params = {}, sessionId, timeout = 15000) {
+    call(method, params = {}, sessionId, timeout = this.timeout) {
         if (this.closed) return Promise.reject(this.closed);
         return new Promise((resolve, reject) => {
             const id = ++this.next;

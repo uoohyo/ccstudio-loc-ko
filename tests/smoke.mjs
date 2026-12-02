@@ -40,22 +40,22 @@ const child = spawn(exe, ['--remote-debugging-pipe', `--electronUserData=${path.
     `--plugins=local-dir:${path.join(profile, 'plugins')}`, path.join(profile, 'workspace')],
     { env, stdio: ['ignore', 'ignore', 'pipe', 'pipe', 'pipe'] });
 await sessionState.writeJson(locations.guard,{owner,token:'smoke-test',requestedLocale:catalog.locale,launcherPid:process.pid,ccsPid:child.pid,profile:storage});
-const pipe = new CdpPipe(child.stdio[4], child.stdio[3]);
+const pipe = new CdpPipe(child.stdio[4], child.stdio[3], 300000);
 let stderr = '';
 child.stderr.on('data', data => { stderr = (stderr + data).slice(-8000); });
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
-let sessionId;
+let sessionId, ready = false;
 async function evaluate(expression) {
-    const result = await pipe.call('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true }, sessionId);
+    const result = await pipe.call('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true }, sessionId, ready ? 15000 : 300000);
     if (result.exceptionDetails) throw new Error(result.exceptionDetails.exception?.description || result.exceptionDetails.text);
     return result.result?.value;
 }
 try {
-    let selected = false, ready = false, installed = false;
-    for (let i = 0; i < 120; i++) {
+    let selected = false, installed = false;
+    for (let i = 0; i < 360; i++) {
         if (!sessionId) {
-            const target = (await pipe.call('Target.getTargets', {}, undefined, 120000)).targetInfos.find(t => t.type === 'page' && t.url.includes('/app.asar/lib/frontend/index.html'));
-            if (target) sessionId = (await pipe.call('Target.attachToTarget', { targetId: target.targetId, flatten: true })).sessionId;
+            const target = (await pipe.call('Target.getTargets', {}, undefined, 300000)).targetInfos.find(t => t.type === 'page' && t.url.includes('/app.asar/lib/frontend/index.html'));
+            if (target) sessionId = (await pipe.call('Target.attachToTarget', { targetId: target.targetId, flatten: true }, undefined, 300000)).sessionId;
         }
         if (sessionId) {
             if (!installed) {
@@ -119,23 +119,24 @@ try {
     await fs.writeFile(path.join(profile,'ui-inventory.json'),JSON.stringify(inventory,null,2));
     const leftIcons=await evaluate(`Array.from(document.querySelectorAll('[id^="shell-tab-"], [title], [aria-label]')).filter(e=>{const b=e.getBoundingClientRect();return b.width>0&&b.height>0&&b.x>=0&&b.x<65&&b.width<80;}).map(e=>{const b=e.getBoundingClientRect();return{id:e.id,className:e.className,title:e.getAttribute('title'),ariaLabel:e.getAttribute('aria-label'),text:e.textContent,x:b.x+b.width/2,y:b.y+b.height/2};})`);
     const hoverChecks=[];
+    await pipe.call('Page.bringToFront', {}, sessionId);
     for(const icon of leftIcons.filter(e=>e.id.startsWith('shell-tab-')&&!e.id.endsWith('-hidden'))) {
         let tooltip='';
         for(let attempt=0;attempt<4&&!tooltip;attempt++) {
             await pipe.call('Input.dispatchMouseEvent',{type:'mouseMoved',x:400,y:400},sessionId);
             await pause(200);
             await pipe.call('Input.dispatchMouseEvent',{type:'mouseMoved',x:icon.x,y:icon.y},sessionId);
-            await pause(1200);
+            await pause(process.platform === 'darwin' ? 1800 : 1200);
             tooltip=await evaluate(`Array.from(document.querySelectorAll('[role="tooltip"], .monaco-hover, .theia-hover')).filter(e=>e.getBoundingClientRect().width>0).map(e=>e.textContent.trim()).join(' | ')`);
         }
         hoverChecks.push({...icon,tooltip});
     }
+    await fs.writeFile(path.join(profile,'activity-bar-hovers.json'),JSON.stringify({leftIcons,hoverChecks},null,2));
     for(const icon of hoverChecks) {
         const entry=catalog.widgets?.[icon.id.replace('shell-tab-', '')];
         if(entry) assert.ok(icon.tooltip.includes(entry.target), `Activity-bar hover: ${icon.id}: ${icon.tooltip}`);
     }
     if(catalog.locale==='ko') assert.ok(checks.visibleMenus.every(label=>!/[（(][A-Z][)）]/.test(label)));
-    await fs.writeFile(path.join(profile,'activity-bar-hovers.json'),JSON.stringify({leftIcons,hoverChecks},null,2));
     await pipe.call('Input.dispatchMouseEvent',{type:'mouseMoved',x:400,y:400},sessionId);
     console.log('checks', JSON.stringify(checks));
     assert.equal(checks.locale, catalog.locale);
@@ -323,6 +324,10 @@ try {
     for (let i = 0; i < 20 && child.exitCode === null; i++) await pause(500);
 } catch (error) {
     console.error(stderr);
+    if (sessionId) {
+        const screenshot = await pipe.call('Page.captureScreenshot', {}, sessionId).catch(() => undefined);
+        if (screenshot) await fs.writeFile(path.join(profile, 'failure.png'), Buffer.from(screenshot.data, 'base64'));
+    }
     throw error;
 } finally {
     pipe.close();

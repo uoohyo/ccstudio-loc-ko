@@ -12,7 +12,7 @@ cp.spawn = function (exe, args, options) {
     const profile = process.env.CCSTUDIO_LOC_TEST_PROFILE;
     if (!profile) return child;
     import(pathToFileURL(path.join(__dirname, '../tools/pipe.mjs')).href).then(({ CdpPipe }) => {
-        const pipe = new CdpPipe(child.stdio[4], child.stdio[3]);
+        const pipe = new CdpPipe(child.stdio[4], child.stdio[3], 300000);
         pipe.next = 1000000000;
         let last, busy = false, attachedTarget, sessionId;
         const timer = setInterval(async () => {

@@ -50,7 +50,7 @@ if (localApp) env.LOCALAPPDATA = localApp; else delete env.LOCALAPPDATA;
 delete env.CCSTUDIO_LOC_OWNER; delete env.CCSTUDIO_LOC_SESSION; delete env.CCSTUDIO_LOC_MANAGED; delete env.CCSTUDIO_LOC_ROOT; delete env.THEIA_PARENT_PID; delete env.ELECTRON_RUN_AS_NODE;
 const pause=ms=>new Promise(r=>setTimeout(r,ms));
 async function read(file){try{return JSON.parse(await fs.readFile(file,'utf8'));}catch(e){if(e.code==='ENOENT'||e instanceof SyntaxError)return;throw e;}}
-async function until(fn,label){for(let i=0;i<150;i++){const result=await fn();if(result)return result;await pause(1000);}throw Error('Timed out: '+label);}
+async function until(fn,label){for(let i=0;i<360;i++){const result=await fn();if(result)return result;await pause(1000);}throw Error('Timed out: '+label);}
 function start(inspect=false){return spawn(exe,[...(inspect?['--remote-debugging-pipe']:[]),`--electronUserData=${path.join(profile,'electron')}`,path.join(profile,'workspace')],{env,stdio:inspect?['ignore','ignore','inherit','pipe','pipe']:['ignore','ignore','inherit']});}
 let id=0;
 async function command(command){await fs.writeFile(request,JSON.stringify({id:++id,command}));}
@@ -67,7 +67,8 @@ async function mcpPorts() {
 }
 assert.deepEqual(await mcpPorts(),[],'Test MCP ports must be free; close the owning CCS normally before using default-mcp-ports');
 const initial=start(true);
-const pipe=new CdpPipe(initial.stdio[4],initial.stdio[3]);
+const pipe=new CdpPipe(initial.stdio[4],initial.stdio[3],300000);
+pipe.onEvent=message=>{if(message.method==='Runtime.exceptionThrown')console.error('Renderer exception',JSON.stringify(message.params));};
 const evidence=[];
 async function record(entry) {
  if (entry.report) assert.deepEqual(entry.report.mismatches, [], 'Overlay source mismatch after '+entry.step);
@@ -89,9 +90,9 @@ async function record(entry) {
 try{
  let session;
  await until(async()=>{
-  if(!session){const t=(await pipe.call('Target.getTargets',{},undefined,120000)).targetInfos.find(x=>x.type==='page'&&x.url.includes('/app.asar/lib/frontend/index.html'));if(t)session=(await pipe.call('Target.attachToTarget',{targetId:t.targetId,flatten:true})).sessionId;}
+  if(!session){const t=(await pipe.call('Target.getTargets',{},undefined,300000)).targetInfos.find(x=>x.type==='page'&&x.url.includes('/app.asar/lib/frontend/index.html'));if(t){session=(await pipe.call('Target.attachToTarget',{targetId:t.targetId,flatten:true},undefined,300000)).sessionId;await pipe.call('Runtime.enable',{},session);}}
   if(!session)return false;
-  const r=await pipe.call('Runtime.evaluate',{expression:`!!window.theia?.container && !!window.theia.container.get(window.theia['@theia/core/lib/common/command'].CommandRegistry).getCommand('workbench.extensions.command.installFromVSIX')`,returnByValue:true},session);
+  const r=await pipe.call('Runtime.evaluate',{expression:`!!window.theia?.container && !!window.theia.container.get(window.theia['@theia/core/lib/common/command'].CommandRegistry).getCommand('workbench.extensions.command.installFromVSIX')`,returnByValue:true},session,300000);
   return r.result?.value;
  },'initial CCS');
  await pipe.call('Runtime.evaluate',{expression:`[...document.querySelectorAll('button')].find(b=>/No, I don.t trust|아니요/.test(b.innerText))?.click()`},session);
@@ -115,6 +116,11 @@ try{
   return seen?.active && seen.version===expectedVersion;
  },'extension activation');
  console.log('Installed and activated',await read(observed));
+ if(previousVsix) {
+  // An upgrade preserves the previous version's dismissed setup notification.
+  await pipe.call('Runtime.evaluate',{expression:`[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='나중에')?.click()`},session);
+  await command('uoohyo.ccstudio-loc-ko.enable');
+ }
  await until(async()=> {
   const notice=await pipe.call('Runtime.evaluate',{expression:`[...document.querySelectorAll('button')].some(b=>b.textContent.trim()==='적용하고 다시 시작')`,returnByValue:true},session);
   return notice.result?.value;
@@ -220,9 +226,10 @@ try{
  await fs.unlink(request);
  async function shortcut(){
   const setup=await read(path.join(storage,'bootstrap.json'));
+  const inspectEnv={...env,NODE_OPTIONS:'--require='+JSON.stringify(bridge),CCSTUDIO_LOC_TEST_PROFILE:profile};
   const p=process.platform==='win32'
-   ? spawn(path.join(process.env.SystemRoot,'System32/WindowsPowerShell/v1.0/powershell.exe'),['-NoProfile','-ExecutionPolicy','Bypass','-File',path.join(storage,'start.ps1')],{env,stdio:'ignore'})
-   : setup.enabled ? spawn(setup.node,[path.join(setup.extensionRoot,'tools','bootstrap.cjs'),path.join(storage,'bootstrap.json')],{env,stdio:'ignore'}) : start();
+   ? spawn(path.join(process.env.SystemRoot,'System32/WindowsPowerShell/v1.0/powershell.exe'),['-NoProfile','-ExecutionPolicy','Bypass','-File',path.join(storage,'start.ps1')],{env:inspectEnv,stdio:'ignore'})
+   : setup.enabled ? spawn(setup.node,[path.join(setup.extensionRoot,'tools','bootstrap.cjs'),path.join(storage,'bootstrap.json')],{env:inspectEnv,stdio:'ignore'}) : start();
   p.unref();
  }
  await shortcut();
@@ -279,6 +286,14 @@ try{
  await fs.unlink(request).catch(()=>{});
  await shortcut();current=await ready(beforeKill.ccsPid);
  await record({step:'recovery-after-companion-termination',...current});
+ await command('uoohyo.ccstudio-loc-ko.disable');
+ await until(async()=> (await read(path.join(storage,'last-run.json')))?.state==='disabled','disable before uninstall');
+ const removed=await inspect('Runtime.evaluate',{expression:`(() => {const t=window.theia;return t.container.get(t['@theia/vsx-registry/lib/browser/vsx-extensions-model'].VSXExtensionsModel).getExtension('uoohyo.ccstudio-loc-ko').uninstall().then(()=>true);})()`,awaitPromise:true,returnByValue:true});
+ assert(!removed.exceptionDetails,JSON.stringify(removed.exceptionDetails));
+ await evaluate(`(() => {const t=window.theia;void t.container.get(t['@theia/core/lib/common/command'].CommandRegistry).executeCommand('view.reload');return true;})()`);
+ await until(async()=> {const o=await read(observed);return o && !o.version;},'extension removed after reload');
+ assert.equal(await evaluate(`window.theia.container.get(window.theia['@theia/core/lib/common/command'].CommandRegistry).getCommand('ccs.buildProjects').label`),'Build Projects');
+ await record({step:'uninstall-restores-english',ccsPid:current.ccsPid,extensionRemoved:true});
  await command('ccs.exit');
  await until(async()=> (await read(path.join(storage,'last-run.json')))?.state==='closed','close recovered session');
  await fs.writeFile(path.join(profile,'automatic-verification.json'),JSON.stringify(evidence,null,2));

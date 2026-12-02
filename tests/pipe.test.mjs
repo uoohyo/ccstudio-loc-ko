@@ -34,16 +34,16 @@ test('rejects protocol errors and pending calls when the pipe closes', async () 
 test('allows slow startup replies while retaining request deadlines', async t => {
     t.mock.timers.enable({ apis: ['setTimeout'] });
     const input = new PassThrough(), output = new PassThrough();
-    const pipe = new CdpPipe(input, output);
-    const startup = pipe.call('Target.getTargets', {}, undefined, 120000);
+    const pipe = new CdpPipe(input, output, 120000);
+    const startup = pipe.call('Target.getTargets');
     t.mock.timers.tick(16000);
     input.write('{"id":1,"result":{"targetInfos":[]}}\0');
     assert.deepEqual(await startup, { targetInfos: [] });
-    const expired = assert.rejects(pipe.call('Target.getTargets', {}, undefined, 120000), /timed out/);
+    const expired = assert.rejects(pipe.call('Target.getTargets'), /timed out/);
     t.mock.timers.tick(120000);
     await expired;
     assert.equal(pipe.pending.size, 0);
-    const normal = assert.rejects(pipe.call('Runtime.evaluate'), /timed out/);
+    const normal = assert.rejects(pipe.call('Runtime.evaluate', {}, undefined, 15000), /timed out/);
     t.mock.timers.tick(15000);
     await normal;
     pipe.close();

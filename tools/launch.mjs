@@ -118,7 +118,7 @@ try {
     process.on('SIGTERM', () => { interrupted = true; });
     console.log('CCStudio started:', child.pid, 'companion:', process.pid, new Date().toISOString());
     await writeStatus('starting');
-    const deadline = Date.now() + 120000;
+    const deadline = Date.now() + 300000;
     let applied = false;
     let restored = false;
     while (!stopping) {
@@ -177,7 +177,8 @@ try {
             }
         }
         let targets;
-        try { targets = (await pipe.call('Target.getTargets', {}, undefined, applied ? 15000 : Math.max(15000, deadline - Date.now()))).targetInfos; }
+        const requestTimeout = applied ? 15000 : Math.max(15000, deadline - Date.now());
+        try { targets = (await pipe.call('Target.getTargets', {}, undefined, requestTimeout)).targetInfos; }
         catch (error) { if (stopping || pipe.closed) break; throw error; }
         const pages = targets.filter(t => t.type === 'page' && t.url.includes('/app.asar/lib/frontend/index.html'));
         if (pendingRestart && pages.length > 1) {
@@ -193,7 +194,7 @@ try {
         for (const target of pages) {
             let session = sessions.get(target.targetId);
             if (!session) {
-                session = { ...(await pipe.call('Target.attachToTarget', { targetId: target.targetId, flatten: true })), selected: applied };
+                session = { ...(await pipe.call('Target.attachToTarget', { targetId: target.targetId, flatten: true }, undefined, requestTimeout)), selected: applied };
                 sessions.set(target.targetId, session);
             }
             if (pendingRestart) {
@@ -270,7 +271,7 @@ try {
                     if(!state.ready) return state;
                     return (${applyOverlay.toString()})(window,${JSON.stringify(catalog)},${translateStaticUi.toString()});
                 })()`, returnByValue: true, awaitPromise: true
-            }, session.sessionId);
+            }, session.sessionId, requestTimeout);
             if (result.exceptionDetails) throw new Error(result.exceptionDetails.text);
             const report = result.result?.value;
             if (languageRequest) {
@@ -300,7 +301,7 @@ try {
             pendingLocale = undefined;
             await writeStatus('disabled');
         }
-        if (!applied && !disabled && !pendingRestart && Date.now() > deadline) throw new Error('Localization did not initialize within 120 seconds.');
+        if (!applied && !disabled && !pendingRestart && Date.now() > deadline) throw new Error('Localization did not initialize within 300 seconds.');
         await pause(pendingRestart ? 250 : 1000);
     }
 } catch (error) {
